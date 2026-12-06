@@ -14,25 +14,25 @@
       --bg-subtle: #F8FAFC;
       --bg-hover: #F1F5F9;
       --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
+      --text-secondary: #334155;
+      --text-muted: #526071;
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
       --accent: #2563EB;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --accent-border: rgba(37, 99, 235, 0.30);
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --accent-border: rgba(37, 99, 235, 0.34);
       --pos: #047857;
-      --pos-soft: rgba(4, 120, 87, 0.09);
+      --pos-soft: rgba(4, 120, 87, 0.10);
       --neg: #B91C1C;
-      --neg-soft: rgba(185, 28, 28, 0.09);
-      --warn: #B45309;
-      --warn-soft: rgba(180, 83, 9, 0.10);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
-      --radius: 8px;
+      --neg-soft: rgba(185, 28, 28, 0.10);
+      --warn: #92400E;
+      --warn-soft: rgba(146, 64, 14, 0.11);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.14);
+      --radius: 10px;
       --radius-sm: 6px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --header-h: 56px;
     }
 
     [data-theme="dark"] {
@@ -41,35 +41,43 @@
       --bg-subtle: #1C212B;
       --bg-hover: #212734;
       --text-primary: #F1F5F9;
-      --text-secondary: #94A3B8;
-      --text-muted: #64748B;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
       --border: #262C36;
       --border-strong: #363F4D;
       --accent: #3B82F6;
-      --accent-soft: rgba(59, 130, 246, 0.15);
-      --accent-border: rgba(59, 130, 246, 0.42);
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(59, 130, 246, 0.44);
       --pos: #10B981;
-      --pos-soft: rgba(16, 185, 129, 0.14);
+      --pos-soft: rgba(16, 185, 129, 0.16);
       --neg: #F87171;
-      --neg-soft: rgba(248, 113, 113, 0.14);
+      --neg-soft: rgba(248, 113, 113, 0.16);
       --warn: #F59E0B;
-      --warn-soft: rgba(245, 158, 11, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --warn-soft: rgba(245, 158, 11, 0.16);
       --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection { background: var(--accent-soft); color: var(--accent); }
 
     html, body {
       min-height: 100%;
       background: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      caret-color: var(--accent);
     }
+
+    /* Subtle themed scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-subtle); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
     .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
     .pos { color: var(--pos); }
@@ -82,7 +90,7 @@
       background: var(--neg);
       color: #FFFFFF;
       padding: 10px 16px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       text-align: center;
     }
@@ -104,41 +112,60 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
-    .brand { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      width: 30px; height: 30px; border-radius: 6px;
+      width: 32px; height: 32px; border-radius: 7px;
       background: var(--text-primary); color: var(--bg-surface);
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-mono); font-weight: 600; font-size: 12px;
-      flex-shrink: 0; margin-top: 2px;
+      flex-shrink: 0;
     }
+    .brand-copy { min-width: 0; }
     .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
     .demo-pill {
-      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 99px;
-      font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px;
+      font-size: 12px; font-weight: 600;
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      white-space: nowrap;
     }
-    .brand-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; max-width: 780px; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-sub {
+      font-size: 12px; color: var(--text-secondary); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 680px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 32px; padding: 0 11px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary);
-      font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+      height: 34px; padding: 0 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
       cursor: pointer; transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
       white-space: nowrap;
     }
-    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .btn:hover { background: var(--bg-hover); border-color: var(--text-muted); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
     .btn-primary:hover { filter: brightness(1.06); background: var(--accent); border-color: var(--accent); }
-    .btn-guide { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .btn-guide:hover { background: var(--accent); color: #FFFFFF; }
-    .btn-sm { height: 26px; padding: 0 8px; font-size: 11px; }
+    .btn-sm { height: 28px; padding: 0 9px; font-size: 12px; }
+
+    /* Mobile overflow menu */
+    .mobile-menu-dropdown {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 60;
+      min-width: 190px; background: var(--bg-surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); box-shadow: var(--shadow-md); padding: 6px;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-menu-dropdown.open { display: flex; }
+    .mobile-menu-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; min-height: 44px; padding: 0 12px; border: none; border-radius: 6px;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left;
+    }
+    .mobile-menu-item:hover, .mobile-menu-item:active { background: var(--bg-hover); }
 
     .main-container {
       max-width: 1440px;
@@ -152,50 +179,48 @@
     /* TOOLTIPS */
     .tip-trigger {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 16px; height: 16px; border-radius: 50%;
+      width: 20px; height: 20px; border-radius: 50%;
       border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-secondary);
-      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-      cursor: pointer; vertical-align: middle; margin-left: 4px; line-height: 1;
-      transition: all 140ms ease; flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      cursor: pointer; vertical-align: middle; margin-left: 5px; line-height: 1;
+      transition: all 140ms ease; flex-shrink: 0; position: relative;
     }
     .tip-trigger:hover, .tip-trigger.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
     .floating-tooltip {
-      position: fixed; z-index: 90; width: 310px; max-width: calc(100vw - 24px);
+      position: fixed; z-index: 90; width: 320px; max-width: calc(100vw - 24px);
       background: var(--bg-surface); color: var(--text-primary);
       border: 1px solid var(--border-strong); border-radius: var(--radius);
-      padding: 11px 13px; box-shadow: var(--shadow-md);
-      font-size: 12px; line-height: 1.45; display: none;
+      padding: 12px 14px; box-shadow: var(--shadow-md);
+      font-size: 12.5px; line-height: 1.45; display: none;
     }
     .floating-tooltip.open { display: block; }
-    .ftip-title { font-weight: 700; font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+    .ftip-title { font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 5px; }
     .ftip-formula {
-      font-family: var(--font-mono); font-size: 11px; background: var(--bg-subtle);
-      border: 1px solid var(--border); border-radius: 4px; padding: 4px 7px; margin: 5px 0;
+      font-family: var(--font-mono); font-size: 12px; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 4px; padding: 5px 8px; margin: 6px 0;
     }
 
-    /* MOBILE KPI BAR */
+    /* MOBILE STICKY KPI BAR */
     .mobile-kpi-bar {
       display: none; position: sticky; top: 52px; z-index: 35;
       background: var(--bg-surface); border-bottom: 1px solid var(--border);
-      padding: 8px 14px; box-shadow: var(--shadow-sm);
+      padding: 7px 14px;
     }
     .mobile-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .mkpi-item { display: flex; flex-direction: column; }
-    .mkpi-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
-    .mkpi-val { font-size: 13.5px; font-weight: 600; }
+    .mkpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+    .mkpi-val { font-size: 14px; font-weight: 700; line-height: 1.25; }
 
     /* TOOLBAR & COUNTRY CHIPS */
     .toolbar-card {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 11px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    .toolbar-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
+    .toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .toolbar-label {
-      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--text-muted); display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+      display: inline-flex; align-items: center;
     }
     .segmented {
       display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border);
@@ -203,54 +228,51 @@
     }
     .seg-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-height: 28px; padding: 4px 10px; border: none; border-radius: 4px;
+      min-height: 30px; padding: 4px 10px; border: none; border-radius: 4px;
       background: transparent; color: var(--text-secondary);
-      font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
       cursor: pointer; transition: all 140ms ease; white-space: nowrap;
     }
     .seg-btn:hover { color: var(--text-primary); }
-    .seg-btn.active {
-      background: var(--bg-surface); color: var(--accent); font-weight: 600;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
+    .seg-btn.active { background: var(--bg-surface); color: var(--accent); font-weight: 600; border: 1px solid var(--border); }
 
     .country-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .country-chip {
       display: inline-flex; align-items: center; gap: 5px;
-      height: 28px; padding: 0 9px; border-radius: 99px;
+      height: 30px; padding: 0 10px; border-radius: 99px;
       border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-muted);
-      font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all 140ms ease;
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: all 140ms ease;
     }
     .country-chip.active {
       background: var(--accent-soft); border-color: var(--accent-border); color: var(--text-primary); font-weight: 600;
     }
     .country-chip:hover { border-color: var(--accent); }
 
-    /* KPI CARDS (4 EXECUTIVE CONSOLIDATED) */
+    /* KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .kpi-card {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .kpi-card.highlight {
       border-color: var(--accent-border);
       background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 45%);
     }
-    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
     .kpi-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
     .kpi-figure { font-size: 22px; font-weight: 600; line-height: 1.15; }
     .kpi-subrow {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 11.5px; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 7px;
+      font-size: 12px; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 8px;
     }
 
     .entity-tag { display: inline-flex; align-items: center; gap: 6px; }
     .flag-svg { display: inline-block; vertical-align: middle; flex-shrink: 0; border-radius: 2px; }
 
     .badge {
-      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px;
-      font-size: 10.5px; font-weight: 600; white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
     }
     .badge-pos { background: var(--pos-soft); color: var(--pos); }
     .badge-neg { background: var(--neg-soft); color: var(--neg); }
@@ -261,117 +283,132 @@
     /* PANELS */
     .panel {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: var(--shadow-sm); overflow: hidden;
+      overflow: hidden;
     }
     .panel-head {
-      padding: 11px 16px; border-bottom: 1px solid var(--border);
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .panel-title { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; }
-    .panel-subtitle { font-size: 11.5px; color: var(--text-secondary); }
+    .panel-title { font-size: 14px; font-weight: 700; letter-spacing: -0.015em; display: inline-flex; align-items: center; }
+    .panel-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* MACRO BOARD TABLE (ALL 8 COUNTRIES VISIBLE AT A GLANCE) */
+    /* MACRO BOARD TABLE (DESKTOP CLEAN READ-ONLY — FITS 1280PX WITH ZERO OVERFLOW) */
     .macro-table-wrap { overflow-x: auto; }
-    .macro-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .macro-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .macro-table th {
-      text-align: right; padding: 9px 10px; font-size: 10.5px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary);
-      background: var(--bg-subtle); border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+      text-align: right; padding: 9px 8px; font-size: 12px; font-weight: 600;
+      color: var(--text-secondary); background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-strong); white-space: nowrap;
     }
-    .macro-table th:first-child, .macro-table td:first-child { text-align: left; padding-left: 14px; }
+    .macro-table th:first-child, .macro-table td:first-child {
+      text-align: left; padding-left: 14px; position: sticky; left: 0; z-index: 2;
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+    }
+    .macro-table th:first-child { background: var(--bg-subtle); z-index: 3; }
     .macro-table th:nth-child(2), .macro-table td:nth-child(2) { text-align: left; }
-    .macro-table td {
-      text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
-    }
+    .macro-table td { text-align: right; padding: 8px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     .macro-table tbody tr { cursor: pointer; transition: background 120ms ease; }
-    .macro-table tbody tr:hover { background: var(--bg-hover); }
-    .macro-table tbody tr.selected-row { background: var(--accent-soft); }
-    .macro-table tbody tr.selected-row td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+    .macro-table tbody tr:hover td { background: var(--bg-hover); }
+    .macro-table tbody tr.selected-row td { background: var(--accent-soft); }
+    .macro-table tbody tr.selected-row td:first-child { box-shadow: inset 3px 0 0 var(--accent); background: var(--bg-surface); }
 
-    .inline-num {
-      width: 66px; height: 26px; padding: 0 6px; border: 1px solid var(--border-strong);
-      border-radius: 4px; background: var(--bg-surface); color: var(--text-primary);
-      font-family: var(--font-mono); font-size: 11.5px; text-align: right;
+    /* MOBILE MACRO CARDS (REPLACES 11-COL TABLE ON <=900PX) */
+    .macro-cards-mobile { display: none; padding: 10px 12px; flex-direction: column; gap: 10px; }
+    .mcountry-card {
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      background: var(--bg-subtle); padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
-    .inline-num:focus { outline: none; border-color: var(--accent); }
-    .inline-num:disabled {
-      background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border); cursor: not-allowed;
+    .mcountry-card.selected { border-color: var(--accent); background: var(--bg-surface); }
+    .mcountry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mcountry-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .mmetric { display: flex; flex-direction: column; gap: 2px; }
+    .mmetric-lbl { font-size: 12px; color: var(--text-muted); }
+    .mmetric-val { font-size: 13px; font-weight: 600; }
+    .mcountry-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-top: 1px solid var(--border); padding-top: 8px;
     }
-    .inline-num.wide { width: 76px; }
 
-    /* COUNTRY INSPECTOR DRAWER / PANEL */
-    .inspector-grid {
-      display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 0;
-    }
+    /* INSPECTOR */
+    .inspector-grid { display: grid; grid-template-columns: 1.25fr 1.15fr 1fr; }
     .insp-col {
       padding: 14px 16px; border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 11px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .insp-col:last-child { border-right: none; }
     .insp-section-title {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--text-muted); padding-bottom: 6px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--text-secondary);
+      padding-bottom: 7px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .slider-row { display: flex; flex-direction: column; gap: 4px; }
-    .slider-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
-    .slider-controls { display: flex; align-items: center; gap: 8px; }
-    input[type="range"] { flex: 1; accent-color: var(--accent); height: 4px; cursor: pointer; }
+    .slider-row { display: flex; flex-direction: column; gap: 5px; }
+    .slider-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); }
+    .slider-controls { display: flex; align-items: center; gap: 10px; }
+
+    input[type="range"] {
+      flex: 1; accent-color: var(--accent); height: 6px; cursor: pointer;
+    }
     input[type="range"]:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
     .num-input {
-      width: 72px; height: 28px; padding: 0 6px; border: 1px solid var(--border);
-      border-radius: 4px; background: var(--bg-subtle); color: var(--text-primary);
-      font-family: var(--font-mono); font-size: 12px; text-align: right;
+      width: 78px; height: 32px; padding: 0 8px; border: 1px solid var(--border-strong);
+      border-radius: 5px; background: var(--bg-subtle); color: var(--text-primary);
+      font-family: var(--font-mono); font-size: 13px; text-align: right;
     }
     .num-input:focus { outline: none; border-color: var(--accent); background: var(--bg-surface); }
     .num-input:disabled { opacity: 0.55; cursor: not-allowed; }
+    .num-input.invalid { border-color: var(--neg); background: var(--neg-soft); }
 
     .mini-stat-box {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; background: var(--bg-subtle); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); font-size: 11.5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 12.5px;
     }
     .regime-note {
-      font-size: 11.5px; color: var(--text-secondary); background: var(--bg-subtle);
-      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; line-height: 1.45;
+      font-size: 12.5px; color: var(--text-secondary); background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; line-height: 1.5;
     }
 
     /* CHARTS & WORKSPACE TABS */
-    .workspace-tabs {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    }
+    .workspace-tabs { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .chart-body { padding: 14px 16px; }
+    .chart-body { padding: 14px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .svg-responsive { width: 100%; height: auto; display: block; }
 
     /* SENSITIVITY 5x5 MATRIX */
-    .matrix-wrap { overflow-x: auto; padding: 14px 16px; }
-    .sens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 480px; }
-    .sens-table th { font-size: 11px; font-weight: 600; color: var(--text-secondary); padding: 6px 4px; text-align: center; }
-    .sens-table th.row-hdr { text-align: right; padding-right: 8px; white-space: nowrap; }
+    .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px; }
+    .sens-table { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 520px; }
+    .sens-table th { font-size: 12px; font-weight: 600; color: var(--text-secondary); padding: 7px 5px; text-align: center; }
+    .sens-table th.row-hdr {
+      text-align: right; padding-right: 10px; white-space: nowrap;
+      position: sticky; left: 0; z-index: 2; background: var(--bg-surface);
+    }
     .sens-cell {
-      padding: 9px 6px; text-align: center; border-radius: 5px; border: 1px solid var(--border);
-      cursor: pointer; font-size: 12px; font-weight: 500; transition: transform 100ms ease, border-color 140ms ease;
+      padding: 10px 6px; text-align: center; border-radius: 5px; border: 1px solid var(--border);
+      cursor: pointer; font-size: 12.5px; font-weight: 500; transition: transform 100ms ease, border-color 140ms ease;
     }
     .sens-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
     .sens-cell.active-cell { outline: 2px solid var(--accent); outline-offset: -1px; font-weight: 700; }
 
-    /* CONSOLIDATED P&L TABLE */
-    .pnl-wrap { overflow-x: auto; }
-    .pnl-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    /* P&L TABLE */
+    .pnl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .pnl-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .pnl-table th {
-      text-align: right; padding: 9px 10px; font-size: 10.5px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary);
-      background: var(--bg-subtle); border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+      text-align: right; padding: 9px 7px; font-size: 12px; font-weight: 600;
+      color: var(--text-secondary); background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-strong); white-space: nowrap;
     }
     .pnl-table th:first-child, .pnl-table td:first-child {
-      text-align: left; padding-left: 14px; position: sticky; left: 0; z-index: 2;
-      background: var(--bg-surface); border-right: 1px solid var(--border);
+      text-align: left; padding-left: 14px; padding-right: 10px; position: sticky; left: 0; z-index: 2;
+      background: var(--bg-surface); border-right: 1px solid var(--border); max-width: 230px;
     }
     .pnl-table th:first-child { background: var(--bg-subtle); z-index: 3; }
-    .pnl-table td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    .pnl-row-sub td { background: var(--bg-subtle); color: var(--text-secondary); font-size: 11px; padding-top: 5px; padding-bottom: 5px; }
-    .pnl-row-sub td:first-child { padding-left: 30px; background: var(--bg-subtle); }
+    .pnl-table td { text-align: right; padding: 8px 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .pnl-row-sub td { background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; padding-top: 6px; padding-bottom: 6px; }
+    .pnl-row-sub td:first-child { padding-left: 28px; background: var(--bg-subtle); }
     .pnl-row-total td { font-weight: 600; background: var(--bg-subtle); border-top: 1px solid var(--border-strong); }
     .pnl-row-total td:first-child { background: var(--bg-subtle); }
     .pnl-row-ebitda td {
@@ -386,24 +423,24 @@
     .pnl-row-net td:first-child { background: var(--bg-subtle); }
     .pnl-expand-btn {
       display: inline-flex; align-items: center; gap: 6px; background: none; border: none;
-      color: var(--text-primary); font: inherit; font-weight: 500; cursor: pointer; padding: 0;
+      color: var(--text-primary); font: inherit; font-weight: 500; cursor: pointer; padding: 2px 0; text-align: left;
     }
     .pnl-adj-input {
-      width: 66px; height: 24px; padding: 0 5px; border: 1px solid var(--border-strong);
+      width: 68px; height: 28px; padding: 0 6px; border: 1px solid var(--border-strong);
       border-radius: 4px; background: var(--bg-surface); color: var(--text-primary);
-      font-family: var(--font-mono); font-size: 11.5px; text-align: right;
+      font-family: var(--font-mono); font-size: 12.5px; text-align: right;
     }
     .pnl-adj-input:focus { outline: none; border-color: var(--accent); }
     .method-note {
       padding: 12px 16px; background: var(--bg-subtle); border-top: 1px solid var(--border);
-      font-size: 11.5px; color: var(--text-secondary); line-height: 1.55;
+      font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
     }
 
     /* MEMO */
     .memo-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
     .memo-content {
       background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 15px 17px; font-size: 13px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap;
+      padding: 16px 18px; font-size: 13.5px; line-height: 1.65; color: var(--text-primary); white-space: pre-wrap;
     }
 
     /* MODAL MI ESCALA */
@@ -418,33 +455,47 @@
       box-shadow: var(--shadow-md); display: flex; flex-direction: column;
     }
     .modal-head {
-      padding: 13px 18px; border-bottom: 1px solid var(--border);
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .modal-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
-    .modal-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .modal-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .modal-table th {
-      text-align: right; padding: 8px; font-size: 10.5px; text-transform: uppercase;
+      text-align: right; padding: 9px 8px; font-size: 12px; font-weight: 600;
       color: var(--text-secondary); background: var(--bg-subtle); border-bottom: 1px solid var(--border-strong);
     }
     .modal-table th:first-child, .modal-table td:first-child { text-align: left; }
-    .modal-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    .modal-table td { text-align: right; padding: 8px; border-bottom: 1px solid var(--border); }
+    .modal-cards-mobile { display: none; flex-direction: column; gap: 10px; }
+    .mscale-card {
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 12px; background: var(--bg-subtle); display: flex; flex-direction: column; gap: 10px;
+    }
+    .mscale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mscale-field { display: flex; flex-direction: column; gap: 4px; }
+    .mscale-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .modal-foot {
       padding: 12px 18px; border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: flex-end; gap: 8px;
     }
 
-    /* TOAST & MOBILE NAV */
+    /* TOAST WITH OPTIONAL UNDO */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 85;
       background: var(--text-primary); color: var(--bg-surface);
       padding: 10px 14px; border-radius: var(--radius-sm);
-      font-size: 12.5px; font-weight: 500; box-shadow: var(--shadow-md);
+      font-size: 13px; font-weight: 500; box-shadow: var(--shadow-md);
       opacity: 0; transform: translateY(8px); pointer-events: none;
       transition: opacity 180ms ease, transform 180ms ease;
+      display: inline-flex; align-items: center; gap: 10px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: var(--accent); color: #FFFFFF; border: none; border-radius: 4px;
+      padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
 
+    /* MOBILE BOTTOM NAV */
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: var(--bg-surface); border-top: 1px solid var(--border);
@@ -454,59 +505,106 @@
     .mnav-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       min-height: 44px; border: none; border-radius: 6px; background: transparent;
-      color: var(--text-secondary); font-family: var(--font-sans); font-size: 11px; font-weight: 500; cursor: pointer;
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .mnav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .mnav-btn.active { background: var(--accent-soft); color: var(--accent); }
 
     .mobile-only { display: none; }
     .hidden { display: none !important; }
 
-    @media (max-width: 1100px) {
+    /* TABLET & SMALL DESKTOP */
+    @media (max-width: 1120px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
       .inspector-grid { grid-template-columns: 1fr; }
       .insp-col { border-right: none; border-bottom: 1px solid var(--border); }
       .insp-col:last-child { border-bottom: none; }
+      .brand-sub { display: none; }
     }
 
+    /* MOBILE (<= 900PX): NATIVE-FEELING ADAPTATION */
     @media (max-width: 900px) {
-      .app-header { padding: 10px 14px; }
+      .app-header { height: 52px; padding: 0 12px; display: flex; align-items: center; }
+      .header-inner { width: 100%; }
+      .brand-sub, .demo-pill { display: none; }
+      .desktop-action { display: none !important; }
       .mobile-kpi-bar { display: block; }
       .mobile-bottom-nav { display: block; }
       .mobile-only { display: flex; }
       .desktop-only { display: none !important; }
-      .main-container { padding: 12px 14px 88px; gap: 12px; }
+      .main-container { padding: 12px 12px 88px; gap: 12px; }
       .kpi-grid { grid-template-columns: 1fr; }
-      .toast { bottom: 74px; right: 14px; left: 14px; text-align: center; }
+
+      /* Switch Macro Board from 11-col table to clean stacked cards */
+      .macro-table-wrap { display: none; }
+      .macro-cards-mobile { display: flex; }
+
+      /* Switch Modal Mi Escala from table to stacked cards */
+      .modal-table-wrap { display: none; }
+      .modal-cards-mobile { display: flex; }
+
+      /* P&L Mobile: disable sticky occlusion & wrap long labels cleanly */
+      .pnl-table th:first-child, .pnl-table td:first-child {
+        position: static; max-width: 158px; white-space: normal; line-height: 1.25;
+        border-right: none; padding-left: 12px; padding-right: 6px;
+      }
+      .pnl-table td, .pnl-table th { padding: 9px 8px; }
+      .pnl-row-sub td:first-child { padding-left: 20px; }
+
+      /* Single-row scrollable pill strip for Mobile P&L entities */
+      #mobilePnlTabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      #mobilePnlTabs .seg-btn { flex: 0 0 auto; min-height: 44px; padding: 0 14px; }
+
+      /* Keep SVG charts legible on 390px via smooth horizontal scroll */
+      .svg-responsive { min-width: 520px; }
+
+      /* Touch targets >= 44px & 16px inputs (prevents iOS Safari auto-zoom) */
+      .btn, .btn-sm, .seg-btn, .country-chip { min-height: 44px; }
+      .num-input, .pnl-adj-input {
+        font-size: 16px; min-height: 44px; width: 100%; max-width: 112px;
+      }
+      .mscale-field .num-input { max-width: none; }
+      .pnl-adj-input { width: 88px; }
+      input[type="range"] { height: 28px; }
+      .tip-trigger { width: 28px; height: 28px; font-size: 13px; }
+      .sens-cell { min-height: 44px; font-size: 13px; }
+      .pnl-expand-btn { min-height: 36px; }
+      .toast { bottom: 74px; right: 12px; left: 12px; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
   <div class="error-banner" id="errorBanner" role="alert"></div>
 
-  <!-- HEADER -->
+  <!-- COMPACT STICKY HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-mark">CK</div>
-        <div>
+        <div class="brand-copy">
           <div class="brand-title-row">
             <span class="brand-title">CLINK // LATAM FP&amp;A</span>
-            <span class="demo-pill" id="headerScalePill">8 Países Activos · Base $0.00M</span>
+            <span class="demo-pill" id="headerScalePill">8 Países · Base $92.00M</span>
           </div>
-          <div class="brand-sub">Cockpit FP&amp;A Multi-País (AR · CL · PE · EC · PA · CO · MX · VE) — Inflación, Tipo de Cambio (NIC 21 / NIC 29), Brecha FX, RECPAM e Impuesto a las Ganancias.</div>
+          <div class="brand-sub">Cockpit Multi-País (AR · CL · PE · EC · PA · CO · MX · VE) — Inflación, TC NIC 21/29, Brecha FX, RECPAM e Imp. Ganancias.</div>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn" id="btnOpenScale">Mi Escala / Países</button>
-        <button type="button" class="btn" id="btnExportCsv">Exportar CSV</button>
-        <button type="button" class="btn" id="btnReset">Restablecer</button>
-        <button type="button" class="btn" id="btnTheme" aria-label="Cambiar tema">Grafito</button>
+        <button type="button" class="btn" id="btnOpenScale">Mi Escala</button>
+        <button type="button" class="btn desktop-action" id="btnExportCsv">Exportar CSV</button>
+        <button type="button" class="btn desktop-action" id="btnReset">Restablecer</button>
+        <button type="button" class="btn desktop-action" id="btnTheme" aria-label="Cambiar tema"></button>
+        <button type="button" class="btn mobile-only" id="btnMobileMenu" aria-label="Más acciones" aria-expanded="false">⋯</button>
+        <div class="mobile-menu-dropdown" id="mobileMenuDropdown" role="menu">
+          <button type="button" class="mobile-menu-item" id="mBtnExportCsv" role="menuitem"><span>Exportar CSV</span></button>
+          <button type="button" class="mobile-menu-item" id="mBtnReset" role="menuitem"><span>Restablecer Base</span></button>
+          <button type="button" class="mobile-menu-item" id="mBtnTheme" role="menuitem"><span id="mThemeLabel">Tema Grafito</span></button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- MOBILE STICKY KPI BAR -->
+  <!-- MOBILE STICKY KPI BAR (STICKS CLEANLY AT TOP: 52PX) -->
   <div class="mobile-kpi-bar" aria-live="polite">
     <div class="mobile-kpi-grid">
       <div class="mkpi-item">
@@ -527,7 +625,7 @@
   <main class="main-container">
     <!-- SECTION: SIMULAR -->
     <section id="sec-simular" style="display:flex; flex-direction:column; gap:14px;">
-      <!-- TOOLBAR: SCENARIOS, FX REPORTING & COUNTRY FILTER -->
+      <!-- TOOLBAR -->
       <div class="toolbar-card">
         <div class="toolbar-row">
           <div class="toolbar-group">
@@ -537,27 +635,28 @@
             </span>
             <div class="segmented" role="tablist" aria-label="Escenarios Macro">
               <button type="button" class="seg-btn active" data-scenario="base">Presupuesto Base</button>
-              <button type="button" class="seg-btn" data-scenario="hiper_lag">Atraso Cambiario AR/VE</button>
-              <button type="button" class="seg-btn" data-scenario="fx_shock">Devaluación Andina / MX</button>
-              <button type="button" class="seg-btn" data-scenario="stress">Estrés Regional LATAM</button>
+              <button type="button" class="seg-btn" data-scenario="hiper_lag">Atraso AR/VE</button>
+              <button type="button" class="seg-btn" data-scenario="fx_shock">Deval. Andina/MX</button>
+              <button type="button" class="seg-btn" data-scenario="stress">Estrés Regional</button>
             </div>
+            <span class="badge badge-warn hidden" id="customScenarioBadge">Personalizado</span>
           </div>
 
           <div class="toolbar-group">
             <span class="toolbar-label">
-              TC Reporting AR/VE
-              <button type="button" class="tip-trigger" data-tip="brecha" aria-label="Explicación TC Oficial vs Financiero">?</button>
+              TC Reporte AR/VE
+              <button type="button" class="tip-trigger" data-tip="brecha" aria-label="TC Oficial vs Financiero">?</button>
             </span>
             <div class="segmented" role="tablist" aria-label="Tipo de cambio de reporte AR/VE">
-              <button type="button" class="seg-btn active" data-fxmode="official">Oficial (BCRA / BCV)</button>
-              <button type="button" class="seg-btn" data-fxmode="parallel">Financiero (CCL / Paralelo)</button>
+              <button type="button" class="seg-btn active" data-fxmode="official">Oficial</button>
+              <button type="button" class="seg-btn" data-fxmode="parallel">CCL / Paralelo</button>
             </div>
           </div>
         </div>
 
         <div class="toolbar-row" style="border-top:1px solid var(--border); padding-top:9px;">
           <div class="toolbar-group">
-            <span class="toolbar-label">Países Activos</span>
+            <span class="toolbar-label">Países</span>
             <div class="country-chips" id="countryChips"></div>
           </div>
           <div class="toolbar-group">
@@ -571,45 +670,53 @@
       <!-- 4 EXECUTIVE CONSOLIDATED KPI CARDS -->
       <div class="kpi-grid" id="kpiGrid"></div>
 
-      <!-- MACRO BOARD: ALL ACTIVE COUNTRIES AT A GLANCE (INFLATION + FX + USD INFLATION + EBITDA) -->
+      <!-- MACRO BOARD: CLEAN TABLE ON DESKTOP + STACKED CARDS ON MOBILE -->
       <div class="panel">
         <div class="panel-head">
           <div>
             <div class="panel-title">
-              Tablero Macro Regional — Inflación y Tipo de Cambio por País
+              Tablero Macro Regional — Inflación y Tipo de Cambio
               <button type="button" class="tip-trigger" data-tip="usdinf" aria-label="Fórmula Inflación en USD">?</button>
             </div>
-            <div class="panel-subtitle">Editá TC Inicio, Inflación YoY o Devaluación directo en la tabla, o hacé clic en un país para abrir su configuración detallada abajo</div>
+            <div class="panel-subtitle">Seleccioná cualquier país para ajustar su inflación, tipo de cambio, brecha y costos en el Inspector</div>
           </div>
           <span class="badge badge-neutral num" id="macroSpreadBadge">Spread Infl. USD: 0.0%</span>
         </div>
+
+        <!-- Desktop Table -->
         <div class="macro-table-wrap">
           <table class="macro-table">
             <thead>
               <tr>
                 <th>País</th>
-                <th>Régimen / Norma</th>
+                <th>Régimen</th>
                 <th>TC Inicio</th>
-                <th>Inflación YoY</th>
-                <th>Deval. FX YoY</th>
-                <th>TC Prom. (NIC 21)</th>
-                <th>TC Cierre (NIC 29)</th>
-                <th>Brecha / TC Fin.</th>
-                <th>Inflación en USD</th>
+                <th>Infl. YoY</th>
+                <th>Deval. FX</th>
+                <th>TC Prom.</th>
+                <th>TC Cierre</th>
+                <th>Brecha / Fin.</th>
+                <th>Infl. USD</th>
                 <th>EBITDA ($K)</th>
-                <th>Δ vs Budget</th>
+                <th>Δ vs Bud</th>
               </tr>
             </thead>
             <tbody id="macroTableBody"></tbody>
           </table>
         </div>
+
+        <!-- Mobile Cards -->
+        <div class="macro-cards-mobile" id="macroCardsMobile"></div>
       </div>
 
       <!-- SELECTED COUNTRY DETAILED INSPECTOR -->
       <div class="panel" id="countryInspectorPanel">
         <div class="panel-head">
           <div class="entity-tag" id="inspHeaderLeft"></div>
-          <div class="toolbar-group" id="inspQuickTabs"></div>
+          <div class="toolbar-group">
+            <div class="segmented" id="inspQuickTabs"></div>
+            <button type="button" class="btn btn-sm" id="btnResetCountry">Base País</button>
+          </div>
         </div>
         <div class="inspector-grid" id="inspBody"></div>
       </div>
@@ -619,10 +726,10 @@
     <div class="workspace-tabs desktop-only">
       <div class="segmented" role="tablist" aria-label="Vistas de Análisis">
         <button type="button" class="seg-btn active" data-dtab="analisis">Análisis Macro, Waterfall y Sensibilidad 5×5</button>
-        <button type="button" class="seg-btn" data-dtab="pnl">Estado de Resultados Consolidado (P&amp;L hasta Net Income)</button>
+        <button type="button" class="seg-btn" data-dtab="pnl">Estado de Resultados Consolidado (P&amp;L)</button>
         <button type="button" class="seg-btn" data-dtab="memo">Memo de Directorio</button>
       </div>
-      <span class="muted num" style="font-size:11.5px; display:inline-flex; align-items:center;" id="reconcilePill">
+      <span class="muted num" style="font-size:12px; display:inline-flex; align-items:center;" id="reconcilePill">
         Conciliación Waterfall: Δ $0
       </span>
     </div>
@@ -633,8 +740,8 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <div class="panel-title">Comparativa Inflación Local vs. Devaluación vs. Inflación en USD</div>
-              <div class="panel-subtitle">Visión comparada de todos los países activos (en % YoY)</div>
+              <div class="panel-title">Comparativa Inflación vs. Devaluación vs. Inflación USD</div>
+              <div class="panel-subtitle">Todos los países activos (% YoY) · Deslizá horizontalmente en celular</div>
             </div>
           </div>
           <div class="chart-body" id="chart-macro"></div>
@@ -647,7 +754,7 @@
                 Puente de EBITDA Consolidado (USD $K)
                 <button type="button" class="tip-trigger" data-tip="waterfall" aria-label="Conciliación Waterfall">?</button>
               </div>
-              <div class="panel-subtitle">Presupuesto Base → Impacto por País Activo → EBITDA Simulado</div>
+              <div class="panel-subtitle">Presupuesto Base → Impacto por País Activo → Simulado</div>
             </div>
             <span class="badge badge-pos num" id="wfReconcileBadge">Conciliación: Δ $0</span>
           </div>
@@ -659,8 +766,8 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title" id="sensTitle">Matriz de Sensibilidad 5×5 Interactiva (EBITDA Consolidado USD $K)</div>
-            <div class="panel-subtitle" id="sensSubtitle">Hacé clic en cualquier celda para aplicar esa combinación en el país seleccionado</div>
+            <div class="panel-title" id="sensTitle">Matriz de Sensibilidad 5×5 (EBITDA Consolidado USD $K)</div>
+            <div class="panel-subtitle" id="sensSubtitle">Tocá cualquier celda para aplicar esa combinación en el país seleccionado</div>
           </div>
           <div class="segmented" id="sensCountryTabs" role="tablist" aria-label="País de Sensibilidad"></div>
         </div>
@@ -673,19 +780,19 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title">Estado de Resultados Consolidado (P&amp;L — Hasta Resultado Neto)</div>
-            <div class="panel-subtitle">Cifras en USD ($K) o Moneda Local · Negativos entre paréntesis · Tasa impositiva corporativa por país</div>
+            <div class="panel-title">Estado de Resultados Consolidado (P&amp;L hasta Net Income)</div>
+            <div class="panel-subtitle">Miles de USD ($K) o Moneda Local · Negativos entre paréntesis</div>
           </div>
           <div class="toolbar-group">
             <div class="segmented" role="tablist" aria-label="Moneda P&L">
               <button type="button" class="seg-btn active" data-curr="USD">USD Consolidado</button>
-              <button type="button" class="seg-btn" data-curr="LOCAL">Moneda Local (NIC 21 / NIC 29)</button>
+              <button type="button" class="seg-btn" data-curr="LOCAL">Moneda Local</button>
             </div>
           </div>
         </div>
 
-        <div style="padding:10px 14px 0;" class="mobile-only">
-          <div class="segmented" id="mobilePnlTabs" style="width:100%; overflow-x:auto;" role="tablist"></div>
+        <div style="padding:10px 12px 0;" class="mobile-only">
+          <div class="segmented" id="mobilePnlTabs" style="width:100%;" role="tablist"></div>
         </div>
 
         <div class="pnl-wrap">
@@ -705,13 +812,13 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">Memo Ejecutivo de Directorio</div>
-            <div class="panel-subtitle">Generado automáticamente con los números y países activos de tu simulación</div>
+            <div class="panel-subtitle">Generado automáticamente con los números exactos de tu simulación</div>
           </div>
           <div class="toolbar-group">
             <div class="segmented" role="tablist" aria-label="Tono del Memo">
-              <button type="button" class="seg-btn active" data-tone="ceo">Directorio / CEO</button>
-              <button type="button" class="seg-btn" data-tone="mgr">Gerentes de País</button>
-              <button type="button" class="seg-btn" data-tone="wa">WhatsApp Ejecutivo</button>
+              <button type="button" class="seg-btn active" data-tone="ceo">Directorio</button>
+              <button type="button" class="seg-btn" data-tone="mgr">Gerentes</button>
+              <button type="button" class="seg-btn" data-tone="wa">WhatsApp</button>
             </div>
             <button type="button" class="btn btn-primary" id="btnCopyMemo">Copiar Memo</button>
           </div>
@@ -742,7 +849,7 @@
       <div class="modal-head">
         <div>
           <div class="panel-title" id="scaleModalTitle">Mi Escala — Presupuesto Base por País</div>
-          <div class="panel-subtitle">Editá Ventas Anuales ($M USD), Margen Bruto %, OPEX %, Tax Rate % y TC Inicial de cada operación</div>
+          <div class="panel-subtitle">Editá Ventas ($M USD), Margen Bruto %, OPEX %, Tax % y TC Inicial</div>
         </div>
         <button type="button" class="btn" id="btnCloseScale">Cerrar</button>
       </div>
@@ -750,26 +857,27 @@
         <div class="toolbar-group">
           <span class="toolbar-label">Presets</span>
           <div class="segmented">
-            <button type="button" class="seg-btn" data-scalepreset="demo">Demo 8 Países ($92.0M)</button>
-            <button type="button" class="seg-btn" data-scalepreset="mid">Mid-Market ($36.0M)</button>
-            <button type="button" class="seg-btn" data-scalepreset="corp">Corp LATAM ($210.0M)</button>
+            <button type="button" class="seg-btn" data-scalepreset="demo">Demo ($92M)</button>
+            <button type="button" class="seg-btn" data-scalepreset="mid">Mid-Market ($36M)</button>
+            <button type="button" class="seg-btn" data-scalepreset="corp">Corp ($210M)</button>
           </div>
         </div>
-        <div style="overflow-x:auto;">
+        <div class="modal-table-wrap" style="overflow-x:auto;">
           <table class="modal-table">
             <thead>
               <tr>
                 <th>País</th>
-                <th>Ventas Base ($M)</th>
-                <th>Margen Bruto %</th>
-                <th>OPEX % s/Vtas</th>
+                <th>Ventas ($M)</th>
+                <th>M. Bruto %</th>
+                <th>OPEX %</th>
                 <th>TC Inicio</th>
-                <th>Imp. Ganancias %</th>
+                <th>Tax %</th>
               </tr>
             </thead>
             <tbody id="scaleModalBody"></tbody>
           </table>
         </div>
+        <div class="modal-cards-mobile" id="scaleModalCards"></div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" id="btnCancelScale">Cancelar</button>
@@ -779,7 +887,10 @@
   </div>
 
   <!-- TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="toast-undo hidden" id="toastUndoBtn">Deshacer</button>
+  </div>
 
   <script>
     (function () {
@@ -799,11 +910,11 @@
       }
       function safeSetStorage(key, value) {
         memStorage[key] = value;
-        try { window.localStorage.setItem(key, value); } catch (e) { /* sandbox fallback */ }
+        try { window.localStorage.setItem(key, value); } catch (e) { /* sandbox */ }
       }
 
       // =======================================================================
-      // 2. INLINE SVG FLAGS (8 COUNTRIES: AR, CL, PE, EC, PA, CO, MX, VE)
+      // 2. INLINE SVG FLAGS & ICONS
       // =======================================================================
       let flagUid = 0;
       function flagSVG(code, w, h) {
@@ -836,6 +947,9 @@
         );
       }
 
+      const ICON_MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const ICON_SUN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
       // =======================================================================
       // 3. TOOLTIPS
       // =======================================================================
@@ -843,98 +957,105 @@
         usdinf: {
           title: 'Inflación en USD (Atraso / Adelanto Cambiario)',
           formula: '((1 + Inflación Local) / (1 + Devaluación FX)) − 1',
-          body: 'En países con moneda propia mide el encarecimiento real en dólares. En economías dolarizadas (EC, PA) la devaluación es 0%, por lo que Inflación en USD = Inflación Local.'
+          body: 'Mide cuánto se encarecen los costos locales medidos en dólares. En Ecuador y Panamá (dolarizados) la devaluación es 0%, así que Inflación en USD = Inflación Local.'
         },
         basezero: {
           title: 'Presupuesto Base Conciliado (Δ $0K)',
-          formula: 'Factor Relativo = (1 + Infl. USD Simulada) / (1 + Infl. USD Budget)',
-          body: 'El Presupuesto Base incorpora sus propios supuestos macro. Los desvíos vs. Budget reflejan exclusivamente el diferencial entre el escenario simulado y el Budget, garantizando Δ $0 en Base.'
+          formula: 'Factor Relativo = (1 + Infl. USD Sim.) / (1 + Infl. USD Budget)',
+          body: 'El Presupuesto Base incorpora sus propios supuestos macro. Los desvíos vs. Budget reflejan solo el diferencial contra el escenario base, garantizando Δ $0.'
         },
         brecha: {
           title: 'TC Oficial vs. Financiero (AR / VE)',
           formula: 'TC Financiero = TC Cierre Oficial × (1 + Brecha %)',
-          body: 'En Argentina (CCL/MEP) y Venezuela (Paralelo) permite elegir si el reporte consolidado a casa matriz convierte resultados al TC Oficial (contable) o al TC Financiero efectivo.'
+          body: 'Permite elegir si Argentina (CCL/MEP) y Venezuela (Paralelo) convierten resultados al TC Oficial contable o al TC Financiero efectivo.'
         },
         recpam: {
           title: 'RECPAM (NIC 29 — Posición Monetaria Neta)',
           formula: 'RECPAM = −(Posición Monetaria Neta Local × Inflación)',
-          body: 'Posición Activa (+): caja/créditos en moneda local superan pasivos → pérdida por inflación. Posición Pasiva (−): deuda en moneda local supera activos → ganancia por licuación.'
+          body: 'Posición Activa (+): caja/créditos locales superan pasivos → pérdida. Posición Pasiva (−): deuda en moneda local supera activos → ganancia por licuación.'
+        },
+        pass: {
+          title: 'Pass-Through de Precios Locales (%)',
+          formula: 'Factor Ingresos Locales = 1 + Δ Infl. USD × Pass-Through',
+          body: 'Qué porcentaje de la variación de inflación en dólares lográs trasladar efectivamente a precios locales sin perder volumen.'
+        },
+        sal: {
+          title: 'Desvío Salarial / Costos Real (%)',
+          formula: 'Impacto adicional: 50% en COGS local · 70% en OPEX local',
+          body: 'Ajuste de salarios y servicios locales por encima (+) o por debajo (−) de la inflación local proyectada.'
+        },
+        adj: {
+          title: 'Ajuste Manual Extraordinario ($K USD)',
+          formula: 'EBITDA = Margen Bruto − OPEX + Adj. Manual',
+          body: 'Permite sumar (+) o restar (−) partidas no recurrentes o ahorros puntuales directamente en el EBITDA de cada país.'
         },
         waterfall: {
           title: 'Conciliación Waterfall (Δ $0)',
           formula: 'EBITDA Base + Σ Impactos Países Activos = EBITDA Simulado',
-          body: 'Comprueba en tiempo real que la suma de impactos individuales cierre exactamente contra el EBITDA Consolidado del P&L.'
+          body: 'Comprueba en tiempo real que la suma de impactos por país cierre exactamente contra el EBITDA Consolidado del P&L.'
         }
       };
 
       // =======================================================================
-      // 4. MASTER COUNTRY METADATA (8 COUNTRIES)
+      // 4. MASTER METADATA (8 COUNTRIES)
       // =======================================================================
       const ALL_COUNTRIES = ['AR', 'CL', 'PE', 'EC', 'PA', 'CO', 'MX', 'VE'];
 
       const ENTITIES = {
         AR: {
-          code: 'AR-01', name: 'Argentina', city: 'Buenos Aires', curr: 'ARS',
-          regime: 'hyper', regimeLabel: 'NIC 29 · Hiperinflación',
-          normNote: 'Convierte P&L a TC de Cierre (NIC 29), admite brecha CCL/MEP y RECPAM por posición monetaria neta en ARS.',
-          fxDec: 0, localDiv: 1000, localUnit: 'ARS M', daPct: 4.0, finBasePct: -2.2, color: '#2563EB',
-          defaultProfile: 'export',
+          code: 'AR-01', name: 'Argentina', curr: 'ARS',
+          regime: 'hyper', regimeShort: 'NIC 29', regimeLabel: 'NIC 29 · Hiperinflación',
+          normNote: 'Convierte P&L a TC Cierre (NIC 29), admite brecha CCL/MEP y RECPAM por posición monetaria neta en ARS.',
+          fxDec: 0, localDiv: 1000, localUnit: 'ARS M', daPct: 4.0, finBasePct: -2.2, defaultProfile: 'export',
           bounds: { infl: [5, 140, 1], deval: [0, 140, 1], gap: [0, 80, 1], pass: [20, 110, 5], sal: [-10, 20, 0.5] }
         },
         CL: {
-          code: 'CL-02', name: 'Chile', city: 'Santiago', curr: 'CLP',
-          regime: 'float', regimeLabel: 'NIC 21 · Flotación CLP',
-          normNote: 'Convierte P&L a TC Promedio del período (NIC 21). Contratos locales suelen indexarse a UF; volatilidad ligada al cobre.',
-          fxDec: 0, localDiv: 1000, localUnit: 'CLP M', daPct: 3.6, finBasePct: -0.9, color: '#0284C7',
-          defaultProfile: 'domestic',
+          code: 'CL-02', name: 'Chile', curr: 'CLP',
+          regime: 'float', regimeShort: 'NIC 21', regimeLabel: 'NIC 21 · Flotación CLP',
+          normNote: 'Convierte P&L a TC Promedio (NIC 21). Contratos locales suelen indexarse a UF; FX sensible al ciclo del cobre.',
+          fxDec: 0, localDiv: 1000, localUnit: 'CLP M', daPct: 3.6, finBasePct: -0.9, defaultProfile: 'domestic',
           bounds: { infl: [0, 15, 0.2], deval: [-15, 30, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 12, 0.5] }
         },
         PE: {
-          code: 'PE-03', name: 'Perú', city: 'Lima', curr: 'PEN',
-          regime: 'float', regimeLabel: 'NIC 21 · Meta BCRP',
-          normNote: 'Convierte P&L a TC Promedio (NIC 21). Ancla de estabilidad monetaria en la región (rango meta BCRP 1%–3%).',
-          fxDec: 2, localDiv: 1, localUnit: 'PEN K', daPct: 3.5, finBasePct: -0.6, color: '#DC2626',
-          defaultProfile: 'domestic',
+          code: 'PE-03', name: 'Perú', curr: 'PEN',
+          regime: 'float', regimeShort: 'NIC 21', regimeLabel: 'NIC 21 · Meta BCRP',
+          normNote: 'Convierte P&L a TC Promedio (NIC 21). Ancla de estabilidad monetaria en la región (meta BCRP 1%–3%).',
+          fxDec: 2, localDiv: 1, localUnit: 'PEN K', daPct: 3.5, finBasePct: -0.6, defaultProfile: 'domestic',
           bounds: { infl: [0, 12, 0.2], deval: [-10, 20, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 12, 0.5] }
         },
         EC: {
-          code: 'EC-04', name: 'Ecuador', city: 'Quito', curr: 'USD',
-          regime: 'dollarized', regimeLabel: 'Dolarizado · USD',
-          normNote: 'Economía dolarizada (FX 1:1, devaluación 0%). El riesgo financiero se concentra en inflación local de costos en USD y presión fiscal/ISD.',
-          fxDec: 2, localDiv: 1, localUnit: 'USD K', daPct: 3.4, finBasePct: -0.8, color: '#D97706',
-          defaultProfile: 'domestic',
+          code: 'EC-04', name: 'Ecuador', curr: 'USD',
+          regime: 'dollarized', regimeShort: 'USD 1:1', regimeLabel: 'Dolarizado · USD',
+          normNote: 'Economía dolarizada (FX 1:1, devaluación 0%). El riesgo financiero pasa por inflación local en USD y carga fiscal.',
+          fxDec: 2, localDiv: 1, localUnit: 'USD K', daPct: 3.4, finBasePct: -0.8, defaultProfile: 'domestic',
           bounds: { infl: [-1, 12, 0.2], deval: [0, 0, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 12, 0.5] }
         },
         PA: {
-          code: 'PA-05', name: 'Panamá', city: 'Ciudad de Panamá', curr: 'USD',
-          regime: 'dollarized', regimeLabel: 'Dolarizado · Hub USD',
-          normNote: 'Economía dolarizada (PAB 1:1 USD) de baja inflación. Funciona como ancla de costos en dólares y hub regional de servicios.',
-          fxDec: 2, localDiv: 1, localUnit: 'USD K', daPct: 3.0, finBasePct: -0.5, color: '#059669',
-          defaultProfile: 'export',
+          code: 'PA-05', name: 'Panamá', curr: 'USD',
+          regime: 'dollarized', regimeShort: 'USD 1:1', regimeLabel: 'Dolarizado · Hub USD',
+          normNote: 'Economía dolarizada (PAB 1:1 USD) de baja inflación. Actúa como ancla regional de previsibilidad de costos en USD.',
+          fxDec: 2, localDiv: 1, localUnit: 'USD K', daPct: 3.0, finBasePct: -0.5, defaultProfile: 'export',
           bounds: { infl: [-1, 10, 0.2], deval: [0, 0, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 12, 0.5] }
         },
         CO: {
-          code: 'CO-06', name: 'Colombia', city: 'Bogotá', curr: 'COP',
-          regime: 'float', regimeLabel: 'NIC 21 · Flotación COP',
-          normNote: 'Convierte P&L a TC Promedio (NIC 21). Flotación libre con sensibilidad alta del COP a tasas externas y petróleo; tasa corporativa 35%.',
-          fxDec: 0, localDiv: 1000, localUnit: 'COP M', daPct: 3.8, finBasePct: -1.2, color: '#CA8A04',
-          defaultProfile: 'domestic',
+          code: 'CO-06', name: 'Colombia', curr: 'COP',
+          regime: 'float', regimeShort: 'NIC 21', regimeLabel: 'NIC 21 · Flotación COP',
+          normNote: 'Convierte P&L a TC Promedio (NIC 21). Flotación libre con alta sensibilidad del COP a tasas externas y petróleo.',
+          fxDec: 0, localDiv: 1000, localUnit: 'COP M', daPct: 3.8, finBasePct: -1.2, defaultProfile: 'domestic',
           bounds: { infl: [1, 18, 0.2], deval: [-15, 35, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 15, 0.5] }
         },
         MX: {
-          code: 'MX-07', name: 'México', city: 'CDMX', curr: 'MXN',
-          regime: 'float', regimeLabel: 'NIC 21 · Flotación MXN',
-          normNote: 'Convierte P&L a TC Promedio (NIC 21). Mercado FX de alta liquidez vinculado al ciclo EE.UU. / nearshoring y tasa Banxico.',
-          fxDec: 2, localDiv: 1, localUnit: 'MXN K', daPct: 3.8, finBasePct: -1.0, color: '#15803D',
-          defaultProfile: 'export',
+          code: 'MX-07', name: 'México', curr: 'MXN',
+          regime: 'float', regimeShort: 'NIC 21', regimeLabel: 'NIC 21 · Flotación MXN',
+          normNote: 'Convierte P&L a TC Promedio (NIC 21). Mercado FX de alta liquidez vinculado al ciclo EE.UU. / nearshoring.',
+          fxDec: 2, localDiv: 1, localUnit: 'MXN K', daPct: 3.8, finBasePct: -1.0, defaultProfile: 'export',
           bounds: { infl: [1, 15, 0.2], deval: [-15, 35, 0.5], gap: [0, 0, 1], pass: [30, 105, 5], sal: [-5, 12, 0.5] }
         },
         VE: {
-          code: 'VE-08', name: 'Venezuela', city: 'Caracas', curr: 'VES',
-          regime: 'hyper', regimeLabel: 'NIC 29 · Hiperinflación',
-          normNote: 'Convierte P&L a TC de Cierre (NIC 29). Alta sensibilidad a brecha BCV vs. Paralelo, dolarización transaccional y RECPAM.',
-          fxDec: 2, localDiv: 1, localUnit: 'VES K', daPct: 4.5, finBasePct: -3.0, color: '#9333EA',
-          defaultProfile: 'import',
+          code: 'VE-08', name: 'Venezuela', curr: 'VES',
+          regime: 'hyper', regimeShort: 'NIC 29', regimeLabel: 'NIC 29 · Hiperinflación',
+          normNote: 'Convierte P&L a TC Cierre (NIC 29). Alta exposición a brecha BCV vs. Paralelo, dolarización transaccional y RECPAM.',
+          fxDec: 2, localDiv: 1, localUnit: 'VES K', daPct: 4.5, finBasePct: -3.0, defaultProfile: 'import',
           bounds: { infl: [10, 200, 2], deval: [0, 200, 2], gap: [0, 100, 1], pass: [20, 110, 5], sal: [-10, 25, 0.5] }
         }
       };
@@ -945,7 +1066,6 @@
         import: { label: 'Importadora', short: 'Import', badge: 'Rev 85% Loc · Cost 80% USD', revUsd: 0.15, costUsd: 0.80, opexUsd: 0.20 }
       };
 
-      // Scale presets (rev in USD $K, gm %, opex %, baseFx, taxRate %)
       const SCALE_PRESETS = {
         demo: {
           AR: { rev: 14500, gm: 48.0, opex: 27.5, baseFx: 1120, tax: 35.0 },
@@ -979,7 +1099,6 @@
         }
       };
 
-      // Base budget macro assumptions (Presupuesto Base = Delta $0)
       const BUDGET_MACRO = {
         AR: { infl: 32.0, deval: 24.0, gap: 8.0,  pass: 80, sal: 0.0, monPos: 8.0 },
         CL: { infl: 3.8,  deval: 3.0,  gap: 0.0,  pass: 85, sal: 0.0, monPos: 0.0 },
@@ -992,12 +1111,9 @@
       };
 
       const SCENARIOS = {
-        base: {
-          label: 'Presupuesto Base',
-          data: BUDGET_MACRO
-        },
+        base: { label: 'Presupuesto Base', data: BUDGET_MACRO },
         hiper_lag: {
-          label: 'Atraso Cambiario AR/VE',
+          label: 'Atraso AR/VE',
           data: {
             AR: { infl: 48.0, deval: 16.0, gap: 18.0, pass: 70, sal: 3.5, monPos: 8.0 },
             CL: { infl: 3.9,  deval: 3.2,  gap: 0.0,  pass: 85, sal: 0.0, monPos: 0.0 },
@@ -1010,7 +1126,7 @@
           }
         },
         fx_shock: {
-          label: 'Devaluación Andina / MX',
+          label: 'Deval. Andina/MX',
           data: {
             AR: { infl: 35.0, deval: 28.0, gap: 12.0, pass: 80, sal: 0.5, monPos: 8.0 },
             CL: { infl: 5.2,  deval: 14.0, gap: 0.0,  pass: 75, sal: 1.0, monPos: 0.0 },
@@ -1023,7 +1139,7 @@
           }
         },
         stress: {
-          label: 'Estrés Regional LATAM',
+          label: 'Estrés Regional',
           data: {
             AR: { infl: 62.0, deval: 22.0, gap: 28.0, pass: 65, sal: 4.5, monPos: 8.0 },
             CL: { infl: 6.0,  deval: 15.0, gap: 0.0,  pass: 70, sal: 1.5, monPos: 0.0 },
@@ -1068,7 +1184,8 @@
       const state = {
         theme: safeGetStorage('clink_fpa_theme_v4') === 'dark' ? 'dark' : 'light',
         scenario: 'base',
-        fxMode: 'official', // 'official' | 'parallel' (applies to AR & VE)
+        isCustom: false,
+        fxMode: 'official',
         activeCountries: ALL_COUNTRIES.slice(),
         selectedCountry: 'AR',
         sensCountry: 'AR',
@@ -1081,11 +1198,12 @@
         memoTone: 'ceo',
         desktopTab: 'analisis',
         mobileTab: 'simular',
-        mobilePnlEntity: 'CONS'
+        mobilePnlEntity: 'CONS',
+        undoSnapshot: null
       };
 
       // =======================================================================
-      // 6. FORMATTERS
+      // 6. FORMATTERS & SEMANTIC HELPERS
       // =======================================================================
       function fmtInt(n) {
         const r = Math.round(n);
@@ -1111,10 +1229,7 @@
         const s = '$' + Math.abs(r).toLocaleString('en-US') + 'K';
         return r > 0 ? '+' + s : '(' + s + ')';
       }
-      function fmtPct(n, dec) {
-        const d = dec !== undefined ? dec : 1;
-        return n.toFixed(d) + '%';
-      }
+      function fmtPct(n, dec) { return n.toFixed(dec !== undefined ? dec : 1) + '%'; }
       function fmtSignedPct(n, dec) {
         const d = dec !== undefined ? dec : 1;
         if (Math.abs(n) < 0.05) return '0.0%';
@@ -1122,12 +1237,21 @@
       }
       function fmtFx(code, val) {
         const dec = ENTITIES[code].fxDec;
-        if (dec > 0) return val.toFixed(dec);
-        return Math.round(val).toLocaleString('en-US');
+        return dec > 0 ? val.toFixed(dec) : Math.round(val).toLocaleString('en-US');
+      }
+      function usdInfClass(v) {
+        if (v > 6) return 'badge-neg';
+        if (v < -2) return 'badge-warn';
+        return 'badge-pos';
+      }
+      function usdInfTextClass(v) {
+        if (v > 6) return 'neg';
+        if (v < -2) return 'warn';
+        return 'pos';
       }
 
       // =======================================================================
-      // 7. DETERMINISTIC FP&A FINANCIAL ENGINE (NIC 21 / NIC 29 / BUDGET=0)
+      // 7. DETERMINISTIC FP&A FINANCIAL ENGINE
       // =======================================================================
       function computeEntity(c, macroObj, scaleObj, profileKey, adjVal, fxMode) {
         const ent = ENTITIES[c];
@@ -1137,25 +1261,18 @@
         const infl = macroObj.infl;
         const deval = ent.regime === 'dollarized' ? 0 : macroObj.deval;
         const gap = ent.regime === 'hyper' ? macroObj.gap : 0;
-        const pass = macroObj.pass; // % of local inflation/usdInf passed through to local prices
-        const sal = macroObj.sal;   // Real salary/cost drift above inflation (%)
-        const monPos = ent.regime === 'hyper' ? macroObj.monPos : 0; // % of sales in net local monetary position (+ asset / - liability)
-
+        const pass = macroObj.pass;
+        const sal = macroObj.sal;
+        const monPos = ent.regime === 'hyper' ? macroObj.monPos : 0;
         const baseFx = ent.regime === 'dollarized' ? 1.0 : scaleObj.baseFx;
 
-        // Effective devaluation for USD reporting (includes gap shift if parallel reporting selected on AR/VE)
         const fxAvg = baseFx * (1 + deval / 200);
         const fxClose = baseFx * (1 + deval / 100);
         const fxParallel = fxClose * (1 + gap / 100);
-
-        // Accounting conversion FX used for Local <-> USD
         const fxReport = ent.regime === 'dollarized'
           ? 1.0
-          : (ent.regime === 'hyper'
-              ? (fxMode === 'parallel' ? fxParallel : fxClose)
-              : fxAvg);
+          : (ent.regime === 'hyper' ? (fxMode === 'parallel' ? fxParallel : fxClose) : fxAvg);
 
-        // Budget effective FX & USD inflation (so Base Scenario = exact 0 variance!)
         const budDeval = ent.regime === 'dollarized' ? 0 : bud.deval;
         const budGap = ent.regime === 'hyper' ? bud.gap : 0;
         const budEffDeval = (ent.regime === 'hyper' && fxMode === 'parallel')
@@ -1168,30 +1285,25 @@
         const usdInfBud = ((1 + bud.infl / 100) / (1 + budEffDeval / 100) - 1) * 100;
         const usdInf = ((1 + infl / 100) / (1 + simEffDeval / 100) - 1) * 100;
 
-        // Relative USD inflation ratio vs Budget (equals 1.0000 in Presupuesto Base)
         const relUsdRatio = (1 + usdInf / 100) / (1 + usdInfBud / 100);
         const relUsdDelta = relUsdRatio - 1;
         const salDelta = (sal - bud.sal) / 100;
         const passRatio = pass / 100;
 
-        // Base Budget P&L (in USD $K)
+        // Base Budget P&L
         const revB = scaleObj.rev;
         const cogsB = revB * (1 - scaleObj.gm / 100);
         const opexB = revB * (scaleObj.opex / 100);
         const ebitdaB = revB - cogsB - opexB;
         const daB = revB * (ent.daPct / 100);
         const ebitB = ebitdaB - daB;
-        const recpamB = ent.regime === 'hyper'
-          ? -(revB * (bud.monPos / 100) * (bud.infl / 100) * 0.25)
-          : 0;
+        const recpamB = ent.regime === 'hyper' ? -(revB * (bud.monPos / 100) * (bud.infl / 100) * 0.25) : 0;
         const finNetB = revB * (ent.finBasePct / 100) + recpamB;
         const ebtB = ebitB + finNetB;
         const taxB = ebtB > 0 ? -(ebtB * (scaleObj.tax / 100)) : 0;
         const netB = ebtB + taxB;
 
-        // Simulated P&L relative to Budget
-        // Pass-through governs how much of the relative USD inflation delta transfers to local revenues
-        // If pass differs from budget pass even at same macro, small pricing drift applies
+        // Simulated P&L
         const pricingShift = ((pass - bud.pass) / 100) * Math.max(0.02, Math.abs(usdInf / 100)) * 0.35;
         const revLocalFactor = Math.max(0.2, 1 + relUsdDelta * passRatio + pricingShift);
         const costLocalFactor = Math.max(0.2, 1 + relUsdDelta * 1.0 + salDelta * 0.50);
@@ -1212,29 +1324,18 @@
         const gp = rev - cogs;
         const adj = adjVal || 0;
         const ebitda = gp - opex + adj;
-        const varEbitda = ebitda - ebitdaB;
-
-        // D&A: under NIC 29 re-expressed with local real factor; otherwise stable in USD
         const da = ent.regime === 'hyper' ? daB * (1 + relUsdDelta * 0.5) : daB;
         const ebit = ebitda - da;
 
-        // RECPAM (NIC 29: net monetary position in local currency x inflation)
-        // Positive monPos = net monetary asset (loss); negative monPos = net local debt (gain)
-        const recpam = ent.regime === 'hyper'
-          ? -(revB * (monPos / 100) * (infl / 100) * 0.25)
-          : 0;
-        const fxFinDrift = ent.regime === 'dollarized'
-          ? 0
-          : -(revB * ((deval - budDeval) / 100) * 0.015);
+        const recpam = ent.regime === 'hyper' ? -(revB * (monPos / 100) * (infl / 100) * 0.25) : 0;
+        const fxFinDrift = ent.regime === 'dollarized' ? 0 : -(revB * ((deval - budDeval) / 100) * 0.015);
         const finNet = revB * (ent.finBasePct / 100) + recpam + fxFinDrift;
         const ebt = ebit + finNet;
-
         const tax = ebt > 0 ? -(ebt * (scaleObj.tax / 100)) : 0;
         const net = ebt + tax;
 
         return {
-          code: c,
-          infl: infl, deval: deval, gap: gap, pass: pass, sal: sal, monPos: monPos,
+          code: c, infl: infl, deval: deval, gap: gap, pass: pass, sal: sal, monPos: monPos,
           usdInf: usdInf, usdInfBud: usdInfBud,
           baseFx: baseFx, fxAvg: fxAvg, fxClose: fxClose, fxParallel: fxParallel, fxReport: fxReport,
           taxRate: scaleObj.tax,
@@ -1245,9 +1346,7 @@
           opex: opex, opexUsdPart: opexUsdPart, opexLocPart: opexLocPart,
           adj: adj, ebitda: ebitda, ebitdaMargin: rev > 0 ? (ebitda / rev) * 100 : 0,
           da: da, ebit: ebit, recpam: recpam, finNet: finNet, ebt: ebt, tax: tax, net: net,
-          varEbitda: varEbitda,
-          varEbt: ebt - ebtB,
-          varNet: net - netB
+          varRev: rev - revB, varEbitda: ebitda - ebitdaB, varEbt: ebt - ebtB, varNet: net - netB
         };
       }
 
@@ -1265,38 +1364,21 @@
           const mac = (customMacroOverride && customMacroOverride[c]) ? customMacroOverride[c] : state.macro[c];
           const res = computeEntity(c, mac, state.scale[c], state.profiles[c], state.manualAdj[c], state.fxMode);
           m[c] = res;
-          totalRevB += res.revB;
-          totalRev += res.rev;
-          totalRevUsd += res.revUsdPart;
-          totalRevLoc += res.revLocPart;
-          totalCogs += res.cogs;
-          totalCogsUsd += res.cogsUsdPart;
-          totalCogsLoc += res.cogsLocPart;
-          totalGp += res.gp;
-          totalOpex += res.opex;
-          totalOpexUsd += res.opexUsdPart;
-          totalOpexLoc += res.opexLocPart;
-          totalAdj += res.adj;
-          totalEbitdaB += res.ebitdaB;
-          totalEbitda += res.ebitda;
-          totalDa += res.da;
-          totalEbit += res.ebit;
-          totalFin += res.finNet;
-          totalEbt += res.ebt;
-          totalEbtB += res.ebtB;
-          totalTax += res.tax;
-          totalNet += res.net;
-          totalNetB += res.netB;
+          totalRevB += res.revB; totalRev += res.rev; totalRevUsd += res.revUsdPart; totalRevLoc += res.revLocPart;
+          totalCogs += res.cogs; totalCogsUsd += res.cogsUsdPart; totalCogsLoc += res.cogsLocPart;
+          totalGp += res.gp; totalOpex += res.opex; totalOpexUsd += res.opexUsdPart; totalOpexLoc += res.opexLocPart;
+          totalAdj += res.adj; totalEbitdaB += res.ebitdaB; totalEbitda += res.ebitda;
+          totalDa += res.da; totalEbit += res.ebit; totalFin += res.finNet;
+          totalEbt += res.ebt; totalEbtB += res.ebtB; totalTax += res.tax; totalNet += res.net; totalNetB += res.netB;
         });
 
-        // Intercompany Eliminations (2.5% of gross base revenue when >= 2 countries active; EBITDA-neutral)
         const elimAmt = active.length >= 2 ? Math.round(totalRevB * 0.025) : 0;
         m.ELIM = {
           rev: -elimAmt, cogs: 0, gp: -elimAmt, opex: -elimAmt,
-          adj: 0, ebitda: 0, da: 0, ebit: 0, finNet: 0, ebt: 0, tax: 0, net: 0
+          adj: 0, ebitda: 0, da: 0, ebit: 0, finNet: 0, ebt: 0, tax: 0, net: 0,
+          varRev: 0, varEbitda: 0, varEbt: 0, varNet: 0
         };
 
-        // Spread between highest & lowest USD inflation among active countries
         let maxInfC = active[0], minInfC = active[0];
         active.forEach(function (c) {
           if (m[c].usdInf > m[maxInfC].usdInf) maxInfC = c;
@@ -1307,27 +1389,20 @@
         const varEbitdaPct = totalEbitdaB > 0 ? (varEbitda / totalEbitdaB) * 100 : 0;
 
         m.CONS = {
-          grossRevB: totalRevB,
-          revB: totalRevB - elimAmt,
-          rev: totalRev - elimAmt,
-          revUsdPart: totalRevUsd - elimAmt,
-          revLocPart: totalRevLoc,
+          grossRevB: totalRevB, revB: totalRevB - elimAmt, rev: totalRev - elimAmt,
+          revUsdPart: totalRevUsd - elimAmt, revLocPart: totalRevLoc,
           cogs: totalCogs, cogsUsdPart: totalCogsUsd, cogsLocPart: totalCogsLoc,
           gp: totalGp - elimAmt,
           gmPct: (totalRev - elimAmt) > 0 ? ((totalGp - elimAmt) / (totalRev - elimAmt)) * 100 : 0,
           opex: totalOpex - elimAmt, opexUsdPart: totalOpexUsd - elimAmt, opexLocPart: totalOpexLoc,
-          adj: totalAdj,
-          ebitdaB: totalEbitdaB, ebitda: totalEbitda,
+          adj: totalAdj, ebitdaB: totalEbitdaB, ebitda: totalEbitda,
           ebitdaMargin: (totalRev - elimAmt) > 0 ? (totalEbitda / (totalRev - elimAmt)) * 100 : 0,
           da: totalDa, ebit: totalEbit, finNet: totalFin,
-          ebt: totalEbt, ebtB: totalEbtB,
-          tax: totalTax, net: totalNet, netB: totalNetB,
-          netMargin: (totalRev - elimAmt) > 0 ? (totalNet / (totalRev - elimAmt)) * 100 : 0,
+          ebt: totalEbt, ebtB: totalEbtB, tax: totalTax, net: totalNet, netB: totalNetB,
+          varRev: (totalRev - elimAmt) - (totalRevB - elimAmt),
           varEbitda: varEbitda, varEbitdaPct: varEbitdaPct,
-          varEbt: totalEbt - totalEbtB,
-          varNet: totalNet - totalNetB,
-          elimAmt: elimAmt,
-          maxInfC: maxInfC, minInfC: minInfC,
+          varEbt: totalEbt - totalEbtB, varNet: totalNet - totalNetB,
+          elimAmt: elimAmt, maxInfC: maxInfC, minInfC: minInfC,
           spreadMaxMin: m[maxInfC].usdInf - m[minInfC].usdInf
         };
 
@@ -1335,8 +1410,21 @@
       }
 
       // =======================================================================
-      // 8. RENDER: COUNTRY CHIPS & 4 EXECUTIVE KPI CARDS
+      // 8. RENDER: CHIPS, KPIS, MACRO BOARD (DESKTOP TABLE + MOBILE CARDS)
       // =======================================================================
+      function selectCountry(c, shouldScrollToInspector) {
+        state.selectedCountry = c;
+        state.sensCountry = c;
+        const model = computeModel();
+        renderMacroBoard(model);
+        renderInspector(model);
+        renderSensitivityMatrix(model);
+        if (shouldScrollToInspector) {
+          const panel = document.getElementById('countryInspectorPanel');
+          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
       function renderCountryChips() {
         const wrap = document.getElementById('countryChips');
         if (!wrap) return;
@@ -1344,9 +1432,7 @@
           const isAct = state.activeCountries.indexOf(c) !== -1;
           return (
             '<button type="button" class="country-chip' + (isAct ? ' active' : '') + '" data-toggle-c="' + c + '">' +
-              flagSVG(c, 15, 10) +
-              '<span class="num">' + c + '</span>' +
-              '<span>' + ENTITIES[c].name + '</span>' +
+              flagSVG(c, 15, 10) + '<span class="num">' + c + '</span><span>' + ENTITIES[c].name + '</span>' +
             '</button>'
           );
         }).join('');
@@ -1356,22 +1442,15 @@
             const c = btn.getAttribute('data-toggle-c');
             const idx = state.activeCountries.indexOf(c);
             if (idx !== -1) {
-              if (state.activeCountries.length <= 1) {
-                showToast('Debe quedar al menos 1 país activo');
-                return;
-              }
+              if (state.activeCountries.length <= 1) { showToast('Debe quedar al menos 1 país activo'); return; }
               state.activeCountries.splice(idx, 1);
             } else {
               state.activeCountries.push(c);
               state.activeCountries.sort(function (a, b) { return ALL_COUNTRIES.indexOf(a) - ALL_COUNTRIES.indexOf(b); });
             }
-            if (state.activeCountries.indexOf(state.selectedCountry) === -1) {
-              state.selectedCountry = state.activeCountries[0];
-            }
-            if (state.activeCountries.indexOf(state.sensCountry) === -1) {
-              state.sensCountry = state.activeCountries[0];
-            }
-            updateAll();
+            if (state.activeCountries.indexOf(state.selectedCountry) === -1) state.selectedCountry = state.activeCountries[0];
+            state.sensCountry = state.selectedCountry;
+            updateAll(true);
           });
         });
       }
@@ -1381,47 +1460,49 @@
         const grid = document.getElementById('kpiGrid');
         if (!grid) return;
 
-        const varRev = cons.rev - cons.revB;
-        const varRevPct = cons.revB > 0 ? (varRev / cons.revB) * 100 : 0;
+        const varRevPct = cons.revB > 0 ? (cons.varRev / cons.revB) * 100 : 0;
         const varNetPct = cons.netB !== 0 ? (cons.varNet / Math.abs(cons.netB)) * 100 : 0;
         const ebitdaCls = cons.varEbitda >= -0.5 ? 'pos' : 'neg';
-        const revCls = varRev >= -0.5 ? 'pos' : 'neg';
+        const revCls = cons.varRev >= -0.5 ? 'pos' : 'neg';
         const netCls = cons.varNet >= -0.5 ? 'pos' : 'neg';
         const spCls = cons.spreadMaxMin > 10 ? 'badge-neg' : (cons.spreadMaxMin > 5 ? 'badge-warn' : 'badge-pos');
 
         grid.innerHTML =
           '<div class="kpi-card">' +
-            '<div class="kpi-top"><span class="kpi-label">Ventas Netas Consolidadas</span><span class="badge badge-neutral num">' + state.activeCountries.length + ' países</span></div>' +
-            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.rev) + '</div><div class="num ' + revCls + '" style="font-size:12px; font-weight:600;">' + fmtSignedPct(varRevPct, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>Margen Bruto Cons.</span><strong class="num">' + fmtPct(cons.gmPct, 1) + '</strong></div>' +
+            '<div class="kpi-top"><span class="kpi-label">Ventas Netas</span><span class="badge badge-neutral num">' + state.activeCountries.length + ' países</span></div>' +
+            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.rev) + '</div><div class="num ' + revCls + '" style="font-size:13px; font-weight:600;">' + fmtSignedPct(varRevPct, 1) + '</div></div>' +
+            '<div class="kpi-subrow"><span>Margen Bruto</span><strong class="num">' + fmtPct(cons.gmPct, 1) + '</strong></div>' +
           '</div>' +
 
           '<div class="kpi-card highlight">' +
             '<div class="kpi-top"><span class="kpi-label">EBITDA Consolidado</span><span class="badge ' + (cons.varEbitda >= -0.5 ? 'badge-pos' : 'badge-neg') + ' num">' + fmtVarUsdK(cons.varEbitda) + '</span></div>' +
-            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.ebitda) + '</div><div class="num ' + ebitdaCls + '" style="font-size:12px; font-weight:600;">' + fmtSignedPct(cons.varEbitdaPct, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>Margen EBITDA Cons.</span><strong class="num">' + fmtPct(cons.ebitdaMargin, 1) + '</strong></div>' +
+            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.ebitda) + '</div><div class="num ' + ebitdaCls + '" style="font-size:13px; font-weight:600;">' + fmtSignedPct(cons.varEbitdaPct, 1) + '</div></div>' +
+            '<div class="kpi-subrow"><span>Margen EBITDA</span><strong class="num">' + fmtPct(cons.ebitdaMargin, 1) + '</strong></div>' +
           '</div>' +
 
           '<div class="kpi-card">' +
-            '<div class="kpi-top"><span class="kpi-label">Resultado Neto (Net Income)</span><span class="badge badge-neutral num">EBT ' + fmtUsdM(cons.ebt) + '</span></div>' +
-            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.net) + '</div><div class="num ' + netCls + '" style="font-size:12px; font-weight:600;">' + fmtSignedPct(varNetPct, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>Imp. Ganancias Cons.</span><strong class="num neg">' + fmtUsdK(cons.tax) + '</strong></div>' +
+            '<div class="kpi-top"><span class="kpi-label">Resultado Neto</span><span class="badge badge-neutral num">EBT ' + fmtUsdM(cons.ebt) + '</span></div>' +
+            '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.net) + '</div><div class="num ' + netCls + '" style="font-size:13px; font-weight:600;">' + fmtSignedPct(varNetPct, 1) + '</div></div>' +
+            '<div class="kpi-subrow"><span>Imp. Ganancias</span><strong class="num neg">' + fmtUsdK(cons.tax) + '</strong></div>' +
           '</div>' +
 
           '<div class="kpi-card">' +
-            '<div class="kpi-top"><span class="kpi-label">Spread Inflación en USD</span><span class="badge ' + spCls + ' num">' + cons.maxInfC + ' vs ' + cons.minInfC + '</span></div>' +
-            '<div class="kpi-main"><div class="kpi-figure num">' + fmtSignedPct(cons.spreadMaxMin, 1) + '</div><div class="num muted" style="font-size:11.5px;">' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ' / ' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>TC Reporte AR/VE</span><strong class="num">' + (state.fxMode === 'parallel' ? 'Financiero (CCL/Par.)' : 'Oficial (BCRA/BCV)') + '</strong></div>' +
+            '<div class="kpi-top"><span class="kpi-label">Spread Infl. USD</span><span class="badge ' + spCls + ' num">' + cons.maxInfC + ' vs ' + cons.minInfC + '</span></div>' +
+            '<div class="kpi-main"><div class="kpi-figure num">' + fmtSignedPct(cons.spreadMaxMin, 1) + '</div><div class="num muted" style="font-size:12px;">' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ' / ' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + '</div></div>' +
+            '<div class="kpi-subrow"><span>TC AR/VE</span><strong class="num">' + (state.fxMode === 'parallel' ? 'CCL / Paralelo' : 'Oficial') + '</strong></div>' +
           '</div>';
 
         const pill = document.getElementById('headerScalePill');
-        if (pill) pill.textContent = state.activeCountries.length + ' Países Activos · Base ' + fmtUsdM(cons.grossRevB);
+        if (pill) pill.textContent = state.activeCountries.length + ' Países · Base ' + fmtUsdM(cons.grossRevB);
 
         const spBadge = document.getElementById('macroSpreadBadge');
         if (spBadge) {
-          spBadge.textContent = 'Spread ' + cons.maxInfC + ' vs ' + cons.minInfC + ': ' + fmtSignedPct(cons.spreadMaxMin, 1);
+          spBadge.textContent = 'Spread ' + cons.maxInfC + '/' + cons.minInfC + ': ' + fmtSignedPct(cons.spreadMaxMin, 1);
           spBadge.className = 'badge num ' + spCls;
         }
+
+        const customBadge = document.getElementById('customScenarioBadge');
+        if (customBadge) customBadge.classList.toggle('hidden', !state.isCustom);
 
         const mE = document.getElementById('mkpi-ebitda');
         const mV = document.getElementById('mkpi-var');
@@ -1431,74 +1512,127 @@
         if (mN) mN.textContent = fmtUsdM(cons.net);
       }
 
-      // =======================================================================
-      // 9. RENDER: MACRO BOARD TABLE (ALL ACTIVE COUNTRIES VISIBLE)
-      // =======================================================================
-      function renderMacroTable(model) {
+      function renderMacroBoard(model) {
         const tbody = document.getElementById('macroTableBody');
-        if (!tbody) return;
+        const cards = document.getElementById('macroCardsMobile');
 
-        tbody.innerHTML = state.activeCountries.map(function (c) {
-          const ent = ENTITIES[c];
-          const d = model[c];
-          const isSel = state.selectedCountry === c;
-          const isUsd = ent.regime === 'dollarized';
-          const isHyp = ent.regime === 'hyper';
-          const infBadge = d.usdInf > 6 ? 'badge-neg' : (d.usdInf < -2 ? 'badge-warn' : 'badge-pos');
-          const varCls = d.varEbitda >= -0.5 ? 'pos' : 'neg';
-          const regBadge = isHyp ? 'badge-neg' : (isUsd ? 'badge-pos' : 'badge-neutral');
+        if (tbody) {
+          tbody.innerHTML = state.activeCountries.map(function (c) {
+            const ent = ENTITIES[c];
+            const d = model[c];
+            const isSel = state.selectedCountry === c;
+            const isUsd = ent.regime === 'dollarized';
+            const isHyp = ent.regime === 'hyper';
+            const regBadge = isHyp ? 'badge-neg' : (isUsd ? 'badge-pos' : 'badge-neutral');
+            const varCls = d.varEbitda >= -0.5 ? 'pos' : 'neg';
+            const gapCell = isHyp
+              ? '<span class="num">' + fmtPct(d.gap, 0) + '</span> <span class="muted num">(' + fmtFx(c, d.fxParallel) + ')</span>'
+              : '<span class="muted">—</span>';
 
-          const gapCell = isHyp
-            ? '<span class="num">' + fmtPct(d.gap, 0) + '</span> <span class="muted num">(' + fmtFx(c, d.fxParallel) + ')</span>'
-            : '<span class="muted">—</span>';
+            return (
+              '<tr class="' + (isSel ? 'selected-row' : '') + '" data-sel-row="' + c + '">' +
+                '<td><div class="entity-tag">' + flagSVG(c, 18, 12) + '<strong class="num">' + c + '</strong><span>' + ent.name + '</span></div></td>' +
+                '<td><span class="badge ' + regBadge + '">' + ent.regimeShort + '</span></td>' +
+                '<td class="num">' + (isUsd ? '1.00 USD' : fmtFx(c, d.baseFx) + ' <span class="muted">' + ent.curr + '</span>') + '</td>' +
+                '<td class="num">' + fmtPct(d.infl, 1) + '</td>' +
+                '<td class="num">' + (isUsd ? '<span class="muted">0.0%</span>' : fmtPct(d.deval, 1)) + '</td>' +
+                '<td class="num">' + (isUsd ? '1.00' : fmtFx(c, d.fxAvg)) + '</td>' +
+                '<td class="num"><strong>' + (isUsd ? '1.00' : fmtFx(c, d.fxClose)) + '</strong></td>' +
+                '<td>' + gapCell + '</td>' +
+                '<td><span class="badge ' + usdInfClass(d.usdInf) + ' num">' + fmtSignedPct(d.usdInf, 1) + '</span></td>' +
+                '<td class="num"><strong>' + fmtUsdK(d.ebitda) + '</strong></td>' +
+                '<td class="num ' + varCls + '" style="font-weight:600;">' + fmtVarUsdK(d.varEbitda) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
 
-          return (
-            '<tr class="' + (isSel ? 'selected-row' : '') + '" data-sel-row="' + c + '">' +
-              '<td><div class="entity-tag">' + flagSVG(c, 18, 12) + '<strong class="num">' + c + '</strong><span>' + ent.name + '</span></div></td>' +
-              '<td><span class="badge ' + regBadge + '">' + ent.regimeLabel + '</span></td>' +
-              '<td><input type="number" class="inline-num wide" data-tbl-field="baseFx" data-tbl-c="' + c + '" value="' + (isUsd ? '1.00' : d.baseFx) + '" step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"' + (isUsd ? ' disabled' : '') + ' aria-label="TC Inicio ' + c + '"/> <span class="muted num" style="font-size:10px;">' + ent.curr + '</span></td>' +
-              '<td><input type="number" class="inline-num" data-tbl-field="infl" data-tbl-c="' + c + '" value="' + d.infl + '" step="' + ent.bounds.infl[2] + '" aria-label="Inflación ' + c + '"/>%</td>' +
-              '<td><input type="number" class="inline-num" data-tbl-field="deval" data-tbl-c="' + c + '" value="' + d.deval + '" step="' + ent.bounds.deval[2] + '"' + (isUsd ? ' disabled' : '') + ' aria-label="Devaluación ' + c + '"/>%</td>' +
-              '<td class="num">' + (isUsd ? '1.00 USD' : fmtFx(c, d.fxAvg)) + '</td>' +
-              '<td class="num"><strong>' + (isUsd ? '1.00 USD' : fmtFx(c, d.fxClose)) + '</strong></td>' +
-              '<td>' + gapCell + '</td>' +
-              '<td><span class="badge ' + infBadge + ' num">' + fmtSignedPct(d.usdInf, 1) + '</span></td>' +
-              '<td class="num"><strong>' + fmtUsdK(d.ebitda) + '</strong></td>' +
-              '<td class="num ' + varCls + '" style="font-weight:600;">' + fmtVarUsdK(d.varEbitda) + '</td>' +
-            '</tr>'
-          );
-        }).join('');
-
-        tbody.querySelectorAll('[data-sel-row]').forEach(function (tr) {
-          tr.addEventListener('click', function (e) {
-            if (e.target.tagName === 'INPUT') return;
-            state.selectedCountry = tr.getAttribute('data-sel-row');
-            renderMacroTable(computeModel());
-            renderInspector(computeModel());
+          tbody.querySelectorAll('[data-sel-row]').forEach(function (tr) {
+            tr.addEventListener('click', function () {
+              selectCountry(tr.getAttribute('data-sel-row'), false);
+            });
           });
-        });
+        }
 
-        tbody.querySelectorAll('[data-tbl-field]').forEach(function (inp) {
-          inp.addEventListener('change', function () {
-            const c = inp.getAttribute('data-tbl-c');
-            const f = inp.getAttribute('data-tbl-field');
-            const v = parseFloat(inp.value);
-            if (isNaN(v)) return;
-            if (f === 'baseFx') {
-              state.scale[c].baseFx = Math.max(0.01, v);
-              safeSetStorage('clink_fpa_scale_v4', JSON.stringify(state.scale));
-            } else {
-              state.macro[c][f] = v;
-            }
-            state.selectedCountry = c;
-            updateAll();
+        if (cards) {
+          cards.innerHTML = state.activeCountries.map(function (c) {
+            const ent = ENTITIES[c];
+            const d = model[c];
+            const isSel = state.selectedCountry === c;
+            const isUsd = ent.regime === 'dollarized';
+            const isHyp = ent.regime === 'hyper';
+            const varCls = d.varEbitda >= -0.5 ? 'pos' : 'neg';
+            const fxLine = isUsd
+              ? '1.00 USD'
+              : (isHyp ? fmtFx(c, d.fxClose) + ' / Fin ' + fmtFx(c, d.fxParallel) : fmtFx(c, d.fxAvg) + ' / ' + fmtFx(c, d.fxClose));
+
+            return (
+              '<div class="mcountry-card' + (isSel ? ' selected' : '') + '">' +
+                '<div class="mcountry-head">' +
+                  '<div class="entity-tag">' + flagSVG(c, 20, 13) + '<strong>' + ent.name + '</strong> <span class="badge badge-neutral">' + ent.regimeShort + '</span></div>' +
+                  '<span class="badge ' + usdInfClass(d.usdInf) + ' num">Infl. USD ' + fmtSignedPct(d.usdInf, 1) + '</span>' +
+                '</div>' +
+                '<div class="mcountry-metrics">' +
+                  '<div class="mmetric"><span class="mmetric-lbl">Inflación</span><span class="mmetric-val num">' + fmtPct(d.infl, 1) + '</span></div>' +
+                  '<div class="mmetric"><span class="mmetric-lbl">Deval. FX</span><span class="mmetric-val num">' + fmtPct(d.deval, 1) + '</span></div>' +
+                  '<div class="mmetric"><span class="mmetric-lbl">' + (isHyp ? 'TC Cierre / Fin.' : 'TC Prom / Cierre') + '</span><span class="mmetric-val num">' + fxLine + '</span></div>' +
+                '</div>' +
+                '<div class="mcountry-foot">' +
+                  '<div class="num" style="font-size:13.5px;"><strong>' + fmtUsdK(d.ebitda) + '</strong> <span class="' + varCls + '" style="font-weight:600; margin-left:4px;">' + fmtVarUsdK(d.varEbitda) + '</span></div>' +
+                  '<button type="button" class="btn btn-sm' + (isSel ? ' btn-primary' : '') + '" data-mcard-sel="' + c + '">' + (isSel ? 'Editando' : 'Ajustar') + '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          cards.querySelectorAll('[data-mcard-sel]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selectCountry(btn.getAttribute('data-mcard-sel'), true);
+            });
           });
-        });
+        }
       }
 
       // =======================================================================
-      // 10. RENDER: SELECTED COUNTRY DETAILED INSPECTOR
+      // 9. RENDER INSPECTOR (FULL REBUILD ONLY ON COUNTRY/SCENARIO CHANGE + IN-PLACE SYNC)
       // =======================================================================
+      let rafId = null;
+      function scheduleDerivedUpdate() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(function () {
+          rafId = null;
+          const model = computeModel();
+          renderKPIs(model);
+          renderMacroBoard(model);
+          syncInspectorReadouts(model);
+          renderMacroChart(model);
+          renderWaterfallChart(model);
+          renderSensitivityMatrix(model);
+          renderPnL(model);
+          renderMemo(model);
+        });
+      }
+
+      function syncInspectorReadouts(model) {
+        const c = state.selectedCountry;
+        const d = model[c];
+        const uEl = document.getElementById('insp-readout-usdinf');
+        if (uEl) {
+          uEl.className = 'num ' + usdInfTextClass(d.usdInf);
+          uEl.innerHTML = fmtSignedPct(d.usdInf, 1) + ' <span class="muted">(Bud: ' + fmtSignedPct(d.usdInfBud, 1) + ')</span>';
+        }
+        const rEl = document.getElementById('insp-readout-recpam');
+        if (rEl) {
+          rEl.className = 'num ' + (d.recpam >= 0 ? 'pos' : 'neg');
+          rEl.textContent = fmtUsdK(d.recpam);
+        }
+        const eEl = document.getElementById('insp-readout-ebitda');
+        if (eEl) {
+          eEl.innerHTML = fmtUsdK(d.ebitda) + ' <span class="' + (d.varEbitda >= -0.5 ? 'pos' : 'neg') + '">(' + fmtVarUsdK(d.varEbitda) + ')</span>';
+        }
+        const nEl = document.getElementById('insp-readout-net');
+        if (nEl) nEl.textContent = fmtUsdK(d.net);
+      }
+
       function renderInspector(model) {
         const c = state.selectedCountry;
         const ent = ENTITIES[c];
@@ -1511,25 +1645,20 @@
         if (hdrLeft) {
           hdrLeft.innerHTML =
             flagSVG(c, 20, 13) +
-            '<strong class="num" style="font-size:13px;">' + ent.code + '</strong>' +
-            '<strong style="font-size:13.5px;">' + ent.name + '</strong>' +
+            '<strong class="num" style="font-size:13.5px;">' + ent.code + '</strong>' +
+            '<strong style="font-size:14px;">' + ent.name + '</strong>' +
             '<span class="badge badge-accent">' + ent.regimeLabel + '</span>' +
-            '<span class="muted num" style="font-size:11.5px;">Tax ' + fmtPct(d.taxRate, 1) + '</span>';
+            '<span class="muted num" style="font-size:12px;">Tax ' + fmtPct(d.taxRate, 1) + '</span>';
         }
 
         const quickTabs = document.getElementById('inspQuickTabs');
         if (quickTabs) {
-          quickTabs.innerHTML =
-            '<div class="segmented">' +
-            state.activeCountries.map(function (cc) {
-              return '<button type="button" class="seg-btn' + (cc === c ? ' active' : '') + '" data-insp-c="' + cc + '">' + flagSVG(cc, 14, 9) + '<span class="num">' + cc + '</span></button>';
-            }).join('') +
-            '</div>';
+          quickTabs.innerHTML = state.activeCountries.map(function (cc) {
+            return '<button type="button" class="seg-btn' + (cc === c ? ' active' : '') + '" data-insp-c="' + cc + '">' + flagSVG(cc, 14, 9) + '<span class="num">' + cc + '</span></button>';
+          }).join('');
           quickTabs.querySelectorAll('[data-insp-c]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-              state.selectedCountry = btn.getAttribute('data-insp-c');
-              renderMacroTable(computeModel());
-              renderInspector(computeModel());
+              selectCountry(btn.getAttribute('data-insp-c'), false);
             });
           });
         }
@@ -1537,13 +1666,14 @@
         const body = document.getElementById('inspBody');
         if (!body) return;
 
-        function sliderBlock(field, label, val, bounds, disabled, unit) {
+        function sliderBlock(field, label, val, bounds, disabled, unit, tipKey) {
+          const tipHTML = tipKey ? '<button type="button" class="tip-trigger" data-tip="' + tipKey + '" aria-label="Ayuda ' + label + '">?</button>' : '';
           return (
             '<div class="slider-row">' +
-              '<div class="slider-meta"><span>' + label + '</span><span class="num muted">' + val + (unit || '%') + '</span></div>' +
+              '<div class="slider-meta"><span>' + label + tipHTML + '</span><span class="num muted" id="imeta-' + field + '">' + val + (unit || '%') + '</span></div>' +
               '<div class="slider-controls">' +
-                '<input type="range" data-irng="' + field + '" min="' + bounds[0] + '" max="' + bounds[1] + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' />' +
-                '<input type="number" class="num-input" data-iinp="' + field + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' />' +
+                '<input type="range" id="irng-' + field + '" data-irng="' + field + '" min="' + bounds[0] + '" max="' + bounds[1] + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' />' +
+                '<input type="number" class="num-input" id="iinp-' + field + '" data-iinp="' + field + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' aria-label="' + label + ' ' + ent.name + '" />' +
               '</div>' +
             '</div>'
           );
@@ -1552,88 +1682,127 @@
         const curProf = state.profiles[c];
 
         body.innerHTML =
-          // Column 1: Macro & FX
           '<div class="insp-col">' +
-            '<div class="insp-section-title"><span>1. Inflación y Tipo de Cambio (' + ent.curr + ')</span><span class="num">Base ' + (isUsd ? '1.00 USD' : fmtFx(c, d.baseFx)) + '</span></div>' +
+            '<div class="insp-section-title"><span>1. Inflación y Tipo de Cambio (' + ent.curr + ')</span></div>' +
+            '<div class="slider-row">' +
+              '<div class="slider-meta"><span>TC Inicio (' + ent.curr + '/USD)</span><span class="muted num">' + (isUsd ? 'Fijo 1:1' : 'Editable') + '</span></div>' +
+              '<div class="slider-controls">' +
+                '<input type="number" class="num-input" id="iinp-baseFx" style="width:100%; max-width:none; text-align:left;" value="' + (isUsd ? '1.00' : d.baseFx) + '" step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"' + (isUsd ? ' disabled' : '') + ' aria-label="TC Inicio ' + ent.name + '" />' +
+              '</div>' +
+            '</div>' +
             sliderBlock('infl', 'Inflación Local YoY (%)', d.infl, b.infl, false, '%') +
-            sliderBlock('deval', isUsd ? 'Devaluación FX (Dolarizado = 0%)' : 'Devaluación / Var. FX YoY (%)', d.deval, b.deval, isUsd, '%') +
-            (isHyp ? sliderBlock('gap', 'Brecha FX Financiero / Paralelo (%)', d.gap, b.gap, false, '%') : '') +
-            '<div class="mini-stat-box"><span class="muted">Inflación en USD (Sim vs Budget)</span><strong class="num ' + (d.usdInf > 6 ? 'neg' : 'pos') + '">' + fmtSignedPct(d.usdInf, 1) + ' <span class="muted">(Bud: ' + fmtSignedPct(d.usdInfBud, 1) + ')</span></strong></div>' +
+            sliderBlock('deval', isUsd ? 'Devaluación FX (Dolarizado)' : 'Devaluación / Var. FX YoY (%)', d.deval, b.deval, isUsd, '%') +
+            (isHyp ? sliderBlock('gap', 'Brecha FX Financiero (%)', d.gap, b.gap, false, '%') : '') +
+            '<div class="mini-stat-box"><span class="muted">Inflación en USD</span><strong id="insp-readout-usdinf" class="num ' + usdInfTextClass(d.usdInf) + '">' + fmtSignedPct(d.usdInf, 1) + ' <span class="muted">(Bud: ' + fmtSignedPct(d.usdInfBud, 1) + ')</span></strong></div>' +
           '</div>' +
 
-          // Column 2: Commercial & Cost Drivers
           '<div class="insp-col">' +
-            '<div class="insp-section-title"><span>2. Estructura Comercial y Costos</span><button type="button" class="btn btn-sm" id="btnApplyProfAll">Aplicar perfil a todos</button></div>' +
+            '<div class="insp-section-title"><span>2. Estructura Comercial y Costos</span><button type="button" class="btn btn-sm" id="btnApplyProfAll">Aplicar a todos</button></div>' +
             '<div class="segmented" style="width:100%;">' +
               ['export', 'domestic', 'import'].map(function (pk) {
                 return '<button type="button" class="seg-btn' + (curProf === pk ? ' active' : '') + '" style="flex:1;" data-cprof="' + pk + '">' + PROFILES[pk].short + '</button>';
               }).join('') +
             '</div>' +
-            '<div class="muted num" style="font-size:11px;">' + PROFILES[curProf].label + ' · ' + PROFILES[curProf].badge + '</div>' +
-            sliderBlock('pass', 'Pass-Through de Precios Locales (%)', d.pass, b.pass, false, '%') +
-            sliderBlock('sal', 'Desvío Salarial / Costos Real (%)', d.sal, b.sal, false, '%') +
+            '<div class="muted num" style="font-size:12px;">' + PROFILES[curProf].label + ' · ' + PROFILES[curProf].badge + '</div>' +
+            sliderBlock('pass', 'Pass-Through Precios (%)', d.pass, b.pass, false, '%', 'pass') +
+            sliderBlock('sal', 'Desvío Salarial / Costos (%)', d.sal, b.sal, false, '%', 'sal') +
           '</div>' +
 
-          // Column 3: Accounting, RECPAM & Entity Snapshot
           '<div class="insp-col">' +
-            '<div class="insp-section-title"><span>3. Contabilidad, RECPAM y Resultado</span><button type="button" class="tip-trigger" data-tip="recpam" aria-label="RECPAM">?</button></div>' +
+            '<div class="insp-section-title"><span>3. Contabilidad y Resultado</span><button type="button" class="tip-trigger" data-tip="recpam" aria-label="RECPAM">?</button></div>' +
             (isHyp
-              ? sliderBlock('monPos', 'Pos. Monetaria Neta Local (% Vtas)', d.monPos, [-30, 30, 1], false, '%') +
-                '<div class="mini-stat-box"><span class="muted">RECPAM Estimado (NIC 29)</span><strong class="num ' + (d.recpam >= 0 ? 'pos' : 'neg') + '">' + fmtUsdK(d.recpam) + '</strong></div>'
+              ? sliderBlock('monPos', 'Pos. Monetaria Neta (% Vtas)', d.monPos, [-30, 30, 1], false, '%') +
+                '<div class="mini-stat-box"><span class="muted">RECPAM (NIC 29)</span><strong id="insp-readout-recpam" class="num ' + (d.recpam >= 0 ? 'pos' : 'neg') + '">' + fmtUsdK(d.recpam) + '</strong></div>'
               : '<div class="regime-note">' + ent.normNote + '</div>') +
-            '<div class="mini-stat-box"><span class="muted">EBITDA ' + ent.code + '</span><strong class="num">' + fmtUsdK(d.ebitda) + ' <span class="' + (d.varEbitda >= -0.5 ? 'pos' : 'neg') + '">(' + fmtVarUsdK(d.varEbitda) + ')</span></strong></div>' +
-            '<div class="mini-stat-box"><span class="muted">Resultado Neto (Tax ' + fmtPct(d.taxRate, 1) + ')</span><strong class="num">' + fmtUsdK(d.net) + '</strong></div>' +
+            '<div class="mini-stat-box"><span class="muted">EBITDA ' + ent.code + '</span><strong id="insp-readout-ebitda" class="num">' + fmtUsdK(d.ebitda) + ' <span class="' + (d.varEbitda >= -0.5 ? 'pos' : 'neg') + '">(' + fmtVarUsdK(d.varEbitda) + ')</span></strong></div>' +
+            '<div class="mini-stat-box"><span class="muted">Resultado Neto (Tax ' + fmtPct(d.taxRate, 1) + ')</span><strong id="insp-readout-net" class="num">' + fmtUsdK(d.net) + '</strong></div>' +
           '</div>';
 
-        // Bind inspector sliders & inputs
+        // Non-destructive live slider bindings (zero DOM rebuild during drag!)
         body.querySelectorAll('[data-irng]').forEach(function (rng) {
           rng.addEventListener('input', function () {
             const f = rng.getAttribute('data-irng');
             const v = parseFloat(rng.value);
             if (!isNaN(v)) {
               state.macro[c][f] = v;
-              updateAll();
+              state.isCustom = true;
+              const inp = document.getElementById('iinp-' + f);
+              const meta = document.getElementById('imeta-' + f);
+              if (inp && document.activeElement !== inp) inp.value = v;
+              if (meta) meta.textContent = v + '%';
+              scheduleDerivedUpdate();
             }
           });
         });
+
         body.querySelectorAll('[data-iinp]').forEach(function (inp) {
           inp.addEventListener('change', function () {
             const f = inp.getAttribute('data-iinp');
             const v = parseFloat(inp.value);
-            if (!isNaN(v)) {
-              state.macro[c][f] = v;
-              updateAll();
+            if (isNaN(v)) {
+              inp.classList.add('invalid');
+              showToast('Ingresá un número válido');
+              return;
             }
+            inp.classList.remove('invalid');
+            state.macro[c][f] = v;
+            state.isCustom = true;
+            const rng = document.getElementById('irng-' + f);
+            const meta = document.getElementById('imeta-' + f);
+            if (rng) rng.value = v;
+            if (meta) meta.textContent = v + '%';
+            scheduleDerivedUpdate();
           });
         });
+
+        const fxInp = document.getElementById('iinp-baseFx');
+        if (fxInp) {
+          fxInp.addEventListener('change', function () {
+            const v = parseFloat(fxInp.value);
+            if (isNaN(v) || v <= 0) {
+              fxInp.classList.add('invalid');
+              showToast('El Tipo de Cambio debe ser mayor a 0');
+              return;
+            }
+            fxInp.classList.remove('invalid');
+            state.scale[c].baseFx = v;
+            safeSetStorage('clink_fpa_scale_v4', JSON.stringify(state.scale));
+            scheduleDerivedUpdate();
+          });
+        }
+
         body.querySelectorAll('[data-cprof]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.profiles[c] = btn.getAttribute('data-cprof');
-            updateAll();
+            state.isCustom = true;
+            updateAll(true);
           });
         });
+
         const applyAllBtn = document.getElementById('btnApplyProfAll');
         if (applyAllBtn) {
           applyAllBtn.addEventListener('click', function () {
             const p = state.profiles[c];
             ALL_COUNTRIES.forEach(function (cc) { state.profiles[cc] = p; });
-            updateAll();
-            showToast('Perfil "' + PROFILES[p].label + '" aplicado a los 8 países');
+            state.isCustom = true;
+            updateAll(true);
+            showToast('Perfil "' + PROFILES[p].label + '" aplicado a todos');
           });
         }
+
         bindTooltipTriggers(body);
       }
 
       // =======================================================================
-      // 11. RENDER: MACRO COMPARISON SVG CHART
+      // 10. RENDER: MACRO CHART & WATERFALL SVG
       // =======================================================================
       function renderMacroChart(model) {
         const container = document.getElementById('chart-macro');
         if (!container) return;
 
         const list = state.activeCountries;
-        const W = 580, H = 250;
-        const padL = 42, padR = 14, padT = 26, padB = 38;
+        const W = 580, H = 255;
+        const padL = 44, padR = 14, padT = 28, padB = 38;
         const plotW = W - padL - padR, plotH = H - padT - padB;
 
         const vals = [0];
@@ -1649,12 +1818,12 @@
           const val = minV + (range * i) / 4;
           const y = yOf(val);
           grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="1"/>';
-          grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">' + Math.round(val) + '%</text>';
+          grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="11">' + Math.round(val) + '%</text>';
         }
         grid += '<line x1="' + padL + '" y1="' + yZero.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yZero.toFixed(1) + '" stroke="var(--border-strong)" stroke-width="1.2"/>';
 
         const groupW = plotW / list.length;
-        const barW = Math.max(7, Math.min(18, (groupW - 14) / 3));
+        const barW = Math.max(8, Math.min(18, (groupW - 14) / 3));
         const gap = Math.max(2, Math.min(4, barW * 0.25));
         const seriesColors = ['#2563EB', '#64748B', '#B91C1C'];
         let bars = '';
@@ -1669,32 +1838,29 @@
             const x = startX + sIdx * (barW + gap);
             const yTop = v >= 0 ? yOf(v) : yZero;
             const barH = Math.max(2, Math.abs(yOf(v) - yZero));
-            const color = sIdx === 2 ? (v > 6 ? 'var(--neg)' : 'var(--pos)') : seriesColors[sIdx];
+            const color = sIdx === 2 ? (v > 6 ? 'var(--neg)' : (v < -2 ? 'var(--warn)' : 'var(--pos)')) : seriesColors[sIdx];
             bars += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="2" fill="' + color + '"><title>' + ENTITIES[c].name + ': ' + v.toFixed(1) + '%</title></rect>';
             if (list.length <= 5 || sIdx === 2) {
-              const lblY = v >= 0 ? (yTop - 4) : (yTop + barH + 10);
-              bars += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="8.5">' + v.toFixed(0) + '%</text>';
+              const lblY = v >= 0 ? (yTop - 5) : (yTop + barH + 12);
+              bars += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">' + v.toFixed(0) + '%</text>';
             }
           });
 
           bars +=
-            '<g transform="translate(' + (cx - 17).toFixed(1) + ',' + (H - 22) + ')">' + flagSVG(c, 13, 9) + '</g>' +
-            '<text x="' + (cx + 8).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">' + c + '</text>';
+            '<g transform="translate(' + (cx - 18).toFixed(1) + ',' + (H - 22) + ')">' + flagSVG(c, 14, 9) + '</g>' +
+            '<text x="' + (cx + 9).toFixed(1) + '" y="' + (H - 13) + '" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">' + c + '</text>';
         });
 
         const legend =
-          '<g transform="translate(' + padL + ', 12)" font-family="Inter, sans-serif" font-size="10" fill="var(--text-secondary)">' +
-          '<rect x="0" y="-8" width="9" height="9" rx="2" fill="#2563EB"/><text x="13" y="0">Inflación Local</text>' +
-          '<rect x="104" y="-8" width="9" height="9" rx="2" fill="#64748B"/><text x="117" y="0">Devaluación FX</text>' +
-          '<rect x="212" y="-8" width="9" height="9" rx="2" fill="var(--neg)"/><text x="225" y="0">Inflación en USD</text>' +
+          '<g transform="translate(' + padL + ', 14)" font-family="Inter, sans-serif" font-size="11" fill="var(--text-secondary)">' +
+          '<rect x="0" y="-9" width="10" height="10" rx="2" fill="#2563EB"/><text x="14" y="0">Inflación Local</text>' +
+          '<rect x="115" y="-9" width="10" height="10" rx="2" fill="#64748B"/><text x="129" y="0">Devaluación FX</text>' +
+          '<rect x="235" y="-9" width="10" height="10" rx="2" fill="var(--neg)"/><text x="249" y="0">Inflación en USD</text>' +
           '</g>';
 
         container.innerHTML = '<svg class="svg-responsive" viewBox="0 0 ' + W + ' ' + H + '">' + legend + grid + bars + '</svg>';
       }
 
-      // =======================================================================
-      // 12. RENDER: CONSOLIDATED EBITDA WATERFALL SVG
-      // =======================================================================
       function renderWaterfallChart(model) {
         const container = document.getElementById('chart-waterfall');
         if (!container) return;
@@ -1706,7 +1872,7 @@
           steps.push({ label: c, val: model[c].varEbitda, type: 'delta' });
           sumDelta += model[c].varEbitda;
         });
-        steps.push({ label: 'Simulado', val: cons.ebitda, type: 'total' });
+        steps.push({ label: 'Sim.', val: cons.ebitda, type: 'total' });
 
         const diff = Math.round((cons.ebitdaB + sumDelta) - cons.ebitda);
         const recText = 'Conciliación: Δ $' + Math.abs(diff);
@@ -1717,23 +1883,19 @@
 
         let running = 0;
         const barsData = steps.map(function (s) {
-          if (s.type === 'total') {
-            running = s.val;
-            return { label: s.label, start: 0, end: s.val, val: s.val, type: 'total' };
-          }
-          const start = running;
-          running += s.val;
+          if (s.type === 'total') { running = s.val; return { label: s.label, start: 0, end: s.val, val: s.val, type: 'total' }; }
+          const start = running; running += s.val;
           return { label: s.label, start: start, end: running, val: s.val, type: 'delta' };
         });
 
         const allPts = [0];
         barsData.forEach(function (b) { allPts.push(b.start, b.end); });
-        const maxV = Math.max(100, Math.max.apply(null, allPts) * 1.14);
-        const minV = Math.min(0, Math.min.apply(null, allPts) * 1.14);
+        const maxV = Math.max(100, Math.max.apply(null, allPts) * 1.15);
+        const minV = Math.min(0, Math.min.apply(null, allPts) * 1.15);
         const range = (maxV - minV) || 1;
 
-        const W = 580, H = 250;
-        const padL = 50, padR = 12, padT = 22, padB = 34;
+        const W = 580, H = 255;
+        const padL = 52, padR = 12, padT = 24, padB = 34;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         const yOf = function (v) { return padT + ((maxV - v) / range) * plotH; };
 
@@ -1742,11 +1904,11 @@
           const val = minV + (range * i) / 4;
           const y = yOf(val);
           grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)" stroke-width="1"/>';
-          grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="9">' + fmtInt(val) + '</text>';
+          grid += '<text x="' + (padL - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace" font-size="10.5">' + fmtInt(val) + '</text>';
         }
 
         const slotW = plotW / barsData.length;
-        const barW = Math.max(18, Math.min(42, slotW * 0.65));
+        const barW = Math.max(20, Math.min(42, slotW * 0.65));
         let svgBars = '';
 
         barsData.forEach(function (b, i) {
@@ -1757,11 +1919,8 @@
           const h = Math.max(2, Math.abs(y2 - y1));
 
           let fill = 'var(--accent)';
-          if (b.type === 'delta') {
-            fill = Math.abs(b.val) < 0.5 ? 'var(--text-muted)' : (b.val >= 0 ? 'var(--pos)' : 'var(--neg)');
-          } else if (i === 0) {
-            fill = 'var(--text-secondary)';
-          }
+          if (b.type === 'delta') fill = Math.abs(b.val) < 0.5 ? 'var(--text-muted)' : (b.val >= 0 ? 'var(--pos)' : 'var(--neg)');
+          else if (i === 0) fill = 'var(--text-secondary)';
 
           svgBars += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2.5" fill="' + fill + '"/>';
           if (i < barsData.length - 1) {
@@ -1769,15 +1928,15 @@
             svgBars += '<line x1="' + (x + barW).toFixed(1) + '" y1="' + y2.toFixed(1) + '" x2="' + nextX.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--border-strong)" stroke-dasharray="2,2" stroke-width="1"/>';
           }
           const valLbl = b.type === 'total' ? fmtInt(b.val) : (Math.round(b.val) > 0 ? '+' + fmtInt(b.val) : fmtInt(b.val));
-          svgBars += '<text x="' + cx.toFixed(1) + '" y="' + (yTop - 5).toFixed(1) + '" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600">' + valLbl + '</text>';
-          svgBars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">' + b.label + '</text>';
+          svgBars += '<text x="' + cx.toFixed(1) + '" y="' + (yTop - 5).toFixed(1) + '" text-anchor="middle" fill="var(--text-primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">' + valLbl + '</text>';
+          svgBars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11" font-weight="600">' + b.label + '</text>';
         });
 
         container.innerHTML = '<svg class="svg-responsive" viewBox="0 0 ' + W + ' ' + H + '">' + grid + svgBars + '</svg>';
       }
 
       // =======================================================================
-      // 13. RENDER: 5x5 INTERACTIVE SENSITIVITY MATRIX
+      // 11. RENDER: 5x5 SENSITIVITY MATRIX
       // =======================================================================
       function renderSensitivityMatrix(model) {
         const tabs = document.getElementById('sensCountryTabs');
@@ -1789,8 +1948,7 @@
         }).join('');
         tabs.querySelectorAll('[data-sens]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            state.sensCountry = btn.getAttribute('data-sens');
-            renderSensitivityMatrix(computeModel());
+            selectCountry(btn.getAttribute('data-sens'), false);
           });
         });
 
@@ -1807,13 +1965,12 @@
 
         let colVals, colHeaders, colField;
         if (isUsd) {
-          // For dollarized economies (EC, PA), FX deval is 0% -> cross Inflation vs Pass-Through %
           colField = 'pass';
           const basePass = curMac.pass;
           colVals = [-2, -1, 0, 1, 2].map(function (k) { return Math.max(20, Math.min(110, Math.round(basePass + k * 10))); });
-          colHeaders = colVals.map(function (pv) { return 'Pass-Through ' + pv + '%'; });
-          if (titleEl) titleEl.textContent = 'Matriz de Sensibilidad 5×5 — ' + ent.name + ' (Dolarizado: Inflación vs. Pass-Through)';
-          if (subEl) subEl.textContent = 'Al ser economía dolarizada (FX = 0%), la matriz cruza Inflación Local en USD contra traslado a precios (Pass-Through %)';
+          colHeaders = colVals.map(function (pv) { return 'Pass ' + pv + '%'; });
+          if (titleEl) titleEl.textContent = 'Matriz 5×5 — ' + ent.name + ' (Dolarizado: Inflación vs. Pass-Through)';
+          if (subEl) subEl.textContent = 'Economía dolarizada (FX = 0%): cruza Inflación en USD contra Pass-Through de precios (%)';
         } else {
           colField = 'deval';
           const baseDev = curMac.deval;
@@ -1823,8 +1980,8 @@
             const impFx = state.scale[c].baseFx * (1 + dv / 100);
             return fmtFx(c, impFx) + ' (' + fmtSignedPct(dv, 0) + ')';
           });
-          if (titleEl) titleEl.textContent = 'Matriz de Sensibilidad 5×5 — ' + ent.name + ' (EBITDA Consolidado USD $K)';
-          if (subEl) subEl.textContent = 'Hacé clic en cualquier celda para aplicar esa combinación de Inflación y Tipo de Cambio en ' + ent.name;
+          if (titleEl) titleEl.textContent = 'Matriz 5×5 — ' + ent.name + ' (EBITDA Consolidado USD $K)';
+          if (subEl) subEl.textContent = 'Tocá cualquier celda para aplicar esa combinación de Inflación y FX en ' + ent.name;
         }
 
         const budgetEbitda = model.CONS.ebitdaB;
@@ -1864,16 +2021,16 @@
             if (!isNaN(iv) && !isNaN(cv)) {
               state.macro[c].infl = iv;
               state.macro[c][colField] = cv;
-              state.selectedCountry = c;
-              updateAll();
-              showToast('Aplicado en ' + ent.name + ': Infl. ' + iv + '% / ' + (isUsd ? 'Pass-Through ' + cv + '%' : 'FX ' + fmtSignedPct(cv, 1)));
+              state.isCustom = true;
+              updateAll(true);
+              showToast('Aplicado en ' + ent.name + ': Infl. ' + iv + '% / ' + (isUsd ? 'Pass ' + cv + '%' : 'FX ' + fmtSignedPct(cv, 1)));
             }
           });
         });
       }
 
       // =======================================================================
-      // 14. RENDER: CONSOLIDATED P&L TABLE (THROUGH NET INCOME)
+      // 12. RENDER: CONSOLIDATED P&L (FIXED MOBILE ENTITY VARIANCE & NO OCCLUSION)
       // =======================================================================
       function renderPnL(model) {
         const theadRow = document.getElementById('pnl-thead-row');
@@ -1883,13 +2040,12 @@
         const isLoc = state.currencyView === 'LOCAL';
         const isMobile = window.innerWidth <= 900;
 
-        // Mobile entity switcher
         const mTabs = document.getElementById('mobilePnlTabs');
         if (mTabs) {
-          const items = ['CONS'].concat(state.activeCountries).concat(['ELIM']);
+          const items = ['CONS'].concat(state.activeCountries).concat(state.activeCountries.length >= 2 ? ['ELIM'] : []);
           if (items.indexOf(state.mobilePnlEntity) === -1) state.mobilePnlEntity = 'CONS';
           mTabs.innerHTML = items.map(function (k) {
-            return '<button type="button" class="seg-btn' + (state.mobilePnlEntity === k ? ' active' : '') + '" data-mpnl="' + k + '">' + k + '</button>';
+            return '<button type="button" class="seg-btn' + (state.mobilePnlEntity === k ? ' active' : '') + '" data-mpnl="' + k + '">' + (k === 'CONS' ? 'Consolidado' : k) + '</button>';
           }).join('');
           mTabs.querySelectorAll('[data-mpnl]').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -1899,13 +2055,15 @@
           });
         }
 
+        // Entity used for the VAR column (Consolidated on desktop, selected entity on mobile!)
+        const varSourceKey = isMobile ? state.mobilePnlEntity : 'CONS';
+        const varSrc = model[varSourceKey] || model.CONS;
+
         const allCols = state.activeCountries.map(function (c) {
           const ent = ENTITIES[c];
-          return { key: c, label: flagSVG(c, 14, 9) + '<span>' + (isLoc ? (c + ' (' + ent.localUnit + ')') : c) + '</span>' };
+          return { key: c, label: flagSVG(c, 14, 9) + '<span>' + (isLoc ? (c + ' ' + ent.localUnit) : c) + '</span>' };
         });
-        if (state.activeCountries.length >= 2) {
-          allCols.push({ key: 'ELIM', label: '<span>Elim. IC</span>' });
-        }
+        if (state.activeCountries.length >= 2) allCols.push({ key: 'ELIM', label: '<span>Elim.</span>' });
         allCols.push({ key: 'CONS', label: '<span>Cons. USD</span>' });
         allCols.push({ key: 'VAR', label: '<span>Δ vs Bud</span>' });
 
@@ -1913,15 +2071,14 @@
           ? allCols.filter(function (col) { return col.key === state.mobilePnlEntity || col.key === 'VAR'; })
           : allCols;
 
-        theadRow.innerHTML = '<th>Línea del Estado de Resultados</th>' + cols.map(function (col) {
+        theadRow.innerHTML = '<th>Línea del P&amp;L</th>' + cols.map(function (col) {
           return '<th><span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:4px;">' + col.label + '</span></th>';
         }).join('');
 
         function fmtCell(colKey, usdK) {
           if (colKey === 'CONS' || colKey === 'ELIM' || !isLoc) return fmtInt(usdK);
           const ent = ENTITIES[colKey];
-          const fx = model[colKey].fxReport;
-          return fmtInt((usdK * fx) / ent.localDiv);
+          return fmtInt((usdK * model[colKey].fxReport) / ent.localDiv);
         }
 
         function rowHTML(label, getter, opts) {
@@ -1934,7 +2091,7 @@
           let cells = '<td>' + firstCell + '</td>';
           cols.forEach(function (col) {
             if (col.key === 'VAR') {
-              if (o.varVal !== undefined && o.varVal !== null) {
+              if (o.varVal !== undefined && o.varVal !== null && varSourceKey !== 'ELIM') {
                 const vc = o.varVal >= -0.5 ? 'pos' : 'neg';
                 cells += '<td class="num ' + vc + '">' + (o.isPct ? fmtSignedPct(o.varVal, 1) : fmtInt(o.varVal)) + '</td>';
               } else {
@@ -1942,27 +2099,25 @@
               }
             } else {
               const v = getter(col.key);
-              if (o.isPct) {
-                cells += '<td class="num">' + (col.key === 'ELIM' ? '—' : fmtPct(v, 1)) + '</td>';
-              } else {
-                cells += '<td class="num">' + fmtCell(col.key, v) + '</td>';
-              }
+              cells += o.isPct
+                ? '<td class="num">' + (col.key === 'ELIM' ? '—' : fmtPct(v, 1)) + '</td>'
+                : '<td class="num">' + fmtCell(col.key, v) + '</td>';
             }
           });
           return '<tr class="' + (o.trClass || '') + '">' + cells + '</tr>';
         }
 
         let rows = '';
-        rows += rowHTML('Ingresos', function (k) { return model[k].rev; }, { expandKey: 'rev', varVal: model.CONS.rev - model.CONS.revB });
+        rows += rowHTML('Ingresos', function (k) { return model[k].rev; }, { expandKey: 'rev', varVal: varSrc.varRev });
         if (state.expanded.rev) {
-          rows += rowHTML('Ingresos USD / Exportación', function (k) { return k === 'ELIM' ? -model.CONS.elimAmt : model[k].revUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('Ingresos Moneda Local', function (k) { return k === 'ELIM' ? 0 : model[k].revLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Ingresos USD / Exp.', function (k) { return k === 'ELIM' ? -model.CONS.elimAmt : model[k].revUsdPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Ingresos Local', function (k) { return k === 'ELIM' ? 0 : model[k].revLocPart; }, { trClass: 'pnl-row-sub' });
         }
 
         rows += rowHTML('Costo de Ventas', function (k) { return -model[k].cogs; }, { expandKey: 'cogs' });
         if (state.expanded.cogs) {
-          rows += rowHTML('Costos USD / Importados', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('Costos Moneda Local', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Costos USD / Imp.', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsUsdPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Costos Local', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsLocPart; }, { trClass: 'pnl-row-sub' });
         }
 
         rows += rowHTML('Margen Bruto', function (k) { return model[k].gp; }, { trClass: 'pnl-row-total' });
@@ -1970,18 +2125,19 @@
 
         rows += rowHTML('OPEX', function (k) { return -model[k].opex; }, { expandKey: 'opex' });
         if (state.expanded.opex) {
-          rows += rowHTML('OPEX Estructura USD', function (k) { return k === 'ELIM' ? model.CONS.elimAmt : -model[k].opexUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('OPEX Salarios y Local', function (k) { return k === 'ELIM' ? 0 : -model[k].opexLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('OPEX USD', function (k) { return k === 'ELIM' ? model.CONS.elimAmt : -model[k].opexUsdPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('OPEX Local', function (k) { return k === 'ELIM' ? 0 : -model[k].opexLocPart; }, { trClass: 'pnl-row-sub' });
         }
 
-        let adjRow = '<tr><td>Adj. Manual ($K)</td>';
+        let adjRow = '<tr><td>Adj. Manual ($K) <button type="button" class="tip-trigger" data-tip="adj" aria-label="Ayuda Ajuste Manual">?</button></td>';
         cols.forEach(function (col) {
           if (state.activeCountries.indexOf(col.key) !== -1) {
             adjRow += '<td><input type="number" class="pnl-adj-input" data-adj="' + col.key + '" value="' + state.manualAdj[col.key] + '" step="50" aria-label="Adj Manual ' + col.key + '"/></td>';
           } else if (col.key === 'CONS') {
             adjRow += '<td class="num">' + fmtInt(model.CONS.adj) + '</td>';
           } else if (col.key === 'VAR') {
-            adjRow += '<td class="num ' + (model.CONS.adj >= 0 ? 'pos' : 'neg') + '">' + fmtInt(model.CONS.adj) + '</td>';
+            const vAdj = varSrc.adj || 0;
+            adjRow += '<td class="num ' + (vAdj >= 0 ? 'pos' : 'neg') + '">' + fmtInt(vAdj) + '</td>';
           } else {
             adjRow += '<td class="num muted">0</td>';
           }
@@ -1989,14 +2145,14 @@
         adjRow += '</tr>';
         rows += adjRow;
 
-        rows += rowHTML('EBITDA', function (k) { return model[k].ebitda; }, { trClass: 'pnl-row-ebitda', varVal: model.CONS.varEbitda });
+        rows += rowHTML('EBITDA', function (k) { return model[k].ebitda; }, { trClass: 'pnl-row-ebitda', varVal: varSrc.varEbitda });
         rows += rowHTML('Margen EBITDA %', function (k) { return model[k].ebitdaMargin || 0; }, { trClass: 'pnl-row-sub', isPct: true });
         rows += rowHTML('D&A', function (k) { return -model[k].da; });
         rows += rowHTML('EBIT', function (k) { return model[k].ebit; }, { trClass: 'pnl-row-total' });
-        rows += rowHTML('Resultado Financiero / FX Neto (incl. RECPAM NIC 29)', function (k) { return model[k].finNet; });
-        rows += rowHTML('EBT (Antes de Impuestos)', function (k) { return model[k].ebt; }, { trClass: 'pnl-row-total', varVal: model.CONS.varEbt });
-        rows += rowHTML('Impuesto a las Ganancias', function (k) { return model[k].tax; });
-        rows += rowHTML('Resultado Neto (Net Income)', function (k) { return model[k].net; }, { trClass: 'pnl-row-net', varVal: model.CONS.varNet });
+        rows += rowHTML('Res. Financiero / RECPAM', function (k) { return model[k].finNet; });
+        rows += rowHTML('EBT', function (k) { return model[k].ebt; }, { trClass: 'pnl-row-total', varVal: varSrc.varEbt });
+        rows += rowHTML('Imp. Ganancias', function (k) { return model[k].tax; });
+        rows += rowHTML('Resultado Neto', function (k) { return model[k].net; }, { trClass: 'pnl-row-net', varVal: varSrc.varNet });
 
         tbody.innerHTML = rows;
 
@@ -2012,23 +2168,25 @@
             const c = inp.getAttribute('data-adj');
             const v = parseFloat(inp.value);
             state.manualAdj[c] = isNaN(v) ? 0 : v;
-            updateAll();
+            state.isCustom = true;
+            updateAll(false);
           });
         });
+        bindTooltipTriggers(tbody);
 
         const noteEl = document.getElementById('methodNote');
         if (noteEl) {
           noteEl.innerHTML =
-            '<strong>Nota Metodológica Contable:</strong> ' +
-            '<strong>CL, PE, CO y MX</strong> convierten resultados a USD a <em>TC Promedio</em> del período (<strong>NIC 21</strong>). ' +
-            '<strong>EC y PA</strong> operan en economía dolarizada (1:1 USD). ' +
-            '<strong>AR y VE</strong> aplican criterio hiperinflacionario (<strong>NIC 29</strong>) convirtiendo a <em>TC de Cierre</em> (' + (state.fxMode === 'parallel' ? 'Financiero CCL/Paralelo' : 'Oficial BCRA/BCV') + ') e incluyendo <strong>RECPAM</strong> por posición monetaria neta. ' +
-            'Eliminaciones IC: <span class="num">' + fmtUsdK(model.CONS.elimAmt) + '</span> (neutrales en EBITDA).';
+            '<strong>Nota Metodológica:</strong> ' +
+            '<strong>CL, PE, CO y MX</strong> convierten a <em>TC Promedio</em> (<strong>NIC 21</strong>). ' +
+            '<strong>EC y PA</strong> operan dolarizados (1:1 USD). ' +
+            '<strong>AR y VE</strong> aplican <strong>NIC 29</strong> a <em>TC de Cierre</em> (' + (state.fxMode === 'parallel' ? 'CCL / Paralelo' : 'Oficial BCRA / BCV') + ') con <strong>RECPAM</strong> por posición monetaria neta. ' +
+            'Eliminaciones IC: <span class="num">' + fmtUsdK(model.CONS.elimAmt) + '</span> (EBITDA neutral).';
         }
       }
 
       // =======================================================================
-      // 15. RENDER: EXECUTIVE MEMO (DYNAMIC FOR ACTIVE COUNTRIES)
+      // 13. RENDER: MEMO
       // =======================================================================
       function renderMemo(model) {
         const el = document.getElementById('memoContent');
@@ -2041,35 +2199,36 @@
         }).sort(function (a, b) { return Math.abs(b.val) - Math.abs(a.val); });
         const top = drivers[0];
         const countryListStr = active.join(' · ');
+        const scName = SCENARIOS[state.scenario].label + (state.isCustom ? ' (Personalizado)' : '');
 
         let text = '';
         if (state.memoTone === 'ceo') {
           text =
             'PARA: Directorio / CEO\n' +
-            'ASUNTO: Consolidado Regional LATAM (' + countryListStr + ') — Escenario ' + SCENARIOS[state.scenario].label + '\n' +
+            'ASUNTO: Consolidado Regional LATAM (' + countryListStr + ') — ' + scName + '\n' +
             'CRITERIO FX AR/VE: ' + (state.fxMode === 'parallel' ? 'TC Financiero (CCL / Paralelo)' : 'TC Oficial (BCRA / BCV)') + '\n\n' +
             '1. SÍNTESIS EJECUTIVA\n' +
-            'El EBITDA Consolidado proyectado alcanza ' + fmtUsdM(cons.ebitda) + ' (' + fmtPct(cons.ebitdaMargin, 1) + ' s/ ventas netas), con un desvío de ' + fmtVarUsdK(cons.varEbitda) + ' (' + fmtSignedPct(cons.varEbitdaPct, 1) + ') respecto al Presupuesto Base (' + fmtUsdM(cons.ebitdaB) + '). Tras D&A, Resultado Financiero/RECPAM e Impuesto a las Ganancias (' + fmtUsdK(cons.tax) + '), el Resultado Neto Consolidado cierra en ' + fmtUsdM(cons.net) + '.\n\n' +
+            'El EBITDA Consolidado alcanza ' + fmtUsdM(cons.ebitda) + ' (' + fmtPct(cons.ebitdaMargin, 1) + ' s/ ventas netas), con un desvío de ' + fmtVarUsdK(cons.varEbitda) + ' (' + fmtSignedPct(cons.varEbitdaPct, 1) + ') frente al Presupuesto Base (' + fmtUsdM(cons.ebitdaB) + '). Tras D&A, Resultado Financiero/RECPAM e Impuesto a las Ganancias (' + fmtUsdK(cons.tax) + '), el Resultado Neto Consolidado cierra en ' + fmtUsdM(cons.net) + '.\n\n' +
             '2. DRIVER PRINCIPAL Y DISPERSIÓN MACRO\n' +
-            'El mayor desvío de EBITDA proviene de ' + top.name + ' (' + fmtVarUsdK(top.val) + '; Inflación en USD ' + fmtSignedPct(top.usdInf, 1) + '). El spread regional de inflación en USD entre ' + ENTITIES[cons.maxInfC].name + ' (' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ') y ' + ENTITIES[cons.minInfC].name + ' (' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + ') alcanza ' + fmtSignedPct(cons.spreadMaxMin, 1) + '.\n\n' +
+            'El mayor desvío proviene de ' + top.name + ' (' + fmtVarUsdK(top.val) + '; Inflación en USD ' + fmtSignedPct(top.usdInf, 1) + '). El spread regional de inflación en USD entre ' + ENTITIES[cons.maxInfC].name + ' (' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ') y ' + ENTITIES[cons.minInfC].name + ' (' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + ') es de ' + fmtSignedPct(cons.spreadMaxMin, 1) + '.\n\n' +
             '3. ACCIONES RECOMENDADAS\n' +
-            '• Revisar pass-through de precios y estructura salarial en los mercados con mayor encarecimiento en USD.\n' +
-            '• Optimizar posición monetaria neta (RECPAM) en economías NIC 29 y cobertura FX en mercados flotantes.';
+            '• Ajustar pass-through comercial y estructura salarial en los mercados con mayor encarecimiento en USD.\n' +
+            '• Gestionar posición monetaria neta (RECPAM) en economías NIC 29 y cobertura cambiaria en mercados flotantes.';
         } else if (state.memoTone === 'mgr') {
           text =
             'PARA: Gerentes de País (' + countryListStr + ')\n' +
-            'ASUNTO: Seguimiento Macro, Tipo de Cambio y EBITDA vs. Presupuesto\n\n' +
+            'ASUNTO: Seguimiento Macro, Tipo de Cambio y EBITDA — ' + scName + '\n\n' +
             active.map(function (c) {
               const d = model[c];
               const ent = ENTITIES[c];
               const fxTxt = ent.regime === 'dollarized' ? 'Dolarizado (1:1 USD)' : ('TC ' + fmtFx(c, d.fxReport) + ' ' + ent.curr + '/USD');
               return '• ' + ent.code + ' ' + ent.name + ': EBITDA ' + fmtUsdK(d.ebitda) + ' (' + fmtVarUsdK(d.varEbitda) + ' vs Bud) | Infl. ' + fmtPct(d.infl, 1) + ' | Deval. ' + fmtPct(d.deval, 1) + ' | Infl. USD ' + fmtSignedPct(d.usdInf, 1) + ' | ' + fxTxt;
             }).join('\n') +
-            '\n\nPRÓXIMOS PASOS:\n1) Confirmar pauta de pass-through comercial y desvíos salariales reales por operación.\n2) Validar ajustes extraordinarios en P&L (' + fmtVarUsdK(cons.adj) + ').';
+            '\n\nPRÓXIMOS PASOS:\n1) Confirmar pass-through comercial y pauta salarial real por operación.\n2) Validar ajustes extraordinarios en P&L (' + fmtVarUsdK(cons.adj) + ').';
         } else {
           text =
             '*CLINK // LATAM FP&A — Resumen Ejecutivo*\n' +
-            '• *Países:* ' + countryListStr + ' (' + SCENARIOS[state.scenario].label + ')\n' +
+            '• *Países:* ' + countryListStr + ' (' + scName + ')\n' +
             '• *EBITDA Cons.:* ' + fmtUsdM(cons.ebitda) + ' (' + fmtSignedPct(cons.varEbitdaPct, 1) + ' vs Budget | ' + fmtVarUsdK(cons.varEbitda) + ')\n' +
             '• *Resultado Neto:* ' + fmtUsdM(cons.net) + ' (EBT ' + fmtUsdM(cons.ebt) + ')\n' +
             '• *Spread Infl. USD:* ' + cons.maxInfC + ' ' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ' vs ' + cons.minInfC + ' ' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + ' (' + fmtSignedPct(cons.spreadMaxMin, 1) + ')\n' +
@@ -2079,7 +2238,7 @@
       }
 
       // =======================================================================
-      // 16. TOOLTIPS, SCALE MODAL, CSV EXPORT, THEME & VISIBILITY
+      // 14. TOOLTIPS, SCALE MODAL (DESKTOP TABLE + MOBILE CARDS), CSV, TOAST
       // =======================================================================
       let activeTipTrigger = null;
       function hideTooltip() {
@@ -2099,7 +2258,7 @@
         pop.classList.add('open');
         const rect = triggerEl.getBoundingClientRect();
         const popRect = pop.getBoundingClientRect();
-        let left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rect.left + rect.width / 2 - popRect.width / 2));
+        const left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rect.left + rect.width / 2 - popRect.width / 2));
         let top = rect.bottom + 8;
         if (top + popRect.height > window.innerHeight - 12) top = Math.max(12, rect.top - popRect.height - 8);
         pop.style.left = left + 'px';
@@ -2117,22 +2276,43 @@
 
       function populateScaleModal(scaleData) {
         const tbody = document.getElementById('scaleModalBody');
-        if (!tbody) return;
-        tbody.innerHTML = ALL_COUNTRIES.map(function (c) {
-          const ent = ENTITIES[c];
-          const s = scaleData[c];
-          const isUsd = ent.regime === 'dollarized';
-          return (
-            '<tr>' +
-              '<td><div class="entity-tag">' + flagSVG(c, 16, 11) + '<strong class="num">' + c + '</strong><span>' + ent.name + '</span></div></td>' +
-              '<td><input type="number" class="inline-num wide" id="sc-' + c + '-rev" value="' + +(s.rev / 1000).toFixed(2) + '" min="0.1" step="0.5"/></td>' +
-              '<td><input type="number" class="inline-num" id="sc-' + c + '-gm" value="' + s.gm + '" min="5" max="90" step="0.5"/></td>' +
-              '<td><input type="number" class="inline-num" id="sc-' + c + '-opex" value="' + s.opex + '" min="2" max="75" step="0.5"/></td>' +
-              '<td><input type="number" class="inline-num wide" id="sc-' + c + '-fx" value="' + (isUsd ? '1.00' : s.baseFx) + '"' + (isUsd ? ' disabled' : '') + ' step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"/></td>' +
-              '<td><input type="number" class="inline-num" id="sc-' + c + '-tax" value="' + s.tax + '" min="0" max="50" step="0.5"/></td>' +
-            '</tr>'
-          );
-        }).join('');
+        const cards = document.getElementById('scaleModalCards');
+        if (tbody) {
+          tbody.innerHTML = ALL_COUNTRIES.map(function (c) {
+            const ent = ENTITIES[c];
+            const s = scaleData[c];
+            const isUsd = ent.regime === 'dollarized';
+            return (
+              '<tr>' +
+                '<td><div class="entity-tag">' + flagSVG(c, 16, 11) + '<strong class="num">' + c + '</strong><span>' + ent.name + '</span></div></td>' +
+                '<td><input type="number" class="num-input" data-sc="' + c + '-rev" value="' + +(s.rev / 1000).toFixed(2) + '" min="0.1" step="0.5"/></td>' +
+                '<td><input type="number" class="num-input" data-sc="' + c + '-gm" value="' + s.gm + '" min="5" max="90" step="0.5"/></td>' +
+                '<td><input type="number" class="num-input" data-sc="' + c + '-opex" value="' + s.opex + '" min="2" max="75" step="0.5"/></td>' +
+                '<td><input type="number" class="num-input" data-sc="' + c + '-fx" value="' + (isUsd ? '1.00' : s.baseFx) + '"' + (isUsd ? ' disabled' : '') + ' step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"/></td>' +
+                '<td><input type="number" class="num-input" data-sc="' + c + '-tax" value="' + s.tax + '" min="0" max="50" step="0.5"/></td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+        if (cards) {
+          cards.innerHTML = ALL_COUNTRIES.map(function (c) {
+            const ent = ENTITIES[c];
+            const s = scaleData[c];
+            const isUsd = ent.regime === 'dollarized';
+            return (
+              '<div class="mscale-card">' +
+                '<div class="entity-tag">' + flagSVG(c, 18, 12) + '<strong>' + ent.name + ' (' + ent.curr + ')</strong></div>' +
+                '<div class="mscale-grid">' +
+                  '<div class="mscale-field"><label>Ventas ($M)</label><input type="number" class="num-input" data-msc="' + c + '-rev" value="' + +(s.rev / 1000).toFixed(2) + '" min="0.1" step="0.5"/></div>' +
+                  '<div class="mscale-field"><label>Margen Bruto %</label><input type="number" class="num-input" data-msc="' + c + '-gm" value="' + s.gm + '" min="5" max="90" step="0.5"/></div>' +
+                  '<div class="mscale-field"><label>OPEX %</label><input type="number" class="num-input" data-msc="' + c + '-opex" value="' + s.opex + '" min="2" max="75" step="0.5"/></div>' +
+                  '<div class="mscale-field"><label>TC Inicio</label><input type="number" class="num-input" data-msc="' + c + '-fx" value="' + (isUsd ? '1.00' : s.baseFx) + '"' + (isUsd ? ' disabled' : '') + ' step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"/></div>' +
+                  '<div class="mscale-field"><label>Imp. Ganancias %</label><input type="number" class="num-input" data-msc="' + c + '-tax" value="' + s.tax + '" min="0" max="50" step="0.5"/></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
       }
 
       function exportCSV() {
@@ -2149,7 +2329,7 @@
         }
         const rows = [
           header,
-          makeRow('Ingresos', function (x) { return x.rev; }, m.CONS.rev - m.CONS.revB),
+          makeRow('Ingresos', function (x) { return x.rev; }, m.CONS.varRev),
           makeRow('Costo de Ventas', function (x) { return -x.cogs; }),
           makeRow('Margen Bruto', function (x) { return x.gp; }),
           makeRow('OPEX', function (x) { return -x.opex; }),
@@ -2157,7 +2337,7 @@
           makeRow('EBITDA', function (x) { return x.ebitda; }, m.CONS.varEbitda),
           makeRow('D&A', function (x) { return -x.da; }),
           makeRow('EBIT', function (x) { return x.ebit; }),
-          makeRow('Resultado Financiero / FX Neto', function (x) { return x.finNet; }),
+          makeRow('Resultado Financiero / RECPAM', function (x) { return x.finNet; }),
           makeRow('EBT', function (x) { return x.ebt; }, m.CONS.varEbt),
           makeRow('Impuesto a las Ganancias', function (x) { return x.tax; }),
           makeRow('Resultado Neto', function (x) { return x.net; }, m.CONS.varNet)
@@ -2167,11 +2347,8 @@
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url;
-          a.download = 'clink_latam_fpa_8paises.csv';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+          a.href = url; a.download = 'clink_latam_fpa_8paises.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
           URL.revokeObjectURL(url);
           showToast('CSV consolidado descargado');
         } catch (e) {
@@ -2180,13 +2357,16 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, allowUndo) {
         const t = document.getElementById('toast');
-        if (!t) return;
-        t.textContent = msg;
+        const txt = document.getElementById('toastText');
+        const undoBtn = document.getElementById('toastUndoBtn');
+        if (!t || !txt) return;
+        txt.textContent = msg;
+        if (undoBtn) undoBtn.classList.toggle('hidden', !allowUndo);
         t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, allowUndo ? 5000 : 2800);
       }
 
       function copyTextToClipboard(text) {
@@ -2216,8 +2396,11 @@
 
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme);
+        const isDark = state.theme === 'dark';
         const btn = document.getElementById('btnTheme');
-        if (btn) btn.textContent = state.theme === 'dark' ? 'Claro' : 'Grafito';
+        if (btn) btn.innerHTML = (isDark ? ICON_SUN : ICON_MOON) + '<span>' + (isDark ? 'Claro' : 'Grafito') + '</span>';
+        const mLbl = document.getElementById('mThemeLabel');
+        if (mLbl) mLbl.textContent = isDark ? 'Cambiar a Tema Claro' : 'Cambiar a Tema Grafito';
         safeSetStorage('clink_fpa_theme_v4', state.theme);
       }
 
@@ -2242,17 +2425,34 @@
 
       function applyScenario(sc) {
         state.scenario = sc;
+        state.isCustom = false;
         state.macro = cloneObj(SCENARIOS[sc].data);
         setActiveInGroup('[data-scenario]', 'data-scenario', sc);
-        updateAll();
+        updateAll(true);
       }
 
-      function updateAll() {
+      function doResetAll() {
+        state.undoSnapshot = {
+          scenario: state.scenario, isCustom: state.isCustom, fxMode: state.fxMode,
+          activeCountries: state.activeCountries.slice(), profiles: cloneObj(state.profiles),
+          macro: cloneObj(state.macro), manualAdj: cloneObj(state.manualAdj)
+        };
+        state.activeCountries = ALL_COUNTRIES.slice();
+        state.fxMode = 'official';
+        state.profiles = buildDefaultProfiles();
+        state.manualAdj = buildDefaultAdj();
+        setActiveInGroup('[data-fxmode]', 'data-fxmode', 'official');
+        applyScenario('base');
+        showToast('Restablecido a Presupuesto Base (Δ $0K)', true);
+      }
+
+      function updateAll(rebuildInspector) {
         const model = computeModel();
         renderCountryChips();
         renderKPIs(model);
-        renderMacroTable(model);
-        renderInspector(model);
+        renderMacroBoard(model);
+        if (rebuildInspector !== false) renderInspector(model);
+        else syncInspectorReadouts(model);
         renderMacroChart(model);
         renderWaterfallChart(model);
         renderSensitivityMatrix(model);
@@ -2262,25 +2462,55 @@
       }
 
       // =======================================================================
-      // 17. EVENT BINDINGS & INIT
+      // 15. EVENT BINDINGS & INIT
       // =======================================================================
       function bindEvents() {
-        document.getElementById('btnTheme').addEventListener('click', function () {
+        function toggleTheme() {
           state.theme = state.theme === 'dark' ? 'light' : 'dark';
           applyTheme();
-        });
-
-        document.getElementById('btnReset').addEventListener('click', function () {
-          state.activeCountries = ALL_COUNTRIES.slice();
-          state.fxMode = 'official';
-          state.profiles = buildDefaultProfiles();
-          state.manualAdj = buildDefaultAdj();
-          setActiveInGroup('[data-fxmode]', 'data-fxmode', 'official');
-          applyScenario('base');
-          showToast('Restablecido a Presupuesto Base (Δ $0K)');
-        });
-
+        }
+        document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+        document.getElementById('mBtnTheme').addEventListener('click', function () { toggleTheme(); closeMobileMenu(); });
+        document.getElementById('btnReset').addEventListener('click', doResetAll);
+        document.getElementById('mBtnReset').addEventListener('click', function () { doResetAll(); closeMobileMenu(); });
         document.getElementById('btnExportCsv').addEventListener('click', exportCSV);
+        document.getElementById('mBtnExportCsv').addEventListener('click', function () { exportCSV(); closeMobileMenu(); });
+
+        document.getElementById('btnResetCountry').addEventListener('click', function () {
+          const c = state.selectedCountry;
+          state.macro[c] = cloneObj(BUDGET_MACRO[c]);
+          state.profiles[c] = ENTITIES[c].defaultProfile;
+          state.manualAdj[c] = 0;
+          updateAll(true);
+          showToast(ENTITIES[c].name + ' restablecido a Presupuesto Base');
+        });
+
+        document.getElementById('toastUndoBtn').addEventListener('click', function () {
+          if (!state.undoSnapshot) return;
+          const u = state.undoSnapshot;
+          state.scenario = u.scenario; state.isCustom = u.isCustom; state.fxMode = u.fxMode;
+          state.activeCountries = u.activeCountries; state.profiles = u.profiles;
+          state.macro = u.macro; state.manualAdj = u.manualAdj;
+          state.undoSnapshot = null;
+          setActiveInGroup('[data-scenario]', 'data-scenario', state.scenario);
+          setActiveInGroup('[data-fxmode]', 'data-fxmode', state.fxMode);
+          updateAll(true);
+          showToast('Simulación anterior restaurada');
+        });
+
+        // Mobile overflow menu
+        const mMenuBtn = document.getElementById('btnMobileMenu');
+        const mMenuDrop = document.getElementById('mobileMenuDropdown');
+        function closeMobileMenu() {
+          mMenuDrop.classList.remove('open');
+          mMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+        mMenuBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = mMenuDrop.classList.toggle('open');
+          mMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
         document.getElementById('btnCopyMemo').addEventListener('click', function () {
           copyTextToClipboard(document.getElementById('memoContent').textContent || '');
         });
@@ -2293,7 +2523,7 @@
           btn.addEventListener('click', function () {
             state.fxMode = btn.getAttribute('data-fxmode');
             setActiveInGroup('[data-fxmode]', 'data-fxmode', state.fxMode);
-            updateAll();
+            updateAll(false);
           });
         });
 
@@ -2305,7 +2535,7 @@
             else if (r === 'usd') state.activeCountries = ['EC', 'PA'];
             state.selectedCountry = state.activeCountries[0];
             state.sensCountry = state.activeCountries[0];
-            updateAll();
+            updateAll(true);
           });
         });
 
@@ -2342,11 +2572,12 @@
           });
         });
 
-        // Scale modal
+        // Scale modal with focus restore
         const modal = document.getElementById('scaleModal');
+        const openScaleBtn = document.getElementById('btnOpenScale');
         function openScale() { populateScaleModal(state.scale); modal.classList.add('open'); }
-        function closeScale() { modal.classList.remove('open'); }
-        document.getElementById('btnOpenScale').addEventListener('click', openScale);
+        function closeScale() { modal.classList.remove('open'); if (openScaleBtn) openScaleBtn.focus(); }
+        openScaleBtn.addEventListener('click', openScale);
         document.getElementById('btnCloseScale').addEventListener('click', closeScale);
         document.getElementById('btnCancelScale').addEventListener('click', closeScale);
         modal.addEventListener('click', function (e) { if (e.target === modal) closeScale(); });
@@ -2359,19 +2590,25 @@
         });
 
         document.getElementById('btnApplyScale').addEventListener('click', function () {
+          const isMobile = window.innerWidth <= 900;
+          const attr = isMobile ? 'data-msc' : 'data-sc';
           const next = {};
           ALL_COUNTRIES.forEach(function (c) {
-            const revM = Math.max(0.1, parseFloat(document.getElementById('sc-' + c + '-rev').value) || (state.scale[c].rev / 1000));
-            const gm = Math.min(95, Math.max(5, parseFloat(document.getElementById('sc-' + c + '-gm').value) || state.scale[c].gm));
-            const opex = Math.min(80, Math.max(2, parseFloat(document.getElementById('sc-' + c + '-opex').value) || state.scale[c].opex));
-            const fx = ENTITIES[c].regime === 'dollarized' ? 1.0 : Math.max(0.01, parseFloat(document.getElementById('sc-' + c + '-fx').value) || state.scale[c].baseFx);
-            const tax = Math.min(50, Math.max(0, parseFloat(document.getElementById('sc-' + c + '-tax').value) || state.scale[c].tax));
+            const g = function (f) {
+              const el = modal.querySelector('[' + attr + '="' + c + '-' + f + '"]');
+              return el ? parseFloat(el.value) : NaN;
+            };
+            const revM = Math.max(0.1, g('rev') || (state.scale[c].rev / 1000));
+            const gm = Math.min(95, Math.max(5, g('gm') || state.scale[c].gm));
+            const opex = Math.min(80, Math.max(2, g('opex') || state.scale[c].opex));
+            const fx = ENTITIES[c].regime === 'dollarized' ? 1.0 : Math.max(0.01, g('fx') || state.scale[c].baseFx);
+            const tax = Math.min(50, Math.max(0, isNaN(g('tax')) ? state.scale[c].tax : g('tax')));
             next[c] = { rev: Math.round(revM * 1000), gm: gm, opex: opex, baseFx: fx, tax: tax };
           });
           state.scale = next;
           safeSetStorage('clink_fpa_scale_v4', JSON.stringify(state.scale));
           closeScale();
-          updateAll();
+          updateAll(true);
           showToast('Escala y parámetros base actualizados');
         });
 
@@ -2379,9 +2616,10 @@
         document.addEventListener('click', function (e) {
           const pop = document.getElementById('floatingTooltip');
           if (pop && pop.classList.contains('open') && !pop.contains(e.target)) hideTooltip();
+          if (mMenuDrop.classList.contains('open') && !mMenuDrop.contains(e.target) && e.target !== mMenuBtn) closeMobileMenu();
         });
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') { closeScale(); hideTooltip(); }
+          if (e.key === 'Escape') { closeScale(); hideTooltip(); closeMobileMenu(); }
         });
         window.addEventListener('resize', function () {
           hideTooltip();
@@ -2394,7 +2632,7 @@
         try {
           applyTheme();
           bindEvents();
-          updateAll();
+          updateAll(true);
         } catch (err) {
           const banner = document.getElementById('errorBanner');
           if (banner) {
