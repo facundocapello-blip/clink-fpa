@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CLINK // LATAM FP&amp;A — Cockpit Financiero Multi-País</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -473,7 +474,7 @@
     }
     .mscale-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .mscale-field { display: flex; flex-direction: column; gap: 4px; }
-    .mscale-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .mscale-field { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .modal-foot {
       padding: 12px 18px; border-top: 1px solid var(--border);
       display: flex; align-items: center; justify-content: flex-end; gap: 8px;
@@ -520,6 +521,12 @@
       .insp-col { border-right: none; border-bottom: 1px solid var(--border); }
       .insp-col:last-child { border-bottom: none; }
       .brand-sub { display: none; }
+    }
+
+    @media (min-width: 901px) and (max-width: 1120px) {
+      .macro-table th, .macro-table td, .pnl-table th, .pnl-table td { padding-inline: 5px; }
+      .pnl-table td:first-child, .pnl-table th:first-child { white-space: normal; }
+      .pnl-adj-input { width: 54px; }
     }
 
     /* MOBILE (<= 900PX): NATIVE-FEELING ADAPTATION */
@@ -586,7 +593,7 @@
             <span class="brand-title">CLINK // LATAM FP&amp;A</span>
             <span class="demo-pill" id="headerScalePill">8 Países · Base $92.00M</span>
           </div>
-          <div class="brand-sub">Cockpit Multi-País (AR · CL · PE · EC · PA · CO · MX · VE) — Inflación, TC NIC 21/29, Brecha FX, RECPAM e Imp. Ganancias.</div>
+          <div class="brand-sub">Presupuesto regional en USD · Inflación, tipo de cambio, RECPAM e impuesto estimados</div>
         </div>
       </div>
       <div class="header-actions">
@@ -678,7 +685,7 @@
               Tablero Macro Regional — Inflación y Tipo de Cambio
               <button type="button" class="tip-trigger" data-tip="usdinf" aria-label="Fórmula Inflación en USD">?</button>
             </div>
-            <div class="panel-subtitle">Seleccioná cualquier país para ajustar su inflación, tipo de cambio, brecha y costos en el Inspector</div>
+            <div class="panel-subtitle">Simulación presupuestaria anual. Seleccioná un país para ajustar sus supuestos.</div>
           </div>
           <span class="badge badge-neutral num" id="macroSpreadBadge">Spread Infl. USD: 0.0%</span>
         </div>
@@ -780,8 +787,8 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title">Estado de Resultados Consolidado (P&amp;L hasta Net Income)</div>
-            <div class="panel-subtitle">Miles de USD ($K) o Moneda Local · Negativos entre paréntesis</div>
+            <div class="panel-title">Estado de Resultados (P&amp;L)</div>
+            <div class="panel-subtitle">Importes con signo · Δ en USD miles y márgenes en puntos porcentuales</div>
           </div>
           <div class="toolbar-group">
             <div class="segmented" role="tablist" aria-label="Moneda P&L">
@@ -812,7 +819,7 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">Memo Ejecutivo de Directorio</div>
-            <div class="panel-subtitle">Generado automáticamente con los números exactos de tu simulación</div>
+            <div class="panel-subtitle">Resumen de la simulación presupuestaria</div>
           </div>
           <div class="toolbar-group">
             <div class="segmented" role="tablist" aria-label="Tono del Memo">
@@ -956,28 +963,33 @@
       const TOOLTIPS = {
         usdinf: {
           title: 'Inflación en USD (Atraso / Adelanto Cambiario)',
-          formula: '((1 + Inflación Local) / (1 + Devaluación FX)) − 1',
-          body: 'Mide cuánto se encarecen los costos locales medidos en dólares. En Ecuador y Panamá (dolarizados) la devaluación es 0%, así que Inflación en USD = Inflación Local.'
+          formula: '(1 + Inflación local) × TC inicial / TC de reporte − 1',
+          body: 'Indicador macro del escenario. En Ecuador y Panamá el TC es 1:1, por lo que equivale a la inflación local.'
         },
         basezero: {
           title: 'Presupuesto Base Conciliado (Δ $0K)',
-          formula: 'Factor Relativo = (1 + Infl. USD Sim.) / (1 + Infl. USD Budget)',
-          body: 'El Presupuesto Base incorpora sus propios supuestos macro. Los desvíos vs. Budget reflejan solo el diferencial contra el escenario base, garantizando Δ $0.'
+          formula: 'Δ = Escenario simulado − Presupuesto Base oficial',
+          body: 'Mi Escala define la base en USD. El Inspector cambia el escenario. Cambiar a CCL/Paralelo reexpresa la exposición local y conserva el Budget oficial.'
         },
         brecha: {
           title: 'TC Oficial vs. Financiero (AR / VE)',
           formula: 'TC Financiero = TC Cierre Oficial × (1 + Brecha %)',
-          body: 'Permite elegir si Argentina (CCL/MEP) y Venezuela (Paralelo) convierten resultados al TC Oficial contable o al TC Financiero efectivo.'
+          body: 'Compara Oficial y CCL/Paralelo como hipótesis financieras. La tasa para reportar requiere evaluar la convertibilidad y el mercado accesible para cada entidad.'
         },
         recpam: {
-          title: 'RECPAM (NIC 29 — Posición Monetaria Neta)',
-          formula: 'RECPAM = −(Posición Monetaria Neta Local × Inflación)',
-          body: 'Posición Activa (+): caja/créditos locales superan pasivos → pérdida. Posición Pasiva (−): deuda en moneda local supera activos → ganancia por licuación.'
+          title: 'RECPAM estimado',
+          formula: 'RECPAM USD = −Posición monetaria neta local media × Inflación / TC de cierre',
+          body: 'La posición media se aproxima como un porcentaje de las ventas Budget al TC de cierre oficial del Budget. Un activo monetario neto pierde poder de compra con inflación positiva.'
         },
         pass: {
           title: 'Pass-Through de Precios Locales (%)',
-          formula: 'Factor Ingresos Locales = 1 + Δ Infl. USD × Pass-Through',
-          body: 'Qué porcentaje de la variación de inflación en dólares lográs trasladar efectivamente a precios locales sin perder volumen.'
+          formula: 'Precio local relativo = (1 + Inflación × Pass-Through) escenario / (1 + Inflación × Pass-Through) Budget',
+          body: 'Fracción de inflación local que se traslada a precios. Después se aplica el crecimiento real y se convierte al TC del escenario.'
+        },
+        growth: {
+          title: 'Crecimiento real anual',
+          formula: 'Ventas y costo de ventas × (1 + Crecimiento real)',
+          body: 'El supuesto modifica las unidades vendidas y el costo variable. OPEX y depreciación se modelan por separado.'
         },
         sal: {
           title: 'Desvío Salarial / Costos Real (%)',
@@ -1005,7 +1017,7 @@
         AR: {
           code: 'AR-01', name: 'Argentina', curr: 'ARS',
           regime: 'hyper', regimeShort: 'NIC 29', regimeLabel: 'NIC 29 · Hiperinflación',
-          normNote: 'Convierte P&L a TC Cierre (NIC 29), admite brecha CCL/MEP y RECPAM por posición monetaria neta en ARS.',
+          normNote: 'Proyección anual en ARS al TC de cierre, con brecha financiera y RECPAM estimado.',
           fxDec: 0, localDiv: 1000, localUnit: 'ARS M', daPct: 4.0, finBasePct: -2.2, defaultProfile: 'export',
           bounds: { infl: [5, 140, 1], deval: [0, 140, 1], gap: [0, 80, 1], pass: [20, 110, 5], sal: [-10, 20, 0.5] }
         },
@@ -1054,7 +1066,7 @@
         VE: {
           code: 'VE-08', name: 'Venezuela', curr: 'VES',
           regime: 'hyper', regimeShort: 'NIC 29', regimeLabel: 'NIC 29 · Hiperinflación',
-          normNote: 'Convierte P&L a TC Cierre (NIC 29). Alta exposición a brecha BCV vs. Paralelo, dolarización transaccional y RECPAM.',
+          normNote: 'Proyección anual en VES al TC de cierre, con brecha financiera y RECPAM estimado.',
           fxDec: 2, localDiv: 1, localUnit: 'VES K', daPct: 4.5, finBasePct: -3.0, defaultProfile: 'import',
           bounds: { infl: [10, 200, 2], deval: [0, 200, 2], gap: [0, 100, 1], pass: [20, 110, 5], sal: [-10, 25, 0.5] }
         }
@@ -1158,12 +1170,36 @@
       // =======================================================================
       function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
 
+      const SCALE_FIELDS = {
+        rev: { label: 'Ventas (USD M)', min: 0.1, max: 1e6 },
+        gm: { label: 'Margen Bruto %', min: 5, max: 95 },
+        opex: { label: 'OPEX %', min: 2, max: 80 },
+        fx: { label: 'TC Inicio', min: 0.01, max: 1e12 },
+        tax: { label: 'Imp. Ganancias %', min: 0, max: 50 }
+      };
+
+      function validScaleNumber(field, value) {
+        const { min, max } = SCALE_FIELDS[field];
+        return Number.isFinite(value) && value >= min && value <= max;
+      }
+
       function loadInitialScale() {
         const raw = safeGetStorage('clink_fpa_scale_v4');
         if (raw) {
           try {
-            const p = JSON.parse(raw);
-            if (p && ALL_COUNTRIES.every(function (c) { return p[c] && typeof p[c].rev === 'number'; })) return p;
+            const saved = JSON.parse(raw);
+            const scale = cloneObj(SCALE_PRESETS.demo);
+            for (const c of ALL_COUNTRIES) {
+              const item = saved?.[c];
+              if (!item) continue;
+              const fx = ENTITIES[c].regime === 'dollarized' ? 1 : item.baseFx;
+              if (validScaleNumber('rev', item.rev / 1000) && Number.isFinite(item.rev) &&
+                  validScaleNumber('gm', item.gm) && validScaleNumber('opex', item.opex) &&
+                  validScaleNumber('fx', fx) && validScaleNumber('tax', item.tax)) {
+                scale[c] = { rev: item.rev, gm: item.gm, opex: item.opex, baseFx: fx, tax: item.tax };
+              }
+            }
+            return scale;
           } catch (e) { /* fallback */ }
         }
         return cloneObj(SCALE_PRESETS.demo);
@@ -1181,10 +1217,10 @@
         return out;
       }
 
+      const mobileLayout = window.matchMedia('(max-width: 900px)');
       const state = {
         theme: safeGetStorage('clink_fpa_theme_v4') === 'dark' ? 'dark' : 'light',
         scenario: 'base',
-        isCustom: false,
         fxMode: 'official',
         activeCountries: ALL_COUNTRIES.slice(),
         selectedCountry: 'AR',
@@ -1231,12 +1267,14 @@
       }
       function fmtPct(n, dec) { return n.toFixed(dec !== undefined ? dec : 1) + '%'; }
       function fmtSignedPct(n, dec) {
+        if (n === null) return 'n/d';
         const d = dec !== undefined ? dec : 1;
-        if (Math.abs(n) < 0.05) return '0.0%';
+        if (Math.abs(n) < 0.5 * 10 ** -d) return (0).toFixed(d) + '%';
         return (n > 0 ? '+' : '') + n.toFixed(d) + '%';
       }
       function fmtFx(code, val) {
         const dec = ENTITIES[code].fxDec;
+        if (val > 0 && Number(val.toFixed(dec)) === 0) return Number(val.toPrecision(3)).toString();
         return dec > 0 ? val.toFixed(dec) : Math.round(val).toLocaleString('en-US');
       }
       function usdInfClass(v) {
@@ -1253,159 +1291,142 @@
       // =======================================================================
       // 7. DETERMINISTIC FP&A FINANCIAL ENGINE
       // =======================================================================
-      function computeEntity(c, macroObj, scaleObj, profileKey, adjVal, fxMode) {
-        const ent = ENTITIES[c];
-        const bud = BUDGET_MACRO[c];
-        const prof = PROFILES[profileKey];
-
-        const infl = macroObj.infl;
-        const deval = ent.regime === 'dollarized' ? 0 : macroObj.deval;
-        const gap = ent.regime === 'hyper' ? macroObj.gap : 0;
-        const pass = macroObj.pass;
-        const sal = macroObj.sal;
-        const monPos = ent.regime === 'hyper' ? macroObj.monPos : 0;
-        const baseFx = ent.regime === 'dollarized' ? 1.0 : scaleObj.baseFx;
-
-        const fxAvg = baseFx * (1 + deval / 200);
-        const fxClose = baseFx * (1 + deval / 100);
+      function reportingRates(ent, opening, deval, gap, fxMode) {
+        if (ent.regime === 'dollarized') return { fxAvg: 1, fxClose: 1, fxParallel: 1, fxReport: 1 };
+        const fxAvg = opening * (1 + deval / 200);
+        const fxClose = opening * (1 + deval / 100);
         const fxParallel = fxClose * (1 + gap / 100);
-        const fxReport = ent.regime === 'dollarized'
-          ? 1.0
-          : (ent.regime === 'hyper' ? (fxMode === 'parallel' ? fxParallel : fxClose) : fxAvg);
+        const fxReport = ent.regime === 'float' ? fxAvg : (fxMode === 'parallel' ? fxParallel : fxClose);
+        return { fxAvg, fxClose, fxParallel, fxReport };
+      }
 
-        const budDeval = ent.regime === 'dollarized' ? 0 : bud.deval;
-        const budGap = ent.regime === 'hyper' ? bud.gap : 0;
-        const budEffDeval = (ent.regime === 'hyper' && fxMode === 'parallel')
-          ? ((1 + budDeval / 100) * (1 + budGap / 100) - 1) * 100
-          : budDeval;
-        const simEffDeval = (ent.regime === 'hyper' && fxMode === 'parallel')
-          ? ((1 + deval / 100) * (1 + gap / 100) - 1) * 100
-          : deval;
+      function scenarioCustomized() {
+        const preset = SCENARIOS[state.scenario].data;
+        return state.fxMode !== 'official' || ALL_COUNTRIES.some(function (c) {
+          return state.profiles[c] !== ENTITIES[c].defaultProfile || state.manualAdj[c] !== 0 ||
+            Object.entries(state.macro[c]).some(function ([key, value]) {
+              return value !== (preset[c][key] ?? (key === 'growth' ? 0 : undefined));
+            });
+        });
+      }
 
-        const usdInfBud = ((1 + bud.infl / 100) / (1 + budEffDeval / 100) - 1) * 100;
-        const usdInf = ((1 + infl / 100) / (1 + simEffDeval / 100) - 1) * 100;
+      function addMargins(lines) {
+        lines.gmPct = lines.rev ? lines.gp / lines.rev * 100 : null;
+        lines.ebitdaMargin = lines.rev ? lines.ebitda / lines.rev * 100 : null;
+        return lines;
+      }
 
-        const relUsdRatio = (1 + usdInf / 100) / (1 + usdInfBud / 100);
-        const relUsdDelta = relUsdRatio - 1;
-        const salDelta = (sal - bud.sal) / 100;
-        const passRatio = pass / 100;
+      function deltaValue(current, budget) {
+        if (current === null || budget === null) return null;
+        const diff = current - budget;
+        return Math.abs(diff) < 1e-9 ? 0 : diff;
+      }
 
-        // Base Budget P&L
-        const revB = scaleObj.rev;
-        const cogsB = revB * (1 - scaleObj.gm / 100);
-        const opexB = revB * (scaleObj.opex / 100);
-        const ebitdaB = revB - cogsB - opexB;
-        const daB = revB * (ent.daPct / 100);
-        const ebitB = ebitdaB - daB;
-        const recpamB = ent.regime === 'hyper' ? -(revB * (bud.monPos / 100) * (bud.infl / 100) * 0.25) : 0;
-        const finNetB = revB * (ent.finBasePct / 100) + recpamB;
-        const ebtB = ebitB + finNetB;
-        const taxB = ebtB > 0 ? -(ebtB * (scaleObj.tax / 100)) : 0;
-        const netB = ebtB + taxB;
+      function relativeVariance(delta, budget) {
+        return budget === 0 ? null : delta / Math.abs(budget) * 100;
+      }
 
-        // Simulated P&L
-        const pricingShift = ((pass - bud.pass) / 100) * Math.max(0.02, Math.abs(usdInf / 100)) * 0.35;
-        const revLocalFactor = Math.max(0.2, 1 + relUsdDelta * passRatio + pricingShift);
-        const costLocalFactor = Math.max(0.2, 1 + relUsdDelta * 1.0 + salDelta * 0.50);
-        const opexLocalFactor = Math.max(0.2, 1 + relUsdDelta * 1.0 + salDelta * 0.70);
-
-        const revUsdPart = revB * prof.revUsd;
-        const revLocPart = revB * (1 - prof.revUsd) * revLocalFactor;
-        const rev = revUsdPart + revLocPart;
-
-        const cogsUsdPart = cogsB * prof.costUsd;
-        const cogsLocPart = cogsB * (1 - prof.costUsd) * costLocalFactor;
-        const cogs = cogsUsdPart + cogsLocPart;
-
-        const opexUsdPart = opexB * prof.opexUsd;
-        const opexLocPart = opexB * (1 - prof.opexUsd) * opexLocalFactor;
-        const opex = opexUsdPart + opexLocPart;
-
-        const gp = rev - cogs;
-        const adj = adjVal || 0;
-        const ebitda = gp - opex + adj;
-        const da = ent.regime === 'hyper' ? daB * (1 + relUsdDelta * 0.5) : daB;
-        const ebit = ebitda - da;
-
-        const recpam = ent.regime === 'hyper' ? -(revB * (monPos / 100) * (infl / 100) * 0.25) : 0;
-        const fxFinDrift = ent.regime === 'dollarized' ? 0 : -(revB * ((deval - budDeval) / 100) * 0.015);
-        const finNet = revB * (ent.finBasePct / 100) + recpam + fxFinDrift;
-        const ebt = ebit + finNet;
-        const tax = ebt > 0 ? -(ebt * (scaleObj.tax / 100)) : 0;
-        const net = ebt + tax;
-
+      function withBudget(current, budget) {
         return {
-          code: c, infl: infl, deval: deval, gap: gap, pass: pass, sal: sal, monPos: monPos,
-          usdInf: usdInf, usdInfBud: usdInfBud,
-          baseFx: baseFx, fxAvg: fxAvg, fxClose: fxClose, fxParallel: fxParallel, fxReport: fxReport,
-          taxRate: scaleObj.tax,
-          revB: revB, cogsB: cogsB, opexB: opexB, ebitdaB: ebitdaB, ebitB: ebitB, ebtB: ebtB, netB: netB,
-          rev: rev, revUsdPart: revUsdPart, revLocPart: revLocPart,
-          cogs: cogs, cogsUsdPart: cogsUsdPart, cogsLocPart: cogsLocPart,
-          gp: gp, gmPct: rev > 0 ? (gp / rev) * 100 : 0,
-          opex: opex, opexUsdPart: opexUsdPart, opexLocPart: opexLocPart,
-          adj: adj, ebitda: ebitda, ebitdaMargin: rev > 0 ? (ebitda / rev) * 100 : 0,
-          da: da, ebit: ebit, recpam: recpam, finNet: finNet, ebt: ebt, tax: tax, net: net,
-          varRev: rev - revB, varEbitda: ebitda - ebitdaB, varEbt: ebt - ebtB, varNet: net - netB
+          ...current, budget, revB: budget.rev, ebitdaB: budget.ebitda, netB: budget.net,
+          varRev: deltaValue(current.rev, budget.rev),
+          varEbitda: deltaValue(current.ebitda, budget.ebitda),
+          varEbt: deltaValue(current.ebt, budget.ebt),
+          varNet: deltaValue(current.net, budget.net)
         };
       }
 
-      function computeModel(customMacroOverride) {
+      function computeEntity(c, macro, scale, profileKey, adj, fxMode) {
+        const ent = ENTITIES[c];
+        const budgetMacro = BUDGET_MACRO[c];
+        const isHyp = ent.regime === 'hyper';
+        const isUsd = ent.regime === 'dollarized';
+        const budgetOpening = isUsd ? 1 : scale.baseFx;
+        const opening = isUsd ? 1 : (macro.openFx ?? budgetOpening);
+        const deval = isUsd ? 0 : macro.deval;
+        const gap = isHyp ? macro.gap : 0;
+        const rates = reportingRates(ent, opening, deval, gap, fxMode);
+        const budgetRates = reportingRates(ent, budgetOpening, budgetMacro.deval, 0, 'official');
+        const budgetSales = scale.rev;
+        const budgetCost = budgetSales * (1 - scale.gm / 100);
+        const budgetOpex = budgetSales * scale.opex / 100;
+        const budgetDa = budgetSales * ent.daPct / 100;
+        const finBase = budgetSales * ent.finBasePct / 100;
+
+        function project(mac, profile, rate, adjustment) {
+          const inflation = mac.infl / 100;
+          const volume = 1 + (mac.growth ?? 0) / 100;
+          const exchangeRatio = budgetRates.fxReport / rate;
+          const priceRatio = (1 + inflation * mac.pass / 100) / (1 + budgetMacro.infl * budgetMacro.pass / 10000);
+          const indexRatio = (1 + inflation) / (1 + budgetMacro.infl / 100);
+          const salary = (mac.sal - budgetMacro.sal) / 100;
+
+          const revUsdPart = budgetSales * profile.revUsd * volume;
+          const revLocPart = budgetSales * (1 - profile.revUsd) * volume * priceRatio * exchangeRatio;
+          const cogsUsdPart = budgetCost * profile.costUsd * volume;
+          const cogsLocPart = budgetCost * (1 - profile.costUsd) * volume * indexRatio * (1 + salary * 0.5) * exchangeRatio;
+          const opexUsdPart = budgetOpex * profile.opexUsd;
+          const opexLocPart = budgetOpex * (1 - profile.opexUsd) * indexRatio * (1 + salary * 0.7) * exchangeRatio;
+
+          const rev = revUsdPart + revLocPart;
+          const cogs = cogsUsdPart + cogsLocPart;
+          const opex = opexUsdPart + opexLocPart;
+          const gp = rev - cogs;
+          const ebitda = gp - opex + adjustment;
+          const da = budgetDa * (isHyp ? indexRatio : 1) * exchangeRatio;
+          const ebit = ebitda - da;
+          const recpam = isHyp ? -budgetSales * mac.monPos / 100 * inflation * exchangeRatio : 0;
+          const finNet = finBase + recpam;
+          const ebt = ebit + finNet;
+          const tax = -Math.max(ebt, 0) * scale.tax / 100;
+          return addMargins({
+            rev, revUsdPart, revLocPart, cogs, cogsUsdPart, cogsLocPart, gp,
+            opex, opexUsdPart, opexLocPart, adj: adjustment, ebitda,
+            da, ebit, finBase, recpam, finNet, ebt, tax, net: ebt + tax
+          });
+        }
+
+        const budget = project(budgetMacro, PROFILES[ent.defaultProfile], budgetRates.fxReport, 0);
+        const current = project(macro, PROFILES[profileKey], rates.fxReport, adj);
+        const usdInf = ((1 + macro.infl / 100) * (opening / rates.fxReport) - 1) * 100;
+        const usdInfBud = ((1 + budgetMacro.infl / 100) * (budgetOpening / budgetRates.fxReport) - 1) * 100;
+        return {
+          ...withBudget(current, budget), ...rates, usdInf, usdInfBud, baseFx: opening, code: c,
+          infl: macro.infl, deval, gap, pass: macro.pass, sal: macro.sal, growth: macro.growth ?? 0,
+          monPos: isHyp ? macro.monPos : 0, taxRate: scale.tax
+        };
+      }
+
+      const PNL_AMOUNTS = [
+        'rev', 'revUsdPart', 'revLocPart', 'cogs', 'cogsUsdPart', 'cogsLocPart', 'gp',
+        'opex', 'opexUsdPart', 'opexLocPart', 'adj', 'ebitda', 'da', 'ebit',
+        'finBase', 'recpam', 'finNet', 'ebt', 'tax', 'net'
+      ];
+
+      function computeModel(customMacroOverride = {}) {
         const active = state.activeCountries;
         const m = {};
-        let totalRevB = 0, totalRev = 0, totalRevUsd = 0, totalRevLoc = 0;
-        let totalCogs = 0, totalCogsUsd = 0, totalCogsLoc = 0;
-        let totalGp = 0, totalOpex = 0, totalOpexUsd = 0, totalOpexLoc = 0;
-        let totalAdj = 0, totalEbitdaB = 0, totalEbitda = 0;
-        let totalDa = 0, totalEbit = 0, totalFin = 0, totalEbt = 0, totalEbtB = 0;
-        let totalTax = 0, totalNet = 0, totalNetB = 0;
-
-        active.forEach(function (c) {
-          const mac = (customMacroOverride && customMacroOverride[c]) ? customMacroOverride[c] : state.macro[c];
-          const res = computeEntity(c, mac, state.scale[c], state.profiles[c], state.manualAdj[c], state.fxMode);
-          m[c] = res;
-          totalRevB += res.revB; totalRev += res.rev; totalRevUsd += res.revUsdPart; totalRevLoc += res.revLocPart;
-          totalCogs += res.cogs; totalCogsUsd += res.cogsUsdPart; totalCogsLoc += res.cogsLocPart;
-          totalGp += res.gp; totalOpex += res.opex; totalOpexUsd += res.opexUsdPart; totalOpexLoc += res.opexLocPart;
-          totalAdj += res.adj; totalEbitdaB += res.ebitdaB; totalEbitda += res.ebitda;
-          totalDa += res.da; totalEbit += res.ebit; totalFin += res.finNet;
-          totalEbt += res.ebt; totalEbtB += res.ebtB; totalTax += res.tax; totalNet += res.net; totalNetB += res.netB;
-        });
-
-        const elimAmt = active.length >= 2 ? Math.round(totalRevB * 0.025) : 0;
-        m.ELIM = {
-          rev: -elimAmt, cogs: 0, gp: -elimAmt, opex: -elimAmt,
-          adj: 0, ebitda: 0, da: 0, ebit: 0, finNet: 0, ebt: 0, tax: 0, net: 0,
-          varRev: 0, varEbitda: 0, varEbt: 0, varNet: 0
-        };
+        const totals = Object.fromEntries(PNL_AMOUNTS.map(key => [key, 0]));
+        const budgetTotals = { ...totals };
+        for (const c of active) {
+          m[c] = computeEntity(c, customMacroOverride[c] ?? state.macro[c], state.scale[c], state.profiles[c], state.manualAdj[c], state.fxMode);
+          for (const key of PNL_AMOUNTS) {
+            totals[key] += m[c][key];
+            budgetTotals[key] += m[c].budget[key];
+          }
+        }
 
         let maxInfC = active[0], minInfC = active[0];
-        active.forEach(function (c) {
+        for (const c of active) {
           if (m[c].usdInf > m[maxInfC].usdInf) maxInfC = c;
           if (m[c].usdInf < m[minInfC].usdInf) minInfC = c;
-        });
+        }
 
-        const varEbitda = totalEbitda - totalEbitdaB;
-        const varEbitdaPct = totalEbitdaB > 0 ? (varEbitda / totalEbitdaB) * 100 : 0;
-
+        const cons = withBudget(addMargins(totals), addMargins(budgetTotals));
         m.CONS = {
-          grossRevB: totalRevB, revB: totalRevB - elimAmt, rev: totalRev - elimAmt,
-          revUsdPart: totalRevUsd - elimAmt, revLocPart: totalRevLoc,
-          cogs: totalCogs, cogsUsdPart: totalCogsUsd, cogsLocPart: totalCogsLoc,
-          gp: totalGp - elimAmt,
-          gmPct: (totalRev - elimAmt) > 0 ? ((totalGp - elimAmt) / (totalRev - elimAmt)) * 100 : 0,
-          opex: totalOpex - elimAmt, opexUsdPart: totalOpexUsd - elimAmt, opexLocPart: totalOpexLoc,
-          adj: totalAdj, ebitdaB: totalEbitdaB, ebitda: totalEbitda,
-          ebitdaMargin: (totalRev - elimAmt) > 0 ? (totalEbitda / (totalRev - elimAmt)) * 100 : 0,
-          da: totalDa, ebit: totalEbit, finNet: totalFin,
-          ebt: totalEbt, ebtB: totalEbtB, tax: totalTax, net: totalNet, netB: totalNetB,
-          varRev: (totalRev - elimAmt) - (totalRevB - elimAmt),
-          varEbitda: varEbitda, varEbitdaPct: varEbitdaPct,
-          varEbt: totalEbt - totalEbtB, varNet: totalNet - totalNetB,
-          elimAmt: elimAmt, maxInfC: maxInfC, minInfC: minInfC,
+          ...cons, varEbitdaPct: relativeVariance(cons.varEbitda, cons.ebitdaB), maxInfC, minInfC,
           spreadMaxMin: m[maxInfC].usdInf - m[minInfC].usdInf
         };
-
         return m;
       }
 
@@ -1461,7 +1482,7 @@
         if (!grid) return;
 
         const varRevPct = cons.revB > 0 ? (cons.varRev / cons.revB) * 100 : 0;
-        const varNetPct = cons.netB !== 0 ? (cons.varNet / Math.abs(cons.netB)) * 100 : 0;
+        const varNetPct = relativeVariance(cons.varNet, cons.netB);
         const ebitdaCls = cons.varEbitda >= -0.5 ? 'pos' : 'neg';
         const revCls = cons.varRev >= -0.5 ? 'pos' : 'neg';
         const netCls = cons.varNet >= -0.5 ? 'pos' : 'neg';
@@ -1469,15 +1490,15 @@
 
         grid.innerHTML =
           '<div class="kpi-card">' +
-            '<div class="kpi-top"><span class="kpi-label">Ventas Netas</span><span class="badge badge-neutral num">' + state.activeCountries.length + ' países</span></div>' +
+            '<div class="kpi-top"><span class="kpi-label">Ingresos regionales</span><span class="badge badge-neutral num">' + state.activeCountries.length + ' países</span></div>' +
             '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.rev) + '</div><div class="num ' + revCls + '" style="font-size:13px; font-weight:600;">' + fmtSignedPct(varRevPct, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>Margen Bruto</span><strong class="num">' + fmtPct(cons.gmPct, 1) + '</strong></div>' +
+            '<div class="kpi-subrow"><span>Margen Bruto</span><strong class="num">' + (cons.gmPct === null ? 'n/d' : fmtPct(cons.gmPct, 1)) + '</strong></div>' +
           '</div>' +
 
           '<div class="kpi-card highlight">' +
             '<div class="kpi-top"><span class="kpi-label">EBITDA Consolidado</span><span class="badge ' + (cons.varEbitda >= -0.5 ? 'badge-pos' : 'badge-neg') + ' num">' + fmtVarUsdK(cons.varEbitda) + '</span></div>' +
             '<div class="kpi-main"><div class="kpi-figure num">' + fmtUsdM(cons.ebitda) + '</div><div class="num ' + ebitdaCls + '" style="font-size:13px; font-weight:600;">' + fmtSignedPct(cons.varEbitdaPct, 1) + '</div></div>' +
-            '<div class="kpi-subrow"><span>Margen EBITDA</span><strong class="num">' + fmtPct(cons.ebitdaMargin, 1) + '</strong></div>' +
+            '<div class="kpi-subrow"><span>Margen EBITDA</span><strong class="num">' + (cons.ebitdaMargin === null ? 'n/d' : fmtPct(cons.ebitdaMargin, 1)) + '</strong></div>' +
           '</div>' +
 
           '<div class="kpi-card">' +
@@ -1493,7 +1514,7 @@
           '</div>';
 
         const pill = document.getElementById('headerScalePill');
-        if (pill) pill.textContent = state.activeCountries.length + ' Países · Base ' + fmtUsdM(cons.grossRevB);
+        if (pill) pill.textContent = state.activeCountries.length + ' Países · Base ' + fmtUsdM(cons.revB);
 
         const spBadge = document.getElementById('macroSpreadBadge');
         if (spBadge) {
@@ -1502,7 +1523,7 @@
         }
 
         const customBadge = document.getElementById('customScenarioBadge');
-        if (customBadge) customBadge.classList.toggle('hidden', !state.isCustom);
+        if (customBadge) customBadge.classList.toggle('hidden', !scenarioCustomized());
 
         const mE = document.getElementById('mkpi-ebitda');
         const mV = document.getElementById('mkpi-var');
@@ -1672,8 +1693,8 @@
             '<div class="slider-row">' +
               '<div class="slider-meta"><span>' + label + tipHTML + '</span><span class="num muted" id="imeta-' + field + '">' + val + (unit || '%') + '</span></div>' +
               '<div class="slider-controls">' +
-                '<input type="range" id="irng-' + field + '" data-irng="' + field + '" min="' + bounds[0] + '" max="' + bounds[1] + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' />' +
-                '<input type="number" class="num-input" id="iinp-' + field + '" data-iinp="' + field + '" step="' + bounds[2] + '" value="' + val + '"' + (disabled ? ' disabled' : '') + ' aria-label="' + label + ' ' + ent.name + '" />' +
+                '<input type="range" id="irng-' + field + '" data-irng="' + field + '" min="' + bounds[0] + '" max="' + bounds[1] + '" step="any" value="' + val + '"' + (disabled ? ' disabled' : '') + ' />' +
+                '<input type="number" class="num-input" id="iinp-' + field + '" data-iinp="' + field + '" min="' + bounds[0] + '" max="' + bounds[1] + '" step="any" value="' + val + '"' + (disabled ? ' disabled' : '') + ' aria-label="' + label + ' ' + ent.name + '" />' +
               '</div>' +
             '</div>'
           );
@@ -1685,7 +1706,7 @@
           '<div class="insp-col">' +
             '<div class="insp-section-title"><span>1. Inflación y Tipo de Cambio (' + ent.curr + ')</span></div>' +
             '<div class="slider-row">' +
-              '<div class="slider-meta"><span>TC Inicio (' + ent.curr + '/USD)</span><span class="muted num">' + (isUsd ? 'Fijo 1:1' : 'Editable') + '</span></div>' +
+              '<div class="slider-meta"><span>TC Inicio (' + ent.curr + '/USD)</span><span class="muted num">' + (isUsd ? 'Fijo 1:1' : 'Escenario · Budget ' + fmtFx(c, state.scale[c].baseFx)) + '</span></div>' +
               '<div class="slider-controls">' +
                 '<input type="number" class="num-input" id="iinp-baseFx" style="width:100%; max-width:none; text-align:left;" value="' + (isUsd ? '1.00' : d.baseFx) + '" step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"' + (isUsd ? ' disabled' : '') + ' aria-label="TC Inicio ' + ent.name + '" />' +
               '</div>' +
@@ -1706,13 +1727,14 @@
             '<div class="muted num" style="font-size:12px;">' + PROFILES[curProf].label + ' · ' + PROFILES[curProf].badge + '</div>' +
             sliderBlock('pass', 'Pass-Through Precios (%)', d.pass, b.pass, false, '%', 'pass') +
             sliderBlock('sal', 'Desvío Salarial / Costos (%)', d.sal, b.sal, false, '%', 'sal') +
+            sliderBlock('growth', 'Crecimiento Real (%)', d.growth, [-100, 100], false, '%', 'growth') +
           '</div>' +
 
           '<div class="insp-col">' +
             '<div class="insp-section-title"><span>3. Contabilidad y Resultado</span><button type="button" class="tip-trigger" data-tip="recpam" aria-label="RECPAM">?</button></div>' +
             (isHyp
               ? sliderBlock('monPos', 'Pos. Monetaria Neta (% Vtas)', d.monPos, [-30, 30, 1], false, '%') +
-                '<div class="mini-stat-box"><span class="muted">RECPAM (NIC 29)</span><strong id="insp-readout-recpam" class="num ' + (d.recpam >= 0 ? 'pos' : 'neg') + '">' + fmtUsdK(d.recpam) + '</strong></div>'
+                '<div class="mini-stat-box"><span class="muted">RECPAM estimado</span><strong id="insp-readout-recpam" class="num ' + (d.recpam >= 0 ? 'pos' : 'neg') + '">' + fmtUsdK(d.recpam) + '</strong></div>'
               : '<div class="regime-note">' + ent.normNote + '</div>') +
             '<div class="mini-stat-box"><span class="muted">EBITDA ' + ent.code + '</span><strong id="insp-readout-ebitda" class="num">' + fmtUsdK(d.ebitda) + ' <span class="' + (d.varEbitda >= -0.5 ? 'pos' : 'neg') + '">(' + fmtVarUsdK(d.varEbitda) + ')</span></strong></div>' +
             '<div class="mini-stat-box"><span class="muted">Resultado Neto (Tax ' + fmtPct(d.taxRate, 1) + ')</span><strong id="insp-readout-net" class="num">' + fmtUsdK(d.net) + '</strong></div>' +
@@ -1725,7 +1747,6 @@
             const v = parseFloat(rng.value);
             if (!isNaN(v)) {
               state.macro[c][f] = v;
-              state.isCustom = true;
               const inp = document.getElementById('iinp-' + f);
               const meta = document.getElementById('imeta-' + f);
               if (inp && document.activeElement !== inp) inp.value = v;
@@ -1738,15 +1759,14 @@
         body.querySelectorAll('[data-iinp]').forEach(function (inp) {
           inp.addEventListener('change', function () {
             const f = inp.getAttribute('data-iinp');
-            const v = parseFloat(inp.value);
-            if (isNaN(v)) {
-              inp.classList.add('invalid');
-              showToast('Ingresá un número válido');
+            if (inp.disabled) return;
+            const v = inp.valueAsNumber;
+            if (!Number.isFinite(v) || !inp.validity.valid) {
+              inp.value = state.macro[c][f] ?? 0;
+              showToast('Ingresá un valor entre ' + inp.min + '% y ' + inp.max + '%');
               return;
             }
-            inp.classList.remove('invalid');
             state.macro[c][f] = v;
-            state.isCustom = true;
             const rng = document.getElementById('irng-' + f);
             const meta = document.getElementById('imeta-' + f);
             if (rng) rng.value = v;
@@ -1758,15 +1778,15 @@
         const fxInp = document.getElementById('iinp-baseFx');
         if (fxInp) {
           fxInp.addEventListener('change', function () {
-            const v = parseFloat(fxInp.value);
-            if (isNaN(v) || v <= 0) {
-              fxInp.classList.add('invalid');
-              showToast('El Tipo de Cambio debe ser mayor a 0');
+            if (fxInp.disabled) return;
+            const v = fxInp.valueAsNumber;
+            if (!validScaleNumber('fx', v)) {
+              fxInp.value = state.macro[c].openFx ?? state.scale[c].baseFx;
+              showToast('El TC inicial debe estar entre 0.01 y 1 × 10¹²');
               return;
             }
-            fxInp.classList.remove('invalid');
-            state.scale[c].baseFx = v;
-            safeSetStorage('clink_fpa_scale_v4', JSON.stringify(state.scale));
+            if (v === state.scale[c].baseFx) delete state.macro[c].openFx;
+            else state.macro[c].openFx = v;
             scheduleDerivedUpdate();
           });
         }
@@ -1774,7 +1794,6 @@
         body.querySelectorAll('[data-cprof]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.profiles[c] = btn.getAttribute('data-cprof');
-            state.isCustom = true;
             updateAll(true);
           });
         });
@@ -1784,7 +1803,6 @@
           applyAllBtn.addEventListener('click', function () {
             const p = state.profiles[c];
             ALL_COUNTRIES.forEach(function (cc) { state.profiles[cc] = p; });
-            state.isCustom = true;
             updateAll(true);
             showToast('Perfil "' + PROFILES[p].label + '" aplicado a todos');
           });
@@ -1874,12 +1892,13 @@
         });
         steps.push({ label: 'Sim.', val: cons.ebitda, type: 'total' });
 
-        const diff = Math.round((cons.ebitdaB + sumDelta) - cons.ebitda);
-        const recText = 'Conciliación: Δ $' + Math.abs(diff);
+        const diff = deltaValue(cons.ebitdaB + sumDelta, cons.ebitda);
+        const difference = diff === 0 ? '$0' : diff.toPrecision(4) + ' USD K';
+        const recText = 'Conciliación: Δ ' + difference;
         const b1 = document.getElementById('wfReconcileBadge');
         const b2 = document.getElementById('reconcilePill');
         if (b1) b1.textContent = recText;
-        if (b2) b2.textContent = 'Conciliación Waterfall: Δ $' + Math.abs(diff);
+        if (b2) b2.textContent = 'Conciliación Waterfall: Δ ' + difference;
 
         let running = 0;
         const barsData = steps.map(function (s) {
@@ -1956,32 +1975,31 @@
         const ent = ENTITIES[c];
         const isUsd = ent.regime === 'dollarized';
         const curMac = state.macro[c];
-        const baseInf = curMac.infl;
         const stepInf = ent.regime === 'hyper' ? 10 : (isUsd ? 1 : 2);
-        const infVals = [-2, -1, 0, 1, 2].map(function (k) { return Math.max(0, +(baseInf + k * stepInf).toFixed(1)); });
+        const stepCol = isUsd ? 10 : (ent.regime === 'hyper' ? 10 : (c === 'PE' ? 2 : 4));
+        const colField = isUsd ? 'pass' : 'deval';
 
+        function sensitivityAxis(base, step, [min, max]) {
+          return [-2, -1, 0, 1, 2].map(function (offset) {
+            if (offset === 0) return base;
+            const value = Number((base + step * offset).toFixed(10));
+            return Math.max(min, Math.min(max, value));
+          });
+        }
+
+        const infVals = sensitivityAxis(curMac.infl, stepInf, ent.bounds.infl);
+        const colVals = sensitivityAxis(curMac[colField], stepCol, ent.bounds[colField]);
+        const colHeaders = colVals.map(function (value) {
+          if (isUsd) return 'Pass ' + value + '%';
+          const rates = reportingRates(ent, model[c].baseFx, value, model[c].gap, state.fxMode);
+          return fmtFx(c, rates.fxReport) + ' (' + value + '%)';
+        });
         const titleEl = document.getElementById('sensTitle');
         const subEl = document.getElementById('sensSubtitle');
-
-        let colVals, colHeaders, colField;
-        if (isUsd) {
-          colField = 'pass';
-          const basePass = curMac.pass;
-          colVals = [-2, -1, 0, 1, 2].map(function (k) { return Math.max(20, Math.min(110, Math.round(basePass + k * 10))); });
-          colHeaders = colVals.map(function (pv) { return 'Pass ' + pv + '%'; });
-          if (titleEl) titleEl.textContent = 'Matriz 5×5 — ' + ent.name + ' (Dolarizado: Inflación vs. Pass-Through)';
-          if (subEl) subEl.textContent = 'Economía dolarizada (FX = 0%): cruza Inflación en USD contra Pass-Through de precios (%)';
-        } else {
-          colField = 'deval';
-          const baseDev = curMac.deval;
-          const stepDev = ent.regime === 'hyper' ? 10 : (c === 'PE' ? 2 : 4);
-          colVals = [-2, -1, 0, 1, 2].map(function (k) { return +(baseDev + k * stepDev).toFixed(1); });
-          colHeaders = colVals.map(function (dv) {
-            const impFx = state.scale[c].baseFx * (1 + dv / 100);
-            return fmtFx(c, impFx) + ' (' + fmtSignedPct(dv, 0) + ')';
-          });
-          if (titleEl) titleEl.textContent = 'Matriz 5×5 — ' + ent.name + ' (EBITDA Consolidado USD $K)';
-          if (subEl) subEl.textContent = 'Tocá cualquier celda para aplicar esa combinación de Inflación y FX en ' + ent.name;
+        if (titleEl) titleEl.textContent = 'Matriz 5×5 — ' + ent.name + ' · EBITDA consolidado (USD miles)';
+        if (subEl) {
+          const axes = isUsd ? 'Inflación y pass-through.' : 'Inflación y TC de reporte (devaluación %).';
+          subEl.textContent = axes + ' El centro refleja el escenario activo. Seleccioná una celda para aplicar sus valores.';
         }
 
         const budgetEbitda = model.CONS.ebitdaB;
@@ -1990,7 +2008,7 @@
         html += '</tr></thead><tbody>';
 
         infVals.forEach(function (iv, rIdx) {
-          html += '<tr><th class="row-hdr num">Infl. ' + fmtPct(iv, 1) + '</th>';
+          html += '<tr><th class="row-hdr num">Infl. ' + (Number.isInteger(iv) ? fmtPct(iv, 1) : iv + '%') + '</th>';
           colVals.forEach(function (cv, cIdx) {
             const override = {};
             override[c] = cloneObj(curMac);
@@ -1998,7 +2016,7 @@
             override[c][colField] = cv;
             const sim = computeModel(override);
             const ebitda = sim.CONS.ebitda;
-            const deltaPct = budgetEbitda > 0 ? ((ebitda - budgetEbitda) / budgetEbitda) * 100 : 0;
+            const deltaPct = relativeVariance(ebitda - budgetEbitda, budgetEbitda);
 
             let bg = 'var(--bg-subtle)', col = 'var(--text-primary)';
             if (deltaPct >= 1.5) { bg = 'var(--pos-soft)'; col = 'var(--pos)'; }
@@ -2021,7 +2039,6 @@
             if (!isNaN(iv) && !isNaN(cv)) {
               state.macro[c].infl = iv;
               state.macro[c][colField] = cv;
-              state.isCustom = true;
               updateAll(true);
               showToast('Aplicado en ' + ent.name + ': Infl. ' + iv + '% / ' + (isUsd ? 'Pass ' + cv + '%' : 'FX ' + fmtSignedPct(cv, 1)));
             }
@@ -2038,11 +2055,11 @@
         if (!theadRow || !tbody) return;
 
         const isLoc = state.currencyView === 'LOCAL';
-        const isMobile = window.innerWidth <= 900;
+        const isMobile = mobileLayout.matches;
 
         const mTabs = document.getElementById('mobilePnlTabs');
         if (mTabs) {
-          const items = ['CONS'].concat(state.activeCountries).concat(state.activeCountries.length >= 2 ? ['ELIM'] : []);
+          const items = ['CONS'].concat(state.activeCountries);
           if (items.indexOf(state.mobilePnlEntity) === -1) state.mobilePnlEntity = 'CONS';
           mTabs.innerHTML = items.map(function (k) {
             return '<button type="button" class="seg-btn' + (state.mobilePnlEntity === k ? ' active' : '') + '" data-mpnl="' + k + '">' + (k === 'CONS' ? 'Consolidado' : k) + '</button>';
@@ -2057,13 +2074,12 @@
 
         // Entity used for the VAR column (Consolidated on desktop, selected entity on mobile!)
         const varSourceKey = isMobile ? state.mobilePnlEntity : 'CONS';
-        const varSrc = model[varSourceKey] || model.CONS;
+        const varSrc = model[varSourceKey];
 
         const allCols = state.activeCountries.map(function (c) {
           const ent = ENTITIES[c];
           return { key: c, label: flagSVG(c, 14, 9) + '<span>' + (isLoc ? (c + ' ' + ent.localUnit) : c) + '</span>' };
         });
-        if (state.activeCountries.length >= 2) allCols.push({ key: 'ELIM', label: '<span>Elim.</span>' });
         allCols.push({ key: 'CONS', label: '<span>Cons. USD</span>' });
         allCols.push({ key: 'VAR', label: '<span>Δ vs Bud</span>' });
 
@@ -2076,12 +2092,12 @@
         }).join('');
 
         function fmtCell(colKey, usdK) {
-          if (colKey === 'CONS' || colKey === 'ELIM' || !isLoc) return fmtInt(usdK);
+          if (colKey === 'CONS' || !isLoc) return fmtInt(usdK);
           const ent = ENTITIES[colKey];
           return fmtInt((usdK * model[colKey].fxReport) / ent.localDiv);
         }
 
-        function rowHTML(label, getter, opts) {
+        function rowHTML(label, key, opts) {
           const o = opts || {};
           let firstCell = label;
           if (o.expandKey) {
@@ -2091,68 +2107,67 @@
           let cells = '<td>' + firstCell + '</td>';
           cols.forEach(function (col) {
             if (col.key === 'VAR') {
-              if (o.varVal !== undefined && o.varVal !== null && varSourceKey !== 'ELIM') {
-                const vc = o.varVal >= -0.5 ? 'pos' : 'neg';
-                cells += '<td class="num ' + vc + '">' + (o.isPct ? fmtSignedPct(o.varVal, 1) : fmtInt(o.varVal)) + '</td>';
-              } else {
-                cells += '<td class="num muted">—</td>';
-              }
+              const sign = o.expense ? -1 : 1;
+              const variance = deltaValue(varSrc[key], varSrc.budget[key]);
+              const v = variance === null ? null : variance * sign;
+              const vc = v === null ? 'muted' : (v >= -0.5 ? 'pos' : 'neg');
+              const display = v === null ? 'n/d' : (o.isPct ? fmtSignedPct(v, 1).replace('%', ' pp') : fmtInt(v));
+              cells += '<td class="num ' + vc + '">' + display + '</td>';
             } else {
-              const v = getter(col.key);
-              cells += o.isPct
-                ? '<td class="num">' + (col.key === 'ELIM' ? '—' : fmtPct(v, 1)) + '</td>'
-                : '<td class="num">' + fmtCell(col.key, v) + '</td>';
+              const v = model[col.key][key];
+              const display = o.isPct ? (v === null ? 'n/d' : fmtPct(v, 1)) : fmtCell(col.key, o.expense ? -v : v);
+              cells += '<td class="num">' + display + '</td>';
             }
           });
           return '<tr class="' + (o.trClass || '') + '">' + cells + '</tr>';
         }
 
         let rows = '';
-        rows += rowHTML('Ingresos', function (k) { return model[k].rev; }, { expandKey: 'rev', varVal: varSrc.varRev });
+        rows += rowHTML('Ingresos', 'rev', { expandKey: 'rev' });
         if (state.expanded.rev) {
-          rows += rowHTML('Ingresos USD / Exp.', function (k) { return k === 'ELIM' ? -model.CONS.elimAmt : model[k].revUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('Ingresos Local', function (k) { return k === 'ELIM' ? 0 : model[k].revLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Ingresos USD / Exp.', 'revUsdPart', { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Ingresos Local', 'revLocPart', { trClass: 'pnl-row-sub' });
         }
 
-        rows += rowHTML('Costo de Ventas', function (k) { return -model[k].cogs; }, { expandKey: 'cogs' });
+        rows += rowHTML('Costo de Ventas', 'cogs', { expandKey: 'cogs', expense: true });
         if (state.expanded.cogs) {
-          rows += rowHTML('Costos USD / Imp.', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('Costos Local', function (k) { return k === 'ELIM' ? 0 : -model[k].cogsLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('Costos USD / Imp.', 'cogsUsdPart', { trClass: 'pnl-row-sub', expense: true });
+          rows += rowHTML('Costos Local', 'cogsLocPart', { trClass: 'pnl-row-sub', expense: true });
         }
 
-        rows += rowHTML('Margen Bruto', function (k) { return model[k].gp; }, { trClass: 'pnl-row-total' });
-        rows += rowHTML('Margen Bruto %', function (k) { return model[k].gmPct || 0; }, { trClass: 'pnl-row-sub', isPct: true });
+        rows += rowHTML('Margen Bruto', 'gp', { trClass: 'pnl-row-total' });
+        rows += rowHTML('Margen Bruto %', 'gmPct', { trClass: 'pnl-row-sub', isPct: true });
 
-        rows += rowHTML('OPEX', function (k) { return -model[k].opex; }, { expandKey: 'opex' });
+        rows += rowHTML('OPEX', 'opex', { expandKey: 'opex', expense: true });
         if (state.expanded.opex) {
-          rows += rowHTML('OPEX USD', function (k) { return k === 'ELIM' ? model.CONS.elimAmt : -model[k].opexUsdPart; }, { trClass: 'pnl-row-sub' });
-          rows += rowHTML('OPEX Local', function (k) { return k === 'ELIM' ? 0 : -model[k].opexLocPart; }, { trClass: 'pnl-row-sub' });
+          rows += rowHTML('OPEX USD', 'opexUsdPart', { trClass: 'pnl-row-sub', expense: true });
+          rows += rowHTML('OPEX Local', 'opexLocPart', { trClass: 'pnl-row-sub', expense: true });
         }
 
         let adjRow = '<tr><td>Adj. Manual ($K) <button type="button" class="tip-trigger" data-tip="adj" aria-label="Ayuda Ajuste Manual">?</button></td>';
         cols.forEach(function (col) {
           if (state.activeCountries.indexOf(col.key) !== -1) {
-            adjRow += '<td><input type="number" class="pnl-adj-input" data-adj="' + col.key + '" value="' + state.manualAdj[col.key] + '" step="50" aria-label="Adj Manual ' + col.key + '"/></td>';
+            adjRow += '<td><input type="number" class="pnl-adj-input" data-adj="' + col.key + '" value="' + state.manualAdj[col.key] + '" step="any" aria-label="Ajuste manual en USD miles ' + col.key + '"/></td>';
           } else if (col.key === 'CONS') {
             adjRow += '<td class="num">' + fmtInt(model.CONS.adj) + '</td>';
           } else if (col.key === 'VAR') {
             const vAdj = varSrc.adj || 0;
             adjRow += '<td class="num ' + (vAdj >= 0 ? 'pos' : 'neg') + '">' + fmtInt(vAdj) + '</td>';
-          } else {
-            adjRow += '<td class="num muted">0</td>';
           }
         });
         adjRow += '</tr>';
         rows += adjRow;
 
-        rows += rowHTML('EBITDA', function (k) { return model[k].ebitda; }, { trClass: 'pnl-row-ebitda', varVal: varSrc.varEbitda });
-        rows += rowHTML('Margen EBITDA %', function (k) { return model[k].ebitdaMargin || 0; }, { trClass: 'pnl-row-sub', isPct: true });
-        rows += rowHTML('D&A', function (k) { return -model[k].da; });
-        rows += rowHTML('EBIT', function (k) { return model[k].ebit; }, { trClass: 'pnl-row-total' });
-        rows += rowHTML('Res. Financiero / RECPAM', function (k) { return model[k].finNet; });
-        rows += rowHTML('EBT', function (k) { return model[k].ebt; }, { trClass: 'pnl-row-total', varVal: varSrc.varEbt });
-        rows += rowHTML('Imp. Ganancias', function (k) { return model[k].tax; });
-        rows += rowHTML('Resultado Neto', function (k) { return model[k].net; }, { trClass: 'pnl-row-net', varVal: varSrc.varNet });
+        rows += rowHTML('EBITDA', 'ebitda', { trClass: 'pnl-row-ebitda' });
+        rows += rowHTML('Margen EBITDA %', 'ebitdaMargin', { trClass: 'pnl-row-sub', isPct: true });
+        rows += rowHTML('D&A', 'da', { expense: true });
+        rows += rowHTML('EBIT', 'ebit', { trClass: 'pnl-row-total' });
+        rows += rowHTML('Resultado Financiero / RECPAM', 'finNet');
+        rows += rowHTML('Resultado financiero base', 'finBase', { trClass: 'pnl-row-sub' });
+        rows += rowHTML('RECPAM estimado', 'recpam', { trClass: 'pnl-row-sub' });
+        rows += rowHTML('EBT', 'ebt', { trClass: 'pnl-row-total' });
+        rows += rowHTML('Imp. Ganancias estimado', 'tax');
+        rows += rowHTML('Resultado Neto', 'net', { trClass: 'pnl-row-net' });
 
         tbody.innerHTML = rows;
 
@@ -2166,9 +2181,13 @@
         tbody.querySelectorAll('.pnl-adj-input').forEach(function (inp) {
           inp.addEventListener('change', function () {
             const c = inp.getAttribute('data-adj');
-            const v = parseFloat(inp.value);
-            state.manualAdj[c] = isNaN(v) ? 0 : v;
-            state.isCustom = true;
+            const v = inp.value === '' && !inp.validity.badInput ? 0 : inp.valueAsNumber;
+            if (!Number.isFinite(v) || Math.abs(v) > 1e9) {
+              inp.value = state.manualAdj[c];
+              showToast('Ingresá un ajuste entre −1.000.000.000 y 1.000.000.000 USD miles');
+              return;
+            }
+            state.manualAdj[c] = v;
             updateAll(false);
           });
         });
@@ -2176,12 +2195,12 @@
 
         const noteEl = document.getElementById('methodNote');
         if (noteEl) {
-          noteEl.innerHTML =
-            '<strong>Nota Metodológica:</strong> ' +
-            '<strong>CL, PE, CO y MX</strong> convierten a <em>TC Promedio</em> (<strong>NIC 21</strong>). ' +
-            '<strong>EC y PA</strong> operan dolarizados (1:1 USD). ' +
-            '<strong>AR y VE</strong> aplican <strong>NIC 29</strong> a <em>TC de Cierre</em> (' + (state.fxMode === 'parallel' ? 'CCL / Paralelo' : 'Oficial BCRA / BCV') + ') con <strong>RECPAM</strong> por posición monetaria neta. ' +
-            'Eliminaciones IC: <span class="num">' + fmtUsdK(model.CONS.elimAmt) + '</span> (EBITDA neutral).';
+          noteEl.textContent =
+            'Proyección anual para FP&A. CL, PE, CO y MX usan un TC promedio estimado. EC y PA usan USD 1:1. ' +
+            'AR y VE modelan la exposición local al cierre (' + (state.fxMode === 'parallel' ? 'CCL/Paralelo' : 'Oficial') + ') con RECPAM estimado. ' +
+            'El impuesto aplica la alícuota ingresada al EBT positivo de cada país. ' +
+            'El consolidado suma países activos antes de eliminaciones intercompañía. ' +
+            'Las cifras en pantalla se redondean a miles de USD y el CSV conserva decimales. Para cierre contable se necesitan índices y flujos por período, saldos monetarios, conciliación fiscal y eliminación de partidas intercompañía.';
         }
       }
 
@@ -2199,7 +2218,7 @@
         }).sort(function (a, b) { return Math.abs(b.val) - Math.abs(a.val); });
         const top = drivers[0];
         const countryListStr = active.join(' · ');
-        const scName = SCENARIOS[state.scenario].label + (state.isCustom ? ' (Personalizado)' : '');
+        const scName = SCENARIOS[state.scenario].label + (scenarioCustomized() ? ' (Personalizado)' : '');
 
         let text = '';
         if (state.memoTone === 'ceo') {
@@ -2208,7 +2227,7 @@
             'ASUNTO: Consolidado Regional LATAM (' + countryListStr + ') — ' + scName + '\n' +
             'CRITERIO FX AR/VE: ' + (state.fxMode === 'parallel' ? 'TC Financiero (CCL / Paralelo)' : 'TC Oficial (BCRA / BCV)') + '\n\n' +
             '1. SÍNTESIS EJECUTIVA\n' +
-            'El EBITDA Consolidado alcanza ' + fmtUsdM(cons.ebitda) + ' (' + fmtPct(cons.ebitdaMargin, 1) + ' s/ ventas netas), con un desvío de ' + fmtVarUsdK(cons.varEbitda) + ' (' + fmtSignedPct(cons.varEbitdaPct, 1) + ') frente al Presupuesto Base (' + fmtUsdM(cons.ebitdaB) + '). Tras D&A, Resultado Financiero/RECPAM e Impuesto a las Ganancias (' + fmtUsdK(cons.tax) + '), el Resultado Neto Consolidado cierra en ' + fmtUsdM(cons.net) + '.\n\n' +
+            'El EBITDA Consolidado alcanza ' + fmtUsdM(cons.ebitda) + ' (' + (cons.ebitdaMargin === null ? 'n/d' : fmtPct(cons.ebitdaMargin, 1)) + ' s/ ingresos regionales), con un desvío de ' + fmtVarUsdK(cons.varEbitda) + ' (' + fmtSignedPct(cons.varEbitdaPct, 1) + ') frente al Presupuesto Base (' + fmtUsdM(cons.ebitdaB) + '). Tras D&A, Resultado Financiero/RECPAM e Impuesto a las Ganancias (' + fmtUsdK(cons.tax) + '), el Resultado Neto Consolidado cierra en ' + fmtUsdM(cons.net) + '.\n\n' +
             '2. DRIVER PRINCIPAL Y DISPERSIÓN MACRO\n' +
             'El mayor desvío proviene de ' + top.name + ' (' + fmtVarUsdK(top.val) + '; Inflación en USD ' + fmtSignedPct(top.usdInf, 1) + '). El spread regional de inflación en USD entre ' + ENTITIES[cons.maxInfC].name + ' (' + fmtSignedPct(model[cons.maxInfC].usdInf, 1) + ') y ' + ENTITIES[cons.minInfC].name + ' (' + fmtSignedPct(model[cons.minInfC].usdInf, 1) + ') es de ' + fmtSignedPct(cons.spreadMaxMin, 1) + '.\n\n' +
             '3. ACCIONES RECOMENDADAS\n' +
@@ -2269,80 +2288,61 @@
           if (btn.dataset.tipBound) return;
           btn.dataset.tipBound = '1';
           btn.addEventListener('click', function (e) { e.stopPropagation(); showTooltipFor(btn); });
-          btn.addEventListener('mouseenter', function () { if (window.innerWidth > 900) showTooltipFor(btn); });
-          btn.addEventListener('mouseleave', function () { if (window.innerWidth > 900) hideTooltip(); });
+          btn.addEventListener('mouseenter', function () { if (!mobileLayout.matches) showTooltipFor(btn); });
+          btn.addEventListener('mouseleave', function () { if (!mobileLayout.matches) hideTooltip(); });
         });
       }
 
       function populateScaleModal(scaleData) {
         const tbody = document.getElementById('scaleModalBody');
         const cards = document.getElementById('scaleModalCards');
-        if (tbody) {
-          tbody.innerHTML = ALL_COUNTRIES.map(function (c) {
-            const ent = ENTITIES[c];
-            const s = scaleData[c];
-            const isUsd = ent.regime === 'dollarized';
-            return (
-              '<tr>' +
-                '<td><div class="entity-tag">' + flagSVG(c, 16, 11) + '<strong class="num">' + c + '</strong><span>' + ent.name + '</span></div></td>' +
-                '<td><input type="number" class="num-input" data-sc="' + c + '-rev" value="' + +(s.rev / 1000).toFixed(2) + '" min="0.1" step="0.5"/></td>' +
-                '<td><input type="number" class="num-input" data-sc="' + c + '-gm" value="' + s.gm + '" min="5" max="90" step="0.5"/></td>' +
-                '<td><input type="number" class="num-input" data-sc="' + c + '-opex" value="' + s.opex + '" min="2" max="75" step="0.5"/></td>' +
-                '<td><input type="number" class="num-input" data-sc="' + c + '-fx" value="' + (isUsd ? '1.00' : s.baseFx) + '"' + (isUsd ? ' disabled' : '') + ' step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"/></td>' +
-                '<td><input type="number" class="num-input" data-sc="' + c + '-tax" value="' + s.tax + '" min="0" max="50" step="0.5"/></td>' +
-              '</tr>'
-            );
-          }).join('');
+
+        function scaleInput(c, field, value, attr) {
+          const { label, min, max } = SCALE_FIELDS[field];
+          const disabled = field === 'fx' && ENTITIES[c].regime === 'dollarized';
+          return '<input type="number" class="num-input" ' + attr + '="' + c + '-' + field + '" ' +
+            'value="' + value + '" min="' + min + '" max="' + max + '" step="any" required ' +
+            'aria-label="' + label + ' ' + ENTITIES[c].name + '"' + (disabled ? ' disabled' : '') + ' />';
         }
-        if (cards) {
-          cards.innerHTML = ALL_COUNTRIES.map(function (c) {
-            const ent = ENTITIES[c];
-            const s = scaleData[c];
-            const isUsd = ent.regime === 'dollarized';
-            return (
-              '<div class="mscale-card">' +
-                '<div class="entity-tag">' + flagSVG(c, 18, 12) + '<strong>' + ent.name + ' (' + ent.curr + ')</strong></div>' +
-                '<div class="mscale-grid">' +
-                  '<div class="mscale-field"><label>Ventas ($M)</label><input type="number" class="num-input" data-msc="' + c + '-rev" value="' + +(s.rev / 1000).toFixed(2) + '" min="0.1" step="0.5"/></div>' +
-                  '<div class="mscale-field"><label>Margen Bruto %</label><input type="number" class="num-input" data-msc="' + c + '-gm" value="' + s.gm + '" min="5" max="90" step="0.5"/></div>' +
-                  '<div class="mscale-field"><label>OPEX %</label><input type="number" class="num-input" data-msc="' + c + '-opex" value="' + s.opex + '" min="2" max="75" step="0.5"/></div>' +
-                  '<div class="mscale-field"><label>TC Inicio</label><input type="number" class="num-input" data-msc="' + c + '-fx" value="' + (isUsd ? '1.00' : s.baseFx) + '"' + (isUsd ? ' disabled' : '') + ' step="' + (ent.fxDec > 0 ? '0.05' : '10') + '"/></div>' +
-                  '<div class="mscale-field"><label>Imp. Ganancias %</label><input type="number" class="num-input" data-msc="' + c + '-tax" value="' + s.tax + '" min="0" max="50" step="0.5"/></div>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join('');
+
+        function scaleFields(c) {
+          const { rev, gm, opex, baseFx, tax } = scaleData[c];
+          return { rev: rev / 1000, gm, opex, fx: baseFx, tax };
         }
+
+        tbody.innerHTML = ALL_COUNTRIES.map(function (c) {
+          const cells = Object.entries(scaleFields(c)).map(([key, value]) => '<td>' + scaleInput(c, key, value, 'data-sc') + '</td>');
+          return '<tr><td><div class="entity-tag">' + flagSVG(c, 16, 11) + '<strong class="num">' + c + '</strong><span>' +
+            ENTITIES[c].name + '</span></div></td>' + cells.join('') + '</tr>';
+        }).join('');
+        cards.innerHTML = ALL_COUNTRIES.map(function (c) {
+          const ent = ENTITIES[c];
+          const cells = Object.entries(scaleFields(c)).map(([key, value]) =>
+            '<label class="mscale-field">' + SCALE_FIELDS[key].label + scaleInput(c, key, value, 'data-msc') + '</label>');
+          return '<div class="mscale-card"><div class="entity-tag">' + flagSVG(c, 18, 12) +
+            '<strong>' + ent.name + ' (' + ent.curr + ')</strong></div><div class="mscale-grid">' + cells.join('') + '</div></div>';
+        }).join('');
       }
 
       function exportCSV() {
         const m = computeModel();
         const active = state.activeCountries;
-        const header = ['Linea (USD $K)'].concat(active.map(function (c) { return ENTITIES[c].code + ' ' + ENTITIES[c].name; })).concat(['Eliminaciones IC', 'Consolidado USD', 'Var vs Budget']);
-        function makeRow(label, fn, varVal) {
-          const row = [label];
-          active.forEach(function (c) { row.push(Math.round(fn(m[c]))); });
-          row.push(Math.round(fn(m.ELIM)));
-          row.push(Math.round(fn(m.CONS)));
-          row.push(varVal !== undefined ? Math.round(varVal) : '');
-          return row;
-        }
-        const rows = [
-          header,
-          makeRow('Ingresos', function (x) { return x.rev; }, m.CONS.varRev),
-          makeRow('Costo de Ventas', function (x) { return -x.cogs; }),
-          makeRow('Margen Bruto', function (x) { return x.gp; }),
-          makeRow('OPEX', function (x) { return -x.opex; }),
-          makeRow('Adj. Manual', function (x) { return x.adj; }, m.CONS.adj),
-          makeRow('EBITDA', function (x) { return x.ebitda; }, m.CONS.varEbitda),
-          makeRow('D&A', function (x) { return -x.da; }),
-          makeRow('EBIT', function (x) { return x.ebit; }),
-          makeRow('Resultado Financiero / RECPAM', function (x) { return x.finNet; }),
-          makeRow('EBT', function (x) { return x.ebt; }, m.CONS.varEbt),
-          makeRow('Impuesto a las Ganancias', function (x) { return x.tax; }),
-          makeRow('Resultado Neto', function (x) { return x.net; }, m.CONS.varNet)
+        const header = ['Linea (USD $K)', ...active.map(c => ENTITIES[c].code + ' ' + ENTITIES[c].name), 'Consolidado USD', 'Var vs Budget'];
+        const metrics = [
+          ['Ingresos', 'rev'], ['Costo de Ventas', 'cogs', -1], ['Margen Bruto', 'gp'],
+          ['OPEX', 'opex', -1], ['Adj. Manual', 'adj'], ['EBITDA', 'ebitda'],
+          ['D&A', 'da', -1], ['EBIT', 'ebit'],
+          ['Resultado Financiero / RECPAM', 'finNet'], ['Resultado financiero base', 'finBase'],
+          ['RECPAM estimado', 'recpam'], ['EBT', 'ebt'],
+          ['Impuesto a las Ganancias estimado', 'tax'], ['Resultado Neto', 'net']
         ];
-        const csv = rows.map(function (r) { return r.join(','); }).join('\n');
+        const formatAmount = number => Number(number.toFixed(9));
+        const rows = metrics.map(function ([label, key, sign = 1]) {
+          const amounts = active.concat('CONS').map(c => formatAmount(sign * m[c][key]));
+          const variance = formatAmount(sign * deltaValue(m.CONS[key], m.CONS.budget[key]));
+          return [label, ...amounts, variance];
+        });
+        const csv = [header, ...rows].map(row => row.join(',')).join('\n');
         try {
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
@@ -2405,7 +2405,7 @@
       }
 
       function applyVisibility() {
-        const isMobile = window.innerWidth <= 900;
+        const isMobile = mobileLayout.matches;
         const secSim = document.getElementById('sec-simular');
         const secAna = document.getElementById('sec-analisis');
         const secPnl = document.getElementById('sec-pnl');
@@ -2425,7 +2425,12 @@
 
       function applyScenario(sc) {
         state.scenario = sc;
-        state.isCustom = false;
+        if (sc === 'base') {
+          state.fxMode = 'official';
+          state.profiles = buildDefaultProfiles();
+          state.manualAdj = buildDefaultAdj();
+          setActiveInGroup('[data-fxmode]', 'data-fxmode', 'official');
+        }
         state.macro = cloneObj(SCENARIOS[sc].data);
         setActiveInGroup('[data-scenario]', 'data-scenario', sc);
         updateAll(true);
@@ -2433,15 +2438,11 @@
 
       function doResetAll() {
         state.undoSnapshot = {
-          scenario: state.scenario, isCustom: state.isCustom, fxMode: state.fxMode,
+          scenario: state.scenario, fxMode: state.fxMode,
           activeCountries: state.activeCountries.slice(), profiles: cloneObj(state.profiles),
           macro: cloneObj(state.macro), manualAdj: cloneObj(state.manualAdj)
         };
         state.activeCountries = ALL_COUNTRIES.slice();
-        state.fxMode = 'official';
-        state.profiles = buildDefaultProfiles();
-        state.manualAdj = buildDefaultAdj();
-        setActiveInGroup('[data-fxmode]', 'data-fxmode', 'official');
         applyScenario('base');
         showToast('Restablecido a Presupuesto Base (Δ $0K)', true);
       }
@@ -2488,7 +2489,7 @@
         document.getElementById('toastUndoBtn').addEventListener('click', function () {
           if (!state.undoSnapshot) return;
           const u = state.undoSnapshot;
-          state.scenario = u.scenario; state.isCustom = u.isCustom; state.fxMode = u.fxMode;
+          state.scenario = u.scenario; state.fxMode = u.fxMode;
           state.activeCountries = u.activeCountries; state.profiles = u.profiles;
           state.macro = u.macro; state.manualAdj = u.manualAdj;
           state.undoSnapshot = null;
@@ -2544,6 +2545,7 @@
             state.desktopTab = btn.getAttribute('data-dtab');
             setActiveInGroup('[data-dtab]', 'data-dtab', state.desktopTab);
             applyVisibility();
+            if (state.desktopTab === 'pnl') renderPnL(computeModel());
           });
         });
 
@@ -2552,6 +2554,7 @@
             state.mobileTab = btn.getAttribute('data-mtab');
             setActiveInGroup('[data-mtab]', 'data-mtab', state.mobileTab);
             applyVisibility();
+            if (state.mobileTab === 'pnl') renderPnL(computeModel());
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
         });
@@ -2589,22 +2592,40 @@
           });
         });
 
+        modal.addEventListener('input', function (event) {
+          const input = event.target;
+          const key = input.getAttribute('data-sc') ?? input.getAttribute('data-msc');
+          if (!key) return;
+          const other = modal.querySelector('[' + (input.hasAttribute('data-sc') ? 'data-msc' : 'data-sc') + '="' + key + '"]');
+          other.value = input.value;
+          input.classList.remove('invalid');
+          input.removeAttribute('aria-invalid');
+        });
+
         document.getElementById('btnApplyScale').addEventListener('click', function () {
-          const isMobile = window.innerWidth <= 900;
-          const attr = isMobile ? 'data-msc' : 'data-sc';
+          const attr = mobileLayout.matches ? 'data-msc' : 'data-sc';
           const next = {};
-          ALL_COUNTRIES.forEach(function (c) {
-            const g = function (f) {
-              const el = modal.querySelector('[' + attr + '="' + c + '-' + f + '"]');
-              return el ? parseFloat(el.value) : NaN;
-            };
-            const revM = Math.max(0.1, g('rev') || (state.scale[c].rev / 1000));
-            const gm = Math.min(95, Math.max(5, g('gm') || state.scale[c].gm));
-            const opex = Math.min(80, Math.max(2, g('opex') || state.scale[c].opex));
-            const fx = ENTITIES[c].regime === 'dollarized' ? 1.0 : Math.max(0.01, g('fx') || state.scale[c].baseFx);
-            const tax = Math.min(50, Math.max(0, isNaN(g('tax')) ? state.scale[c].tax : g('tax')));
-            next[c] = { rev: Math.round(revM * 1000), gm: gm, opex: opex, baseFx: fx, tax: tax };
-          });
+          for (const c of ALL_COUNTRIES) {
+            const values = {};
+            for (const field of Object.keys(SCALE_FIELDS)) {
+              const input = modal.querySelector('[' + attr + '="' + c + '-' + field + '"]');
+              if (input.disabled) {
+                values[field] = 1;
+                continue;
+              }
+              if (!validScaleNumber(field, input.valueAsNumber)) {
+                input.classList.add('invalid');
+                input.setAttribute('aria-invalid', 'true');
+                const { label, min, max } = SCALE_FIELDS[field];
+                showToast(ENTITIES[c].name + ' · ' + label + ' debe estar entre ' + min + ' y ' + max);
+                input.focus();
+                return;
+              }
+              values[field] = input.valueAsNumber;
+            }
+            const { rev, gm, opex, fx, tax } = values;
+            next[c] = { rev: rev * 1000, gm, opex, baseFx: fx, tax };
+          }
           state.scale = next;
           safeSetStorage('clink_fpa_scale_v4', JSON.stringify(state.scale));
           closeScale();
@@ -2621,8 +2642,8 @@
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') { closeScale(); hideTooltip(); closeMobileMenu(); }
         });
-        window.addEventListener('resize', function () {
-          hideTooltip();
+        window.addEventListener('resize', hideTooltip);
+        mobileLayout.addEventListener('change', function () {
           applyVisibility();
           renderPnL(computeModel());
         });
