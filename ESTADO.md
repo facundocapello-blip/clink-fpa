@@ -7,7 +7,7 @@
 - Publicado: GitHub Pages desde `main`. HTML público verificado al cierre, idéntico a `9a2d59d`.
 - Commit base: `7639220`.
 - Sin commitear: nada.
-- En curso: ninguno.
+- En curso: Codex · comprobación integral de sensibilidad y conciliación por grupos · `main`.
 - Trabajo local: Budget oficial fijo, conversión explícita de exposición local, RECPAM e impuesto estimados, consolidado antes de eliminaciones, controles y sensibilidad corregidos.
 - Pruebas: 920 comparaciones de la versión pública original. 1.136 comparaciones Python y 32 controles funcionales aprobados por motor en Edge/Chromium y WebKit. PDF renderizado y revisado en una página.
 - Entregables: `docs/AUDITORIA-FINANCIERA.md`, `docs/LISTA-VERIFICACION.md` y `output/pdf/resumen-auditoria-clink-fpa.pdf`.
