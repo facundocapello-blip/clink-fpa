@@ -11,7 +11,7 @@ const edge=process.env.CLINK_BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/E
  page.on('console',e=>{if(e.type()==='error') errors.push(e.text());});
  page.on('requestfailed',req=>errors.push(req.url()+': '+req.failure().errorText));
  const open=p=>p.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
- const click=(sel,p=page)=>p.locator(sel).click({timeout:3500});
+ const click=(sel,p=page)=>p.locator(sel).click({timeout:10000});
  const fill=async(sel,v,p=page)=>{await p.locator(sel).fill(String(v)); await p.locator(sel).press('Tab'); await p.evaluate(()=>new Promise(requestAnimationFrame));};
  const text=(s,p=page)=>p.locator(s).textContent();
  const shown=(s,p=page)=>p.locator(s).isVisible();
@@ -170,6 +170,74 @@ const edge=process.env.CLINK_BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/E
    d.memo=await shown('#sec-memo',phone);
    output.checks.mobile[width]=d;
    await phone.close();
+ }
+ if(process.argv.includes('--integral')){
+   await page.setViewportSize({width:1280,height:850});
+   await click('#btnOpenScale');
+   await click('[data-scalepreset=demo]');
+   await click('#btnApplyScale');
+   await click('#btnReset');
+   const countries=['AR','CL','PE','EC','PA','CO','MX','VE'];
+   const scenarios=['base','hiper_lag','fx_shock','stress'];
+   const modes=['official','parallel'];
+   const scopes={
+     hiperinflacion:['AR','VE'], flotantes:['CL','PE','CO','MX'],
+     dolarizados:['EC','PA'], entidad:['VE']
+   };
+   output.integral={matrices:{}, scopes:{}, localCurrency:{}};
+   for(const mode of modes){
+     for(const scenario of scenarios){
+       await sc(scenario);
+       await fx(mode);
+       await click('[data-dtab=analisis]');
+       const byCountry={};
+       for(const country of countries){
+         await click('[data-sens='+country+']');
+         byCountry[country]={
+           cells:await page.locator('#matrix-container .sens-cell').evaluateAll(cells=>
+             cells.map(cell=>[cell.dataset.sinf,cell.dataset.scol,cell.textContent.trim()])),
+           headers: (await matrix())[0].slice(1)
+         };
+       }
+       const key=mode+'_'+scenario;
+       output.integral.matrices[key]=byCountry;
+       await click('[data-dtab=pnl]');
+       await click('[data-curr=LOCAL]');
+       output.integral.localCurrency[key]=await pnl();
+     }
+   }
+   for(const [scope,included] of Object.entries(scopes)){
+     await click('[data-region=all]');
+     for(const country of countries.filter(country=>!included.includes(country))){
+       await click('[data-toggle-c='+country+']');
+     }
+     for(const mode of modes){
+       for(const scenario of scenarios){
+         await sc(scenario);
+         await fx(mode);
+         output.integral.scopes[[scope,mode,scenario].join(':')]={
+           csv:await csv(), reconcile:await text('#reconcilePill')
+         };
+       }
+     }
+   }
+   await click('[data-region=all]');
+   await sc('stress');
+   await fx('parallel');
+   await click('[data-dtab=pnl]');
+   await click('[data-curr=LOCAL]');
+   await page.setViewportSize({width:910,height:850});
+   output.integral.localCompact=(await dims(page,['.pnl-wrap']))['.pnl-wrap'];
+   await page.setViewportSize({width:1280,height:850});
+   await sc('base');
+   await click('[data-dtab=analisis]');
+   await click('[data-sens=AR]');
+   const shock=page.locator('#matrix-container .sens-cell button').nth(19);
+   await shock.press('Enter');
+   output.integral.keyboard={
+     inputs:(await attrs('#iinp-infl,#iinp-deval')).map(input=>input.value),
+     focusOnCenter:await page.locator('#matrix-container .active-cell button').evaluate(button=>document.activeElement===button)
+   };
  }
  if(process.env.CLINK_SCREENS){
    await page.setViewportSize({width:1280,height:950});

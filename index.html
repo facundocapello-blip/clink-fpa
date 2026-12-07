@@ -388,10 +388,15 @@
       position: sticky; left: 0; z-index: 2; background: var(--bg-surface);
     }
     .sens-cell {
-      padding: 10px 6px; text-align: center; border-radius: 5px; border: 1px solid var(--border);
-      cursor: pointer; font-size: 12.5px; font-weight: 500; transition: transform 100ms ease, border-color 140ms ease;
+      padding: 0; text-align: center; border-radius: 5px; border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 500; transition: transform 100ms ease, border-color 140ms ease;
+    }
+    .sens-cell button {
+      display: block; width: 100%; padding: 10px 6px; border: 0; border-radius: inherit;
+      background: transparent; color: inherit; font: inherit; cursor: pointer;
     }
     .sens-cell:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .sens-cell button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
     .sens-cell.active-cell { outline: 2px solid var(--accent); outline-offset: -1px; font-weight: 700; }
 
     /* P&L TABLE */
@@ -407,6 +412,8 @@
       background: var(--bg-surface); border-right: 1px solid var(--border); max-width: 230px;
     }
     .pnl-table th:first-child { background: var(--bg-subtle); z-index: 3; }
+    .pnl-entity-label { display: inline-flex; align-items: baseline; gap: 4px; }
+    .pnl-entity-label small { font-size: 11px; }
     .pnl-table td { text-align: right; padding: 8px 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     .pnl-row-sub td { background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; padding-top: 6px; padding-bottom: 6px; }
     .pnl-row-sub td:first-child { padding-left: 28px; background: var(--bg-subtle); }
@@ -526,6 +533,7 @@
     @media (min-width: 901px) and (max-width: 1120px) {
       .macro-table th, .macro-table td, .pnl-table th, .pnl-table td { padding-inline: 5px; }
       .pnl-table td:first-child, .pnl-table th:first-child { white-space: normal; }
+      .pnl-entity-label { display: grid; gap: 0; }
       .pnl-adj-input { width: 54px; }
     }
 
@@ -574,7 +582,8 @@
       .pnl-adj-input { width: 88px; }
       input[type="range"] { height: 28px; }
       .tip-trigger { width: 28px; height: 28px; font-size: 13px; }
-      .sens-cell { min-height: 44px; font-size: 13px; }
+      .sens-cell { font-size: 13px; }
+      .sens-cell button { min-height: 44px; }
       .pnl-expand-btn { min-height: 36px; }
       .toast { bottom: 74px; right: 12px; left: 12px; justify-content: space-between; }
     }
@@ -2023,23 +2032,28 @@
             else if (deltaPct <= -1.5) { bg = 'var(--neg-soft)'; col = 'var(--neg)'; }
 
             const isCenter = (rIdx === 2 && cIdx === 2);
+            const axisLabel = isUsd ? 'traslado a precios ' : 'devaluación ';
+            const buttonLabel = 'Aplicar inflación ' + iv + '% y ' + axisLabel + cv + '% en ' + ent.name +
+              '. EBITDA regional ' + fmtInt(ebitda) + ' miles de USD';
             html +=
               '<td class="sens-cell num' + (isCenter ? ' active-cell' : '') + '" style="background:' + bg + '; color:' + col + ';" ' +
-              'data-sinf="' + iv + '" data-scol="' + cv + '">' + fmtInt(ebitda) + '</td>';
+              'data-sinf="' + iv + '" data-scol="' + cv + '"><button type="button" aria-label="' + buttonLabel + '">' +
+              fmtInt(ebitda) + '</button></td>';
           });
           html += '</tr>';
         });
         html += '</tbody></table>';
         container.innerHTML = html;
 
-        container.querySelectorAll('.sens-cell').forEach(function (cell) {
-          cell.addEventListener('click', function () {
-            const iv = parseFloat(cell.getAttribute('data-sinf'));
-            const cv = parseFloat(cell.getAttribute('data-scol'));
+        container.querySelectorAll('.sens-cell button').forEach(function (button) {
+          button.addEventListener('click', function (event) {
+            const iv = Number(button.parentElement.dataset.sinf);
+            const cv = Number(button.parentElement.dataset.scol);
             if (!isNaN(iv) && !isNaN(cv)) {
               state.macro[c].infl = iv;
               state.macro[c][colField] = cv;
               updateAll(true);
+              if (event.detail === 0) container.querySelector('.active-cell button')?.focus({ preventScroll: true });
               showToast('Aplicado en ' + ent.name + ': Infl. ' + iv + '% / ' + (isUsd ? 'Pass ' + cv + '%' : 'FX ' + fmtSignedPct(cv, 1)));
             }
           });
@@ -2078,7 +2092,8 @@
 
         const allCols = state.activeCountries.map(function (c) {
           const ent = ENTITIES[c];
-          return { key: c, label: flagSVG(c, 14, 9) + '<span>' + (isLoc ? (c + ' ' + ent.localUnit) : c) + '</span>' };
+          const unit = isLoc ? '<small>' + ent.localUnit + '</small>' : '';
+          return { key: c, label: flagSVG(c, 14, 9) + '<span class="pnl-entity-label"><span>' + c + '</span>' + unit + '</span>' };
         });
         allCols.push({ key: 'CONS', label: '<span>Cons. USD</span>' });
         allCols.push({ key: 'VAR', label: '<span>Δ vs Bud</span>' });

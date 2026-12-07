@@ -91,6 +91,13 @@ def main():
             for value in rows.values()
         ))
     verify("Sin errores de SVG ni de JavaScript", not any("NaN" in e for e in report["errors"]))
+    if "integral" in report:
+        keyboard = report["integral"]["keyboard"]
+        verify("Sensibilidad con teclado aplica el shock y conserva el foco",
+               keyboard["inputs"] == ["42", "44"] and keyboard["focusOnCenter"])
+        compact = report["integral"]["localCompact"]
+        verify("P&L en moneda local sin desborde a 910 px en Estrés Regional / Paralelo",
+               compact["width"] > 0 and compact["width"] == compact["scroll"])
     if failures:
         raise SystemExit(f"{len(failures)} controles fallaron")
 

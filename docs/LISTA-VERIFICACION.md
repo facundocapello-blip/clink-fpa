@@ -24,6 +24,26 @@ Los importes de base de `Mi Escala` son un presupuesto **en USD**, calibrado al 
 | Δ moneda y margen | Escenario − Budget oficial por partida. Participaciones de los países se suman por importe. Margen regional = resultado pertinente ÷ ingresos regionales. Δ de margen = escenario − Budget en pp. | Budget oficial **0** en todos los Δ. La vista móvil muestra Δ de la entidad elegida. USD y moneda local comparten Δ en USD. |
 | Puente de EBITDA | EBITDA Base + suma de los Δ de EBITDA por país − EBITDA simulado = **0**. | **0** en los cuatro presets con los dos criterios cambiarios. |
 
+## P&L por régimen en el sitio publicado
+
+Los tres casos reproducen la lógica original y su CSV en miles de USD enteros. Cada par muestra cálculo manual en Python / CSV publicado. La prueba aritmética identifica qué fórmula ejecutó el sitio. Los resultados con las fórmulas corregidas figuran en la sección siguiente.
+
+| Línea | AR Atraso oficial | CL Deval. Andina/MX | EC Estrés USD 1:1 |
+| --- | ---: | ---: | ---: |
+| Ingresos | 14.781,273 / 14.781 | 12.228,612 / 12.229 | 7.589,148 / 7.589 |
+| Costo de Ventas | -8.761,690 / -8.762 | -6.574,622 / -6.575 | -4.290,953 / -4.291 |
+| Margen Bruto | 6.019,583 / 6.020 | 5.653,989 / 5.654 | 3.298,195 / 3.298 |
+| OPEX | -4.743,456 / -4.743 | -2.963,405 / -2.963 | -1.848,713 / -1.849 |
+| Adj. Manual | 0,000 / 0 | 0,000 / 0 | 0,000 / 0 |
+| EBITDA | 1.276,127 / 1.276 | 2.690,585 / 2.691 | 1.449,482 / 1.449 |
+| D&A | -637,576 / -638 | -468,000 / -468 | -255,000 / -255 |
+| EBIT | 638,551 / 639 | 2.222,585 / 2.223 | 1.194,482 / 1.194 |
+| Resultado Financiero / RECPAM | -440,800 / -441 | -138,450 / -138 | -60,000 / -60 |
+| EBT | 197,751 / 198 | 2.084,135 / 2.084 | 1.134,482 / 1.134 |
+| Impuesto a las Ganancias estimado | -69,213 / -69 | -562,716 / -563 | -283,620 / -284 |
+| Resultado Neto | 128,538 / 129 | 1.521,418 / 1.521 | 850,861 / 851 |
+| RECPAM por separado en Inspector | -139,200 / -139 | 0,000 / sin línea separada | 0,000 / sin línea separada |
+
 ## P&L por régimen corregido
 
 AR usa Atraso AR/VE oficial. CL usa Deval. Andina/MX oficial. EC usa Estrés Regional oficial. VE conserva los supuestos macro Base y usa CCL/Paralelo.
@@ -68,5 +88,6 @@ AR usa Atraso AR/VE oficial. CL usa Deval. Andina/MX oficial. EC usa Estrés Reg
 
 - Publicado, **920 comparaciones** del P&L y RECPAM contra las fórmulas originales, con diferencia máxima de **0,5 USD miles** atribuible al formato en enteros. La reproducción aritmética del modelo publicado permite localizar sus supuestos débiles.
 - Local, **1.136 comparaciones** en ocho combinaciones de cuatro presets y dos criterios de cambio. Error máximo del CSV de aproximadamente **0,000000001 USD miles**. El subconjunto con filtros, shocks, pérdida fiscal, volumen, RECPAM pasivo y validaciones se verifica en la captura de interacción.
+- La verificación integral recalcó **1.600 celdas**, **320 encabezados de sensibilidad**, **1.280 comparaciones de moneda, márgenes, Δ y centros**, y **1.904 importes** de P&L con subconjuntos de países por motor de navegador.
 - El P&L Base tiene utilidad. La conciliación a cero se refiere al **desvío frente al Budget** y al residuo del puente de EBITDA.
 - Reproducción y evidencia en [Informe de auditoría](AUDITORIA-FINANCIERA.md) y en los scripts de la carpeta `tests/`.

@@ -53,11 +53,13 @@ def rates(c, opening, deval, gap, mode):
     return (opening + opening * (1 + deval)) / 2
 
 
-def entity(idx, scenario, mode, legacy):
+def entity(idx, scenario, mode, legacy, shocks=None):
     country = COUNTRIES[idx]
     values, profile = SCALES[idx]
     sales, margin, op_ratio, opening, tax, da_ratio, fin_ratio = map(D, values.split())
-    inflation, deval, gap, pt, wage, exposure = (D(x) / 100 for x in MACRO[scenario][idx].split())
+    inputs = dict(zip(("infl", "deval", "gap", "pass", "sal", "monPos"), map(D, MACRO[scenario][idx].split())))
+    inputs.update(shocks or {})
+    inflation, deval, gap, pt, wage, exposure = (inputs[key] / 100 for key in ("infl", "deval", "gap", "pass", "sal", "monPos"))
     i0, d0, g0, p0, _, _ = (D(x) / 100 for x in MACRO["base"][idx].split())
     sales_loc, cost_loc, op_loc = map(D, LOCAL[profile])
     costs = sales * (1 - margin / 100)
@@ -100,6 +102,138 @@ def entity(idx, scenario, mode, legacy):
     income_tax = -max(ebt, 0) * tax / 100
     return dict(zip(ROWS, (rev, -cogs, gross, -opex, D(0), ebitda, -dep, ebit, fin + recpam,
                            fin, recpam, ebt, income_tax, ebt + income_tax)))
+
+
+# Límites de política del Inspector y escalones de la matriz.
+INFLATION = ((5, 140), (0, 15), (0, 12), (-1, 12), (-1, 10), (1, 18), (1, 15), (10, 200))
+DEVALUATION = ((0, 140), (-15, 30), (-10, 20), (0, 0), (0, 0), (-15, 35), (-15, 35), (0, 200))
+COUNTRY_SCOPES = {
+    "hiperinflacion": ("AR", "VE"),
+    "flotantes": ("CL", "PE", "CO", "MX"),
+    "dolarizados": ("EC", "PA"),
+    "entidad": ("VE",),
+}
+
+
+def displayed_amount(text):
+    return D(text.strip().replace(",", "").replace("(", "-").replace(")", ""))
+
+
+def axis(center, step, bounds):
+    min_value, max_value = map(D, bounds)
+    return [min(max_value, max(min_value, center + step * offset)) for offset in (-2, -1, 0, 1, 2)]
+
+
+def compare_integral(capture, budget):
+    matrices, scopes, local_pnl = (capture["integral"][key] for key in ("matrices", "scopes", "localCurrency"))
+    combinations = {f"{mode}_{scenario}" for mode in ("official", "parallel") for scenario in MACRO}
+    assert matrices.keys() == local_pnl.keys() == combinations
+    assert set(scopes) == {
+        f"{scope}:{mode}:{scenario}"
+        for scope in COUNTRY_SCOPES for mode in ("official", "parallel") for scenario in MACRO
+    }
+    totals = {"celdas": 0, "encabezados": 0, "moneda y Δ": 0, "importes filtrados": 0}
+
+    def close(actual, expected, tolerance, context, category):
+        assert abs(actual - expected) <= tolerance, (context, actual, expected, tolerance)
+        totals[category] += 1
+
+    for case, observations in matrices.items():
+        mode, scenario = case.split("_", 1)
+        active_values = [entity(i, scenario, mode, False) for i in range(len(COUNTRIES))]
+        active_ebitda = sum(pnl["EBITDA"] for pnl in active_values)
+        assert tuple(observations) == COUNTRIES
+        for idx, country in enumerate(COUNTRIES):
+            hyp = country in ("AR", "VE")
+            usd = country in ("EC", "PA")
+            i0, d0, gap, p0, _, _ = map(D, MACRO[scenario][idx].split())
+            opening = D(SCALES[idx][0].split()[3])
+            inflation_axis = axis(i0, 10 if hyp else 1 if usd else 2, INFLATION[idx])
+            col_axis = axis(p0, 10, (30, 105)) if usd else axis(
+                d0, 10 if hyp else 2 if country == "PE" else 4, DEVALUATION[idx]
+            )
+            cells = observations[country]["cells"]
+            headers = observations[country]["headers"]
+            assert len(cells) == 25 and len(headers) == 5
+            for header, c_value in zip(headers, col_axis):
+                key = (case, country, header)
+                if usd:
+                    assert header.startswith("Pass ")
+                    close(D(header[5:-1]), c_value, 0, key, "encabezados")
+                else:
+                    formatted_rate, percentage = header.split(" (")
+                    assert D(percentage[:-2]) == c_value, key
+                    decimals = D(".5") if country in ("AR", "CL", "CO") else D(".005")
+                    expected = rates(country, opening, c_value / 100, gap / 100, mode)
+                    close(displayed_amount(formatted_rate), expected, decimals + D("1e-10"), key, "encabezados")
+            fixed_ebitda = active_ebitda - active_values[idx]["EBITDA"]
+            field = "pass" if usd else "deval"
+            for cell, (i_value, c_value) in zip(cells, ((i, c) for i in inflation_axis for c in col_axis)):
+                observed_i, observed_c, observed_ebitda = cell
+                context = (case, country, i_value, c_value)
+                assert (D(observed_i), D(observed_c)) == (i_value, c_value), context
+                impacted = entity(idx, scenario, mode, False, {"infl": i_value, field: c_value})
+                close(displayed_amount(observed_ebitda), fixed_ebitda + impacted["EBITDA"],
+                      D(".50000001"), context, "celdas")
+            close(displayed_amount(cells[12][2]), active_ebitda, D(".50000001"), (case, country, "centro"), "moneda y Δ")
+
+        required = set(ROWS) | {"Margen Bruto %", "Margen EBITDA %"}
+        for label, *cells in local_pnl[case]:
+            name = label.lstrip("▾▸ ").replace("Imp. Ganancias", "Impuesto a las Ganancias")
+            if name.startswith("Adj. Manual"):
+                name = "Adj. Manual"
+                assert not any(cells[:-2]), (case, "Ajustes en cero")
+            if name not in required:
+                continue
+            required.remove(name)
+            assert len(cells) == 10, (case, name, cells)
+            budget_rev = sum(b["Ingresos"] for b in budget)
+            scenario_rev = sum(v["Ingresos"] for v in active_values)
+            if name.endswith("%"):
+                num = name.removesuffix(" %")
+                if num == "Margen EBITDA":
+                    num = "EBITDA"
+                expected_cons = sum(v[num] for v in active_values) * 100 / scenario_rev
+                expected_delta = expected_cons - sum(b[num] for b in budget) * 100 / budget_rev
+                pairs = [
+                    (D(cells[i][:-1]), active_values[i][num] * 100 / active_values[i]["Ingresos"])
+                    for i in range(len(COUNTRIES))
+                ] + [(D(cells[-2][:-1]), expected_cons), (D(cells[-1].removesuffix(" pp")), expected_delta)]
+                tolerance = D(".05000001")
+            else:
+                expected_cons = sum(v[name] for v in active_values)
+                expected_delta = expected_cons - sum(b[name] for b in budget)
+                pairs = []
+                if name != "Adj. Manual":
+                    for idx, country in enumerate(COUNTRIES):
+                        _, deval, gap, _, _, _ = map(D, MACRO[scenario][idx].split())
+                        start = D(SCALES[idx][0].split()[3])
+                        divisor = 1000 if country in ("AR", "CL", "CO") else 1
+                        local = active_values[idx][name] * rates(country, start, deval / 100, gap / 100, mode) / divisor
+                        pairs.append((displayed_amount(cells[idx]), local))
+                pairs += [(displayed_amount(cells[-2]), expected_cons), (displayed_amount(cells[-1]), expected_delta)]
+                tolerance = D(".50000001")
+            for actual, expected in pairs:
+                close(actual, expected, tolerance, (case, name), "moneda y Δ")
+        assert not required, (case, required)
+
+    for key, observed in scopes.items():
+        scope, mode, scenario = key.split(":")
+        countries = COUNTRY_SCOPES[scope]
+        idxs = [COUNTRIES.index(c) for c in countries]
+        values = [entity(i, scenario, mode, False) for i in idxs]
+        header, *table = list(csv.reader(io.StringIO(observed["csv"])))
+        assert tuple(item[:2] for item in header[1:-2]) == countries, key
+        assert tuple(line[0] for line in table) == ROWS, key
+        assert observed["reconcile"].endswith("$0"), key
+        for metric, *observations in table:
+            expected_sum = sum(item[metric] for item in values)
+            expected_delta = expected_sum - sum(budget[i][metric] for i in idxs)
+            expected = [row[metric] for row in values] + [expected_sum, expected_delta]
+            assert len(expected) == len(observations), (key, metric)
+            for actual, expected_value in zip(observations, expected):
+                close(D(actual), expected_value, D("1e-8"), (key, metric), "importes filtrados")
+    print("OK integral: " + ", ".join(f"{num} {name}" for name, num in totals.items()))
 
 
 def compare(path, legacy):
@@ -145,6 +279,9 @@ def compare(path, legacy):
             assert abs(expected - D(displayed)) <= D(".5"), (key, country, expected, displayed)
             total_checks += 1
     print(f"OK {total_checks} comparaciones, error máximo en CSV {max_error:.9f} USD miles")
+    if "integral" in capture:
+        assert not legacy, "La verificación integral requiere la versión corregida"
+        compare_integral(capture, budget)
 
 
 if __name__ == "__main__":
